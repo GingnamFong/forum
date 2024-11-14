@@ -1,3 +1,4 @@
+import "../hicConfig";
 import { BannerController } from "../controllers[vw-later]/BannerController";
 
 console.log("Welkom bij Code Exchange!");
