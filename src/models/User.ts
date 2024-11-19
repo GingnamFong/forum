@@ -10,7 +10,7 @@ type UserQuery = {
 
 try {
     const result: UserQuery[] = await api.queryDatabase(
-        "SELECT user_id, first_name, last_name, email, password FROM user"
+        "SELECT * FROM user"
     ) as UserQuery[];
 
     console.log(result);

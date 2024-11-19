@@ -1,6 +1,6 @@
 // Online les van Rob
 
-export class Navbar {
+/* export class Navbar {
     public constructor() {
         console.log("navbar constructor");
     }
@@ -22,3 +22,4 @@ export class Navbar {
         // })
     }
 }
+*/
