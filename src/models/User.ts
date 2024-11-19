@@ -8,15 +8,58 @@ type UserQuery = {
     password: string;
 };
 
-try {
-    const result: UserQuery[] = await api.queryDatabase(
-        "SELECT * FROM user"
-    ) as UserQuery[];
+export class User {
+    private _id: number;
+    private _email: string;
+    private _password: string;
+    private _username: string;
 
-    console.log(result);
-}
-catch (reason) {
-    console.log(reason);
-}
+    public constructor(id: number, email: string, password: string, username: string) {
+        this._id = id;
+        this._email = email;
+        this._password = password;
+        this._username = username;
+    };
 
-// TODO: Zie ./docs/technical/classdiagram.md voor de invulling van dit bestand!
+    public async doesUserExistForEmail(email: string): Promise<boolean | undefined> {
+        return true;
+    };
+
+    public async doesUserExistForUsername(username: string): Promise<boolean | undefined> {
+        return true;
+    };
+
+    public async getUserById(id: number): Promise<User | undefined> {
+        return;
+    }
+
+    public getUserByEmailAndPassword(email: string, password: string): Promise<User | undefined> {
+        return;
+    };
+
+    public create(): Promise<boolean> {
+        return true;
+    }
+
+    public async update(): Priomise<boolean> {
+        return true;
+    }
+
+    public async delete(): Promise<boolean> {
+        return true;
+    }
+
+    public get id(): number {
+        return this._id;
+    };
+
+    public get email(): string {
+        return this._email;
+    };
+
+    public set email(email: string) {
+        this._email = email;
+    }
+
+    public get password()
+}
