@@ -58,12 +58,14 @@ export class User {
         return result.length > 0;
     }
 
-    public async update(): Priomise<boolean> {
-        const result: UserData[] = await api.queryDatabase("UPDATE users  ")
+    public async update(): Promise<boolean> {
+        const result: UserData[] = await api.queryDatabase("UPDATE users SET username = ?, password = ? WHERE id = ?", this._username, this._password, this._id) as UserData[];
+        return result.length > 0;
     }
 
     public async delete(): Promise<boolean> {
-        return true;
+        const result: UserData[] = await api.queryDatabase("DELETE FROM user WHERE id = ?", this._id) as UserData[];
+        return result.length > 0;
     }
 
     public get id(): number {
