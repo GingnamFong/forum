@@ -7,7 +7,7 @@
 
 </head>
 <body>
-    
+    <div id="nav"></div>
     <h1>Login</h1>
 
     <!-- <form>
@@ -33,11 +33,21 @@
     <div>
         <button id="loginButton">Inloggen</button>
     </div>
+<!-- Google Sign-In Button -->
+<div id="g_id_onload"
+data-client_id="17993556773-ft9qbb11icuimrtbs4jiv6mqqv0ugnjc.apps.googleusercontent.com"
+data-auto_prompt="false"
+data-callback="handleCredentialResponse">
+</div>
 
+<div class="g_id_signin" data-type="standard"></div>
     <br>
     <a href="register.html">No account? Register / </a>
     <a href="index.html">Go Home</a>
 
+    <script src="/src/views/nav.ts" type="module"></script>
     <script type="module" src="../src/views/login.ts"></script>
+    <script src="/src/components/login.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
 </body>
 </html>

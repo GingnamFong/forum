@@ -1,5 +1,3 @@
-// google-login.js
-
 function handleCredentialResponse(response) {
     // Decode the JWT token
     const jwtToken = response.credential;
@@ -32,8 +30,8 @@ window.onload = function () {
 
     google.accounts.id.renderButton(
         document.querySelector('.g_id_signin'), // Container for the button
-        { theme: 'outline', size: 'large' } // Customization options
+        { theme: 'outline', size: 'large' } 
     );
 
-    google.accounts.id.prompt(); // Optional: Prompt the user to sign in
+    google.accounts.id.prompt();
 };
