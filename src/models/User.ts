@@ -1,11 +1,12 @@
 import { api } from "@hboictcloud/api";
 
-type UserQuery = {
+export type UserData = {
     user_id: number;
     first_name: string;
     last_name: string;
     email: string;
     password: string;
+    username: string;
 };
 
 export class User {
@@ -22,27 +23,43 @@ export class User {
     };
 
     public async doesUserExistForEmail(email: string): Promise<boolean | undefined> {
-        return true;
+        // Bekijk het database of de email al bestaat
+        const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email) as UserData[];
+        return result.length > 0;
     };
 
     public async doesUserExistForUsername(username: string): Promise<boolean | undefined> {
-        return true;
+        const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE username = ?", username) as UserData[];
+        return result.length > 0;
     };
 
     public async getUserById(id: number): Promise<User | undefined> {
-        return;
+        const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE id = ?", id) as UserData[];
+
+        if (result.length > 0) {
+            const { user_id, email, password, username } = result[0];
+            return new User(user_id, email, password, username);
+        }
+        return undefined;
     }
 
-    public getUserByEmailAndPassword(email: string, password: string): Promise<User | undefined> {
-        return;
+    public async getUserByEmailAndPassword(email: string, password: string): Promise<User | undefined> {
+        const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE email = ? AND password = ?", email, password) as UserData[];
+
+        if (result.length > 0) {
+            const { user_id, email, password, username } = result[0];
+            return new User(user_id, email, password, username);
+        };
+        return undefined;
     };
 
-    public create(): Promise<boolean> {
-        return true;
+    public async create(): Promise<boolean> {
+        const result: UserData[] = await api.queryDatabase("INSERT INTO user (email, password, username) VALUES(?, ?, ?)", this._email, this._password, this.username) as UserData[];
+        return result.length > 0;
     }
 
     public async update(): Priomise<boolean> {
-        return true;
+        const result: UserData[] = await api.queryDatabase("UPDATE users  ")
     }
 
     public async delete(): Promise<boolean> {
