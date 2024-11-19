@@ -43,14 +43,25 @@ export class User {
         return undefined;
     }
 
-    public async getUserByEmailAndPassword(email: string, password: string): Promise<User | undefined> {
-        const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE email = ? AND password = ?", email, password) as UserData[];
+    public static async getUserByEmailAndPassword(email: string, password: string): Promise<User | null> {
+        try {
+            const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE email = ? AND password = ?", email, password) as UserData[];
 
-        if (result.length > 0) {
-            const { user_id, email, password, username } = result[0];
-            return new User(user_id, email, password, username);
-        };
-        return undefined;
+            if (result.length > 0) {
+                const { user_id, email, password, username } = result[0];
+                return new User(user_id, email, password, username);
+            }
+            return null;
+        }
+        catch (error: unknown) {
+            if (error instanceof Error) {
+                console.log(error.message);
+            }
+            else {
+                console.log("An unknown error occurred.");
+            }
+            return null;
+        }
     };
 
     public async create(): Promise<boolean> {

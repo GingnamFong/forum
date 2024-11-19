@@ -1,4 +1,5 @@
 import { api, url } from "@hboictcloud/api";
+import { LoginController } from "../controllers[vw-later]/LoginController";
 
 try {
     // TODO: Pas de .env bestanden aan met de gegevens van HBO-ICT.Cloud
@@ -9,30 +10,8 @@ try {
         environment: VITE_HBOICTCLOUD_ENVIRONMENT,
     });
 
-    const usernameInput: HTMLInputElement = document.getElementById("usernameInput") as HTMLInputElement;
-    const passwordInput: HTMLInputElement = document.getElementById("passwordInput") as HTMLInputElement;
-    const loginButtonElement: HTMLButtonElement = document.getElementById("loginButton") as HTMLButtonElement;
-
-    loginButtonElement.addEventListener("click", () => {
-        if (!usernameInput.value && !passwordInput.value) {
-            console.log("username & wachtwoord ontbreekt");
-            return;
-        }
-
-        if (!usernameInput.value) {
-            console.log("voeg username toe");
-            return;
-        }
-
-        if (!passwordInput.value) {
-            console.log("voeg wachtwoord toe");
-            return;
-        };
-
-        
-
-        url.redirect("home.html");
-    });
+    const loginPageElement: HTMLElement = document.querySelector(".loginPage")!;
+    new LoginController(loginPageElement);
 }
 catch (reason) {
     console.error(reason);

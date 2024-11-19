@@ -1,4 +1,5 @@
 import { api, url } from "@hboictcloud/api";
+import { User } from "../models/User";
 
 export class LoginController {
     private _view: HTMLElement;
@@ -10,30 +11,42 @@ export class LoginController {
         loginButtonElement.addEventListener("click", () => this.onClickLogin());
     }
 
-    private onClickLogin(): void {
+    private async onClickLogin(): Promise<void> {
         try {
-            const usernameInput: HTMLInputElement = document.getElementById("usernameInput") as HTMLInputElement;
+            const emailInput: HTMLInputElement = document.getElementById("emailInput") as HTMLInputElement;
             const passwordInput: HTMLInputElement = document.getElementById("passwordInput") as HTMLInputElement;
 
-            if (!usernameInput.value && !passwordInput.value) {
-                console.log("username & wachtwoord ontbreekt");
+            if (!emailInput.value && !passwordInput.value) {
+                alert("username & wachtwoord ontbreekt");
                 return;
             }
 
-            if (!usernameInput.value) {
-                console.log("voeg username toe");
+            if (!emailInput.value) {
+                alert("voeg username toe");
                 return;
             }
 
             if (!passwordInput.value) {
-                console.log("voeg wachtwoord toe");
+                alert("voeg wachtwoord toe");
                 return;
             };
 
-            url.redirect("home.html");
+            // Controleer de ingevoerde gegevens in de database
+            const emailValue: string = emailInput.value;
+            const passwordValue: string = passwordInput.value;
+            const user: User | null = await User.getUserByEmailAndPassword(emailValue, passwordValue);
+
+            if (user) {
+                url.redirect("home.html");
+                console.log("werkt");
+                document.querySelector(".dashboard")!.innerHTML = `hello ${user.username}`;
+            }
+            else {
+                alert("Ongeldige gebruikersnaam of wachtwoord. Probeer opnieuw.");
+            }
         }
         catch (error) {
             console.log(error);
         };
-    }
+    };
 }
