@@ -7,6 +7,7 @@ function handleCredentialResponse(response) {
 
     console.log("Login Success: currentUser:", user);
     alert(`Logged in successfully! Welcome, ${user.name}`);
+    window.location.href = "index.html";
 }
 
 function parseJwt(token) {
