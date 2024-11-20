@@ -1,5 +1,4 @@
 import { api, url } from "@hboictcloud/api";
-import * as bcrypt from "bcryptjs";
 
 // Structuur die wordt gebruikt met het database, zodat er geen andere waardes kunnen worden ingevoerd
 type UserData = {
@@ -42,20 +41,10 @@ try {
             return;
         }
 
-        const saltRounds: number = 10;
-        let hashedPassword: string;
-        try {
-            hashedPassword = await bcrypt.hash(passwordInput.value, saltRounds);
-        }
-        catch (error) {
-            console.error("Error hashing password:", error);
-            return;
-        }
-
         // Insert the new user with the hashed password
         const result: UserData[] = await api.queryDatabase(
             "INSERT into user(first_name, last_name, email, username, password) VALUES (?, ?, ?, ?, ?)",
-            firstNameInput.value, lastNameInput.value, emailInput.value, usernameInput.value, hashedPassword
+            firstNameInput.value, lastNameInput.value, emailInput.value, usernameInput.value, passwordInput.value
         ) as UserData[];
 
         console.log(result);
