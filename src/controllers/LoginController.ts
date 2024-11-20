@@ -1,4 +1,4 @@
-import { session, url } from "@hboictcloud/api";
+import { url } from "@hboictcloud/api";
 import { User } from "../models/User";
 
 export class LoginController {
@@ -35,16 +35,9 @@ export class LoginController {
             const user: User | null = await User.getUserByEmailAndPassword(emailInput.value, passwordInput.value);
 
             if (user) {
-                const sessionData: object = {
-                    sessionKey: this.generateSessionKey(), // Genereer een unieke sessiesleutel
-                    userData: {
-                        id: user.id,
-                        username: user.username,
-                        email: user.email,
-                    },
-                };
-                sessionStorage.setItem("sessionKey", JSON.stringify(sessionData));
-                url.redirect("home.html");
+                // alert(`Welkom: ${user.username}`);
+                // url.redirect("home.html");
+                alert(user.username);
             }
             else {
                 alert("Ongeldige gebruikersnaam of wachtwoord. Probeer opnieuw.");
@@ -54,8 +47,4 @@ export class LoginController {
             console.log(error);
         };
     };
-
-    private generateSessionKey(): string {
-        return Math.random().toString(36).substring(2) + Date.now().toString(36);
-    }
 }
