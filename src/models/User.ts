@@ -1,4 +1,5 @@
 import { api } from "@hboictcloud/api";
+import * as bcrypt from "bcryptjs";
 
 export type UserData = {
     user_id: number;
@@ -45,13 +46,21 @@ export class User {
 
     public static async getUserByEmailAndPassword(email: string, password: string): Promise<User | null> {
         try {
-            const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE email = ? AND password = ?", email, password) as UserData[];
+            const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email) as UserData[];
 
             if (result.length > 0) {
-                const { user_id, email, password, username } = result[0];
-                return new User(user_id, email, password, username);
+                const { user_id, email, password: hashedPassword, username } = result[0];
+
+                // Use bcrypt.compare to check the password
+                const isPasswordMatch: boolean = await bcrypt.compare(password, hashedPassword);
+                if (isPasswordMatch) {
+                    return new User(user_id, email, hashedPassword, username);
+                }
+                else {
+                    return null; // Password does not match
+                }
             }
-            return null;
+            return null; // No user found with the given email
         }
         catch (error: unknown) {
             if (error instanceof Error) {
@@ -62,7 +71,7 @@ export class User {
             }
             return null;
         }
-    };
+    }
 
     public async create(): Promise<boolean> {
         const result: UserData[] = await api.queryDatabase("INSERT INTO user (email, password, username) VALUES(?, ?, ?)", this._email, this._password, this.username) as UserData[];
