@@ -15,12 +15,16 @@ export class User {
     private _email: string;
     private _password: string;
     private _username: string;
+    private _firstName: string;
+    private _lastName: string;
 
-    public constructor(id: number, email: string, password: string, username: string) {
+    public constructor(id: number, email: string, password: string, username: string, firstName: string, lastName: string) {
         this._id = id;
         this._email = email;
         this._password = password;
         this._username = username;
+        this._firstName = firstName;
+        this._lastName = lastName;
     };
 
     public async doesUserExistForEmail(email: string): Promise<boolean | undefined> {
@@ -38,8 +42,8 @@ export class User {
         const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE id = ?", id) as UserData[];
 
         if (result.length > 0) {
-            const { user_id, email, password, username } = result[0];
-            return new User(user_id, email, password, username);
+            const { user_id, email, password, username, first_name, last_name } = result[0];
+            return new User(user_id, email, password, username, first_name, last_name);
         }
         return undefined;
     }
@@ -49,12 +53,12 @@ export class User {
             const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email) as UserData[];
 
             if (result.length > 0) {
-                const { user_id, email, password: hashedPassword, username } = result[0];
+                const { user_id, email, password: hashedPassword, username, first_name, last_name } = result[0];
 
                 // Use bcrypt.compare to check the password
                 const isPasswordMatch: boolean = await bcrypt.compare(password, hashedPassword);
                 if (isPasswordMatch) {
-                    return new User(user_id, email, hashedPassword, username);
+                    return new User(user_id, email, hashedPassword, username, first_name, last_name);
                 }
                 else {
                     return null; // Password does not match
@@ -114,5 +118,21 @@ export class User {
 
     public set username(username: string) {
         this._username = username;
+    };
+
+    public get first_name(): string {
+        return this._firstName;
+    };
+
+    public set first_name(first_name: string) {
+        this._firstName = first_name;
+    };
+
+    public get last_name(): string {
+        return this._lastName;
+    };
+
+    public set last_name(last_name: string) {
+        this._lastName = last_name;
     };
 }
