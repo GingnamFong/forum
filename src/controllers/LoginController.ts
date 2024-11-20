@@ -1,4 +1,4 @@
-import { session, url } from "@hboictcloud/api";
+import { url } from "@hboictcloud/api";
 import { User } from "../models/User";
 
 export class LoginController {
