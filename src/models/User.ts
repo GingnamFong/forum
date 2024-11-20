@@ -23,7 +23,7 @@ export class User {
     };
 
     public async doesUserExistForEmail(email: string): Promise<boolean | undefined> {
-        // Bekijk het database of de email al bestaat
+        // Check database if email exist.
         const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email) as UserData[];
         return result.length > 0;
     };

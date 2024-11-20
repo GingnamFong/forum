@@ -1,3 +1,5 @@
+import { api, url } from '@hboictcloud/api';
+
 function handleCredentialResponse(response) {
     // Decode the JWT token
     const jwtToken = response.credential;

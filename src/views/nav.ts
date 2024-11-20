@@ -1,9 +1,22 @@
+console.log("Navbar loaded");
+
 fetch("nav.html")
     .then(response => response.text())
     .then(data => {
         const navElement: HTMLElement | null = document.getElementById("nav");
+
         if (navElement) {
             navElement.innerHTML = data;
+
+            // Toggle the dropdown
+            const dropdownIconElement: HTMLElement | null = document.getElementById("toggleDropdown");
+
+            if (dropdownIconElement) {
+                dropdownIconElement.addEventListener("click", () => {
+                    document.getElementById("dropdown")!.classList.toggle("drop");
+                });
+            }
+
             // Now that the nav is loaded, attach event listeners to the burger menu
             const burger: HTMLElement | null = document.querySelector(".burger");
             const nav: HTMLElement | null = document.querySelector(".nav-links");
@@ -32,3 +45,4 @@ fetch("nav.html")
             console.error("Unexpected error:", error);
         }
     });
+
