@@ -1,4 +1,5 @@
 import { api, url } from "@hboictcloud/api";
+import { User } from "../models/User";
 
 // Structuur die wordt gebruikt met het database, zodat er geen andere waardes kunnen worden ingevoerd
 type UserData = {
@@ -30,14 +31,14 @@ try {
         const existingEmail: UserData[] = await api.queryDatabase("SELECT email FROM user WHERE email = ?", emailInput.value) as UserData[];
 
         if (existingEmail.length > 0) {
-            console.log("Email bestaat al. Inloggen?");
+            alert("Email bestaat al. Inloggen?");
             return;
         }
 
         const existingUsername: UserData[] = await api.queryDatabase("SELECT username FROM user WHERE username = ?", usernameInput.value) as UserData[];
 
         if (existingUsername.length > 0) {
-            console.log("Gebruikersnaam bestaal al. Kies wat anders");
+            alert("Gebruikersnaam bestaal al. Kies wat anders");
             return;
         }
 

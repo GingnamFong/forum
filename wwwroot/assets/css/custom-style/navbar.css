@@ -1,0 +1,143 @@
+/* TODO: verander de kleuren met ROOT elementen (var) */
+
+.nav {
+    margin-top: 1rem;
+    width: 100%;
+}
+
+.nav .inner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav .inner .logo {
+    width: 180px;
+}
+
+.nav .inner .logo img {
+    width: 100%;
+}
+
+.nav .inner .data {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+}
+
+.nav .inner .data .links {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+
+    font-size: 13px;
+    font-weight: 300;
+    color: #5B6167;
+
+    transition: .25s;
+}
+
+.nav .inner .data .links a:hover {
+    color: #0C0E10;
+}
+
+
+/* === ACTION STYLING === */
+.nav .actions .button-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav .button {
+    padding: 12px 15px;
+    border: none;
+    cursor: pointer;
+}
+
+.nav .button.secundary {
+    background: #D7DEE1;
+    color: #5B6167;
+
+    font-weight: 500;
+    border-radius: 2px;
+    border: 1px solid #b4bbbe;
+}
+
+.nav .button.primary {
+    background: #0C0E10;
+    color: #EDEEF1;
+
+    font-weight: 500;
+    border-radius: 2px;
+    border: 1px solid #1d2125;
+}
+
+/* === USER SELECTION === */
+.nav .userActions {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.nav .userActions .userPhoto {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #0C0E10;
+    border-radius: 3px;
+}
+
+.nav .userActions .userName {
+    font-weight: 500;
+} 
+
+.nav .userActions .dropdownIcon {
+    width: 20px;
+    height: 20px;
+}
+
+.nav .userActions .dropdown {
+    min-width: 150px;
+    position: absolute;
+    display: none;
+    margin-top: 5px;
+    top: 100%;
+    right: 0;
+}
+
+.nav .userActions .dropdown.drop {
+    display: block;
+}
+
+.nav .userPart {
+    display: flex;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.nav .userActions .dropdown .dropdownContent {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+
+    padding: 10px;
+    background-color: #E7E7EA;
+    border: 1px solid #B9BFC5;
+    border-radius: 4px;
+}
+
+.dropdownLink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.dropdownLink img {
+    width: 20px;
+    height: 20px;
+}

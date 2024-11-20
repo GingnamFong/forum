@@ -1,4 +1,4 @@
-import { api, url } from "@hboictcloud/api";
+import { url } from "@hboictcloud/api";
 import { User } from "../models/User";
 
 export class LoginController {
@@ -32,14 +32,12 @@ export class LoginController {
             };
 
             // Controleer de ingevoerde gegevens in de database
-            const emailValue: string = emailInput.value;
-            const passwordValue: string = passwordInput.value;
-            const user: User | null = await User.getUserByEmailAndPassword(emailValue, passwordValue);
+            const user: User | null = await User.getUserByEmailAndPassword(emailInput.value, passwordInput.value);
 
             if (user) {
-                url.redirect("home.html");
-                console.log("werkt");
-                document.querySelector(".dashboard")!.innerHTML = `hello ${user.username}`;
+                // alert(`Welkom: ${user.username}`);
+                // url.redirect("home.html");
+                alert(user.username);
             }
             else {
                 alert("Ongeldige gebruikersnaam of wachtwoord. Probeer opnieuw.");

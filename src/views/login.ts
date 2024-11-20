@@ -1,5 +1,5 @@
-import { api, url } from "@hboictcloud/api";
-import { LoginController } from "../controllers[vw-later]/LoginController";
+import { api } from "@hboictcloud/api";
+import { LoginController } from "../controllers/LoginController";
 
 try {
     // TODO: Pas de .env bestanden aan met de gegevens van HBO-ICT.Cloud

@@ -1,3 +1,5 @@
+import { api, url } from '@hboictcloud/api';
+
 function handleCredentialResponse(response) {
     // Decode the JWT token
     const jwtToken = response.credential;
@@ -6,7 +8,9 @@ function handleCredentialResponse(response) {
     const user = parseJwt(jwtToken);
 
     console.log("Login Success: currentUser:", user);
-    alert(`Logged in successfully! Welcome, ${user.name}`);
+    // alert(`Logged in successfully! Welcome, ${user.name}`);
+
+    // url.redirect("../../wwwroot/index.html");
 }
 
 function parseJwt(token) {
