@@ -14,14 +14,18 @@
         <div>
             <label>Email: </label>
             <input type="text" id="emailInput">
+            <span class="emailError"></span>
         </div>
         <div>
             <label>Wachtwoord: </label>
-            <input type="text" id="passwordInput">
+            <input type="password" id="passwordInput">
+            <input type="checkbox" onclick="passwordCheck()">
+            <span class="passwordError"></span>
         </div>
 
         <div>
-            <button id="loginButton">Inloggen</button>
+            <button id="loginButton">Inloggen</button><br>
+            <span class="loginError"></span>
         </div>
     </div>
 
@@ -39,6 +43,16 @@ data-callback="handleCredentialResponse">
     <a href="register.html">No account? Register / </a>
     <a href="index.html">Go Home</a>
 
+    <script>
+        function passwordCheck() {
+        const passwordInput = document.getElementById("passwordInput");
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+        } else {
+            passwordInput.type = "password";
+        }
+    }
+    </script>
     <script src="/src/views/nav.ts" type="module"></script>
     <script type="module" src="../src/views/login.ts"></script>
     <script src="/src/components/login.js"></script>
