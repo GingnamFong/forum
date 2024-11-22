@@ -1,7 +1,9 @@
 import { api } from "@hboictcloud/api";
 
+const currentPage: number = 1;
+const postsPerPage: number = 10;
+
 try {
-    // TODO: Pas de .env bestanden aan met de gegevens van HBO-ICT.Cloud
     api.configure({
         url: "https://api.hbo-ict.cloud",
         apiKey: VITE_HBOICTCLOUD_APIKEY,
@@ -25,7 +27,7 @@ try {
 
         document.querySelector(".username")!.innerHTML = `${parsedData.userData.first_name} ${parsedData.userData.last_name}`;
 
-    // const logOutElement: HTMLButtonElement = document.getElementById("logOut") as HTMLButtonElement;
+     // const logOutElement: HTMLButtonElement = document.getElementById("logOut") as HTMLButtonElement;
     // logOutElement.addEventListener("click", () => {
     //     logOutElement.innerHTML = "Are you sure? <button class='sure'>Yes</button> | <button>No</button>";
     //     document.querySelector(".sure")?.addEventListener("click", () => {
@@ -42,14 +44,16 @@ try {
         title: string;
         description: string;
         date: string;
+        user_id: string;
     }
 
-    async function fetchAndRenderPosts(): Promise<void> {
+    async function fetchAndRenderPosts(page: number): Promise<void> {
         const postContainer: HTMLDivElement = document.getElementById("postContainer") as HTMLDivElement;
 
         try {
-            // Query the database
-            const posts = await api.queryDatabase("select * from post") as Post[]; // Ensure the response is typed
+            // OFFSET for pagination
+            const offset: number = (page - 1) * postsPerPage;
+            const posts: Post[] = await api.queryDatabase(`SELECT * FROM post LIMIT ${postsPerPage} OFFSET ${offset}`);
 
             // Clear any existing content in the container
             postContainer.innerHTML = "";
@@ -68,12 +72,16 @@ try {
                 postElement.innerHTML = `
                     <h3>${post.title}</h3>
                     <p>${post.description}</p>
+                    <p>Posted by: ${post.user_id}</p>
                     <small>Posted on: ${new Date(post.date).toLocaleString()}</small>
                 `;
 
                 // Append the post element to the container
                 postContainer.appendChild(postElement);
             });
+
+            // Update pagination controls
+            updatePagination(page);
         }
         catch (error) {
             console.error("Error fetching posts:", error);
@@ -81,7 +89,32 @@ try {
         }
     }
 
-    document.addEventListener("DOMContentLoaded", fetchAndRenderPosts);
+    function updatePagination(page: number): void {
+        const paginationContainer: HTMLDivElement = document.getElementById("paginationContainer") as HTMLDivElement;
+
+        // Create pagination buttons
+        paginationContainer.innerHTML = "";
+
+        const prevButton: HTMLButtonElement = document.createElement("button");
+        prevButton.textContent = "Previous";
+        prevButton.disabled = page <= 1;
+        prevButton.addEventListener("click", async () => {
+            if (page > 1) {
+                await fetchAndRenderPosts(page - 1);
+            }
+        });
+
+        const nextButton: HTMLButtonElement = document.createElement("button");
+        nextButton.textContent = "Next";
+        nextButton.addEventListener("click", async () => {
+            await fetchAndRenderPosts(page + 1);
+        });
+
+        paginationContainer.appendChild(prevButton);
+        paginationContainer.appendChild(nextButton);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => fetchAndRenderPosts(currentPage));
 }
 catch (error) {
     console.error("Error configuring API:", error);
