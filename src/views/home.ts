@@ -1,20 +1,29 @@
-import { url } from "@hboictcloud/api";
+import { api } from "@hboictcloud/api";
 
-const sessionData: string | null = sessionStorage.getItem("sessionKey");
+try {
+    // TODO: Pas de .env bestanden aan met de gegevens van HBO-ICT.Cloud
+    api.configure({
+        url: "https://api.hbo-ict.cloud",
+        apiKey: VITE_HBOICTCLOUD_APIKEY,
+        database: VITE_HBOICTCLOUD_DATABASE,
+        environment: VITE_HBOICTCLOUD_ENVIRONMENT,
+    });
 
-interface SessionData {
-    userData: {
-        username: string;
-        first_name: string;
-        last_name: string;
-    };
-}
+    const sessionData: string | null = sessionStorage.getItem("sessionKey");
 
-if (sessionData) {
-    const parsedData: SessionData = JSON.parse(sessionData) as SessionData;
-    console.log(parsedData.userData);
+    interface SessionData {
+        userData: {
+            username: string;
+            first_name: string;
+            last_name: string;
+        };
+    }
 
-    document.querySelector(".username")!.innerHTML = `${parsedData.userData.first_name} ${parsedData.userData.last_name}`;
+    if (sessionData) {
+        const parsedData: SessionData = JSON.parse(sessionData) as SessionData;
+        console.log(parsedData.userData);
+
+        document.querySelector(".username")!.innerHTML = `${parsedData.userData.first_name} ${parsedData.userData.last_name}`;
 
     // const logOutElement: HTMLButtonElement = document.getElementById("logOut") as HTMLButtonElement;
     // logOutElement.addEventListener("click", () => {
@@ -24,62 +33,57 @@ if (sessionData) {
     //         url.redirect("index.html");
     //     });
     // });
-}
-else {
-    alert("Geen sessie gevonden. Log opnieuw in.");
-}
-// Fetch posts and render them on the home page
-interface Post {
-    title: string;
-    description: string;
-    date: string;
-}
+    }
+    else {
+        alert("Geen sessie gevonden. Log opnieuw in.");
+    }
 
-async function fetchAndRenderPosts(): Promise<void> {
-    const postContainer: HTMLDivElement = document.createElement("div");
-    postContainer.id = "postContainer";
+    interface Post {
+        title: string;
+        description: string;
+        date: string;
+    }
 
-    try {
-        const response: Response = await fetch("../models/Post");
-        if (!response.ok) throw new Error("Failed to fetch posts");
+    async function fetchAndRenderPosts(): Promise<void> {
+        const postContainer: HTMLDivElement = document.getElementById("postContainer") as HTMLDivElement;
 
-        const posts: Post[] = await response.json() as Post[];
+        try {
+            // Query the database
+            const posts = await api.queryDatabase("select * from post") as Post[]; // Ensure the response is typed
 
-        // Clear container before rendering
-        postContainer.innerHTML = "";
+            // Clear any existing content in the container
+            postContainer.innerHTML = "";
 
-        // Check if no posts are returned
-        if (posts.length === 0) {
-            const noPostsMessage: HTMLParagraphElement = document.createElement("p");
-            noPostsMessage.textContent = "No posts available.";
-            postContainer.appendChild(noPostsMessage);
-            return;
+            // Check if there are posts to display
+            if (!posts || posts.length === 0) {
+                postContainer.innerHTML = "<p>No posts available.</p>";
+                return;
+            }
+
+            // Iterate through the posts and render each one
+            posts.forEach(post => {
+                const postElement: HTMLDivElement = document.createElement("div");
+                postElement.className = "post";
+
+                postElement.innerHTML = `
+                    <h3>${post.title}</h3>
+                    <p>${post.description}</p>
+                    <small>Posted on: ${new Date(post.date).toLocaleString()}</small>
+                `;
+
+                // Append the post element to the container
+                postContainer.appendChild(postElement);
+            });
         }
-
-        // Render posts
-        posts.forEach((post: Post) => {
-            const postElement: HTMLDivElement = document.createElement("div");
-            postElement.className = "post";
-
-            postElement.innerHTML = `
-                <h3>${post.title}</h3>
-                <p>${post.description}</p>
-                <small>Posted on: ${new Date(post.date).toLocaleString()}</small>
-            `;
-
-            postContainer.appendChild(postElement);
-        });
+        catch (error) {
+            console.error("Error fetching posts:", error);
+            postContainer.innerHTML = "<p>Failed to load posts. Please try again later.</p>";
+        }
     }
-    catch (error) {
-        console.error("Error fetching posts:", error);
-        // Show error message on the page
-        const errorMessage: HTMLParagraphElement = document.createElement("p");
-        errorMessage.textContent = "Failed to load posts. Please try again later.";
-        postContainer.appendChild(errorMessage);
-    }
+
+    document.addEventListener("DOMContentLoaded", fetchAndRenderPosts);
 }
-
-// Call fetchAndRenderPosts when the page loads
-document.addEventListener("DOMContentLoaded", () => {
-    fetchAndRenderPosts().catch((error: unknown) => console.error("Error in fetchAndRenderPosts:", error));
-});
+catch (error) {
+    console.error("Error configuring API:", error);
+    alert("Failed to configure API. Please try again later.");
+}

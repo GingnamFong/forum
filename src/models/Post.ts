@@ -1,4 +1,4 @@
-import { api } from "@hboictcloud/api"; // Assuming the API is used to query the database
+import { api } from "@hboictcloud/api";
 
 // Define the structure of the Post data, similar to how UserData is defined
 export type PostData = {
