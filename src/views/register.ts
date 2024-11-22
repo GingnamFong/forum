@@ -42,6 +42,11 @@ try {
             return;
         }
 
+        if (!passwordInput.value) {
+            alert("wachtwoord is vereist");
+            return;
+        }
+
         const saltRounds: number = 10;
         let hashedPassword: string;
         try {
