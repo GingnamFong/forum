@@ -25,14 +25,13 @@ export class Post {
 
     public static async savePost(title: string, description: string, user_id: number): Promise<boolean> {
         try {
-            // const createdAt: Date = new Date();
-            const result: PostData[] = await api.queryDatabase("INSERT INTO post (title, description, user_id) VALUES (?, ?, ?)",
+            // Ipv { affectedRows: number }, PostData[]
+            const result: { affectedRows: number } = await api.queryDatabase("INSERT INTO post (title, description, user_id) VALUES (?, ?, ?)",
                 title,
                 description,
                 user_id
-                // createdAt
-            ) as PostData[];
-            return result.length > 0;
+            ) as { affectedRows: number };
+            return result.affectedRows > 0;
         }
         catch (error) {
             console.error(error);

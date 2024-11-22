@@ -31,15 +31,10 @@ try {
         const submitQuestion: HTMLButtonElement = document.querySelector(".submitQuestion")!;
 
         submitQuestion.addEventListener("click", async () => {
-            // Nieuwe Post instantie aanmaken
-            // const newPost: Post = new Post(titleHolder.value, descriptionHolder.value, parsedData.userData.id, 1);
-            // newPost.savePost
-
             const success: boolean = await Post.savePost(titleHolder.value, descriptionHolder.value, parsedData.userData.id);
 
             if (success) {
                 console.log("Post succesvol opgeslagen.");
-                alert("Post succesvol opgeslagen!");
 
                 // Eventueel de inputvelden leegmaken na succesvol opslaan
                 titleHolder.value = "";
@@ -47,8 +42,6 @@ try {
             }
             else {
                 console.error("Fout bij het opslaan van de post.");
-                titleHolder.value = "";
-                descriptionHolder.value = "";
                 // alert("Er is iets misgegaan bij het opslaan van de post. Probeer het opnieuw.");
             }
         });
