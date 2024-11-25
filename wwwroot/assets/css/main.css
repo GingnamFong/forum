@@ -1,17 +1,5 @@
-/* Import for Inter font */
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
-
-/* Imports for the HvA Style */
-@import url("./hva-style/base.css");
-@import url("./hva-style/card.css");
-@import url("./hva-style/form.css");
-@import url("./hva-style/modal.css");
-@import url("./hva-style/nav.css");
-@import url("./hva-style/pagination.css");
-@import url("./hva-style/profile.css");
-@import url("./hva-style/question.css");
-@import url("./hva-style/sidebar.css");
-@import url("./hva-style/table.css");
+@import url("");
 
 * {
     box-sizing: border-box;
@@ -21,6 +9,5 @@
 
 body {
     font-size: 1.2em;
-    color: var(--black);
     font-family: 'Inter', sans-serif;
 }
