@@ -1,5 +1,6 @@
 import { api } from "@hboictcloud/api";
 import { Post } from "../models/Post";
+// import { Nav } from "../models/Nav";
 
 try {
     api.configure({
@@ -8,6 +9,8 @@ try {
         database: VITE_HBOICTCLOUD_DATABASE,
         environment: VITE_HBOICTCLOUD_ENVIRONMENT,
     });
+    // new Nav("nav");
+
     const sessionData: string | null = sessionStorage.getItem("sessionKey");
 
     interface SessionData {
@@ -35,14 +38,13 @@ try {
 
             if (success) {
                 console.log("Post succesvol opgeslagen.");
+                console.log(await Post.getAllPosts());
 
-                // Eventueel de inputvelden leegmaken na succesvol opslaan
                 titleHolder.value = "";
                 descriptionHolder.value = "";
             }
             else {
                 console.error("Fout bij het opslaan van de post.");
-                // alert("Er is iets misgegaan bij het opslaan van de post. Probeer het opnieuw.");
             }
         });
     }

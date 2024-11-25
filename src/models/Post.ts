@@ -1,11 +1,11 @@
 import { api } from "@hboictcloud/api";
 
 type PostData = {
-    id: number;
+    post_id: number;
     title: string;
     description: string;
     user_id: number;
-    created_at: string;
+    date: string;
 };
 
 export class Post {
@@ -13,14 +13,12 @@ export class Post {
     private _title: string;
     private _description: string;
     private _userId: number;
-    private _createdAt: Date;
 
-    public constructor(title: string, description: string, userId: number, id: number, createdAt: Date) {
+    public constructor(title: string, description: string, userId: number, id: number) {
         this._id = id;
         this._title = title;
         this._description = description;
         this._userId = userId;
-        this._createdAt = createdAt;
     }
 
     public static async savePost(title: string, description: string, user_id: number): Promise<boolean> {
@@ -41,7 +39,7 @@ export class Post {
 
     public static async getAllPosts(): Promise<Post[]> {
         try {
-            const result: PostData[] = await api.queryDatabase("SELECT * FROM post ORDER BY created_at DESC") as PostData[];
+            const result: PostData[] = await api.queryDatabase("SELECT * FROM post") as PostData[];
 
             return result.map(
                 post =>
@@ -49,8 +47,7 @@ export class Post {
                         post.title,
                         post.description,
                         post.user_id,
-                        post.id,
-                        new Date(post.created_at)
+                        post.post_id
                     )
             );
         }
@@ -83,9 +80,5 @@ export class Post {
 
     public get userId(): number {
         return this._userId;
-    }
-
-    public get createdAt(): Date {
-        return this._createdAt;
     }
 }
