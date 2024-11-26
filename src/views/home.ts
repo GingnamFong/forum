@@ -27,7 +27,7 @@ try {
 
         document.querySelector(".username")!.innerHTML = `${parsedData.userData.first_name} ${parsedData.userData.last_name}`;
 
-     // const logOutElement: HTMLButtonElement = document.getElementById("logOut") as HTMLButtonElement;
+        // const logOutElement: HTMLButtonElement = document.getElementById("logOut") as HTMLButtonElement;
     // logOutElement.addEventListener("click", () => {
     //     logOutElement.innerHTML = "Are you sure? <button class='sure'>Yes</button> | <button>No</button>";
     //     document.querySelector(".sure")?.addEventListener("click", () => {
@@ -41,6 +41,7 @@ try {
     }
 
     interface Post {
+        post_id: number;
         title: string;
         description: string;
         date: string;
@@ -69,11 +70,14 @@ try {
                 const postElement: HTMLDivElement = document.createElement("div");
                 postElement.className = "post";
 
+                // Add a link to open the post in another page
                 postElement.innerHTML = `
-                    <h3>${post.title}</h3>
-                    <p>${post.description}</p>
-                    <p>Posted by: ${post.user_id}</p>
-                    <small>Posted on: ${new Date(post.date).toLocaleString()}</small>
+                    <a href="post.html?id=${post.post_id}" class="post-link">
+                        <h3>${post.title}</h3>
+                        <p>${post.description}</p>
+                        <p>Posted by: ${post.user_id}</p>
+                        <small>Posted on: ${new Date(post.date).toLocaleString()}</small>
+                    </a>
                 `;
 
                 // Append the post element to the container
