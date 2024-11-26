@@ -53,7 +53,7 @@ try {
         try {
             // OFFSET for pagination
             const offset: number = (page - 1) * postsPerPage;
-            const posts: Post[] = await api.queryDatabase(`SELECT * FROM post LIMIT ${postsPerPage} OFFSET ${offset}`);
+            const posts: Post[] = await api.queryDatabase(`SELECT * FROM post ORDER BY date DESC LIMIT ${postsPerPage} OFFSET ${offset}`);
 
             // Clear any existing content in the container
             postContainer.innerHTML = "";
