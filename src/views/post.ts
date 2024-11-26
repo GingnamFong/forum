@@ -20,11 +20,11 @@ try {
     // Function to fetch the post by ID from the URL query string
     async function fetchPost(): Promise<void> {
         const postContainer: HTMLDivElement = document.getElementById("postContainer") as HTMLDivElement;
-        
+
         // Extract the postId from the URL
         const urlParams = new URLSearchParams(window.location.search);
-        const postId = urlParams.get('id');  // Extracts the 'id' parameter from the URL
-        
+        const postId = urlParams.get("id"); // Extracts the 'id' parameter from the URL
+
         if (!postId) {
             postContainer.innerHTML = "<p>Post ID is missing in the URL.</p>";
             return;
@@ -75,7 +75,7 @@ try {
             }
 
             // Render each reply
-            replies.forEach((reply) => {
+            replies.forEach(reply => {
                 const replyElement = document.createElement("div");
                 replyElement.className = "reply";
                 replyElement.innerHTML = `
@@ -93,8 +93,8 @@ try {
 
     // Call fetchPost when the page is loaded
     document.addEventListener("DOMContentLoaded", fetchPost);
-
-} catch (error) {
+}
+catch (error) {
     console.error("Error configuring API:", error);
     alert("Failed to configure API. Please try again later.");
 }
