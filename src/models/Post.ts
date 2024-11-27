@@ -14,11 +14,37 @@ export class Post {
     private _description: string;
     private _userId: number;
 
-    public constructor(title: string, description: string, userId: number, id: number) {
-        this._id = id;
+    public constructor(postId: number, userId: number, date: string, title: string, description: string) {
+        this._postId = postId;
+        this._userId = userId;
+        this._date = date;
         this._title = title;
         this._description = description;
-        this._userId = userId;
+    }
+
+    // Method to get a post by its ID
+    public static async getPostById(postId: number): Promise<Post | null> {
+        try {
+            // Query the database for the post with the given post_id
+            const result: PostData[] = await api.queryDatabase("SELECT * FROM post WHERE post_id = ?", postId) as PostData[];
+
+            if (result.length > 0) {
+                const { post_id, user_id, date, title, description } = result[0];
+                return new Post(post_id, user_id, date, title, description);
+            }
+
+            // If no post found, return null
+            return null;
+        }
+        catch (error: unknown) {
+            if (error instanceof Error) {
+                console.log(error.message);
+            }
+            else {
+                console.log("An unknown error occurred.");
+            }
+            return null;
+        }
     }
 
     public static async savePost(title: string, description: string, user_id: number): Promise<boolean> {
@@ -40,25 +66,31 @@ export class Post {
         try {
             const result: PostData[] = await api.queryDatabase("SELECT * FROM post") as PostData[];
 
-            return result.map(
-                post =>
-                    new Post(
-                        post.title,
-                        post.description,
-                        post.user_id,
-                        post.post_id
-                    )
-            );
+            // Map the results to Post objects
+            return result.map(postData => new Post(postData.post_id, postData.user_id, postData.date, postData.title, postData.description));
         }
-        catch (error) {
-            console.error(error);
+        catch (error: unknown) {
+            if (error instanceof Error) {
+                console.log(error.message);
+            }
+            else {
+                console.log("An unknown error occurred.");
+            }
             return [];
         }
     }
 
-    // Getters en setters
-    public get id(): number | null {
-        return this._id;
+    // Getter methods for the Post class
+    public get postId(): number {
+        return this._postId;
+    }
+
+    public get userId(): number {
+        return this._userId;
+    }
+
+    public get date(): string {
+        return this._date;
     }
 
     public get title(): string {
@@ -73,11 +105,20 @@ export class Post {
         return this._description;
     }
 
-    public set description(value: string) {
-        this._description = value;
+    // Setter methods for the Post class
+    public set postId(postId: number) {
+        this._postId = postId;
     }
 
-    public get userId(): number {
-        return this._userId;
+    public set userId(userId: number) {
+        this._userId = userId;
+    }
+
+    public set date(date: string) {
+        this._date = date;
+    }
+
+    public set description(value: string) {
+        this._description = value;
     }
 }

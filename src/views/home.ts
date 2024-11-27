@@ -2,6 +2,9 @@ import { api } from "@hboictcloud/api";
 import { Post } from "../models/Post";
 import { Nav } from "../models/Nav";
 
+const currentPage: number = 1;
+const postsPerPage: number = 10;
+
 try {
     api.configure({
         url: "https://api.hbo-ict.cloud",
@@ -51,7 +54,88 @@ try {
     else {
         alert("Geen sessie gevonden. Log opnieuw in.");
     }
+
+    interface Post {
+        post_id: number;
+        title: string;
+        description: string;
+        date: string;
+        user_id: string;
+    }
+
+    async function fetchAndRenderPosts(page: number): Promise<void> {
+        const postContainer: HTMLDivElement = document.getElementById("postContainer") as HTMLDivElement;
+
+        try {
+            // OFFSET for pagination
+            const offset: number = (page - 1) * postsPerPage;
+            const posts: Post[] = await api.queryDatabase(`SELECT * FROM post ORDER BY date DESC LIMIT ${postsPerPage} OFFSET ${offset}`);
+
+            // Clear any existing content in the container
+            postContainer.innerHTML = "";
+
+            // Check if there are posts to display
+            if (!posts || posts.length === 0) {
+                postContainer.innerHTML = "<p>No posts available.</p>";
+                return;
+            }
+
+            // Iterate through the posts and render each one
+            posts.forEach(post => {
+                const postElement: HTMLDivElement = document.createElement("div");
+                postElement.className = "post";
+
+                // Add a link to open the post in another page
+                postElement.innerHTML = `
+                    <a href="post.html?id=${post.post_id}" class="post-link">
+                        <h3>${post.title}</h3>
+                        <p>${post.description}</p>
+                        <p>Posted by: ${post.user_id}</p>
+                        <small>Posted on: ${new Date(post.date).toLocaleString()}</small>
+                    </a>
+                `;
+
+                // Append the post element to the container
+                postContainer.appendChild(postElement);
+            });
+
+            // Update pagination controls
+            updatePagination(page);
+        }
+        catch (error) {
+            console.error("Error fetching posts:", error);
+            postContainer.innerHTML = "<p>Failed to load posts. Please try again later.</p>";
+        }
+    }
+
+    function updatePagination(page: number): void {
+        const paginationContainer: HTMLDivElement = document.getElementById("paginationContainer") as HTMLDivElement;
+
+        // Create pagination buttons
+        paginationContainer.innerHTML = "";
+
+        const prevButton: HTMLButtonElement = document.createElement("button");
+        prevButton.textContent = "Previous";
+        prevButton.disabled = page <= 1;
+        prevButton.addEventListener("click", async () => {
+            if (page > 1) {
+                await fetchAndRenderPosts(page - 1);
+            }
+        });
+
+        const nextButton: HTMLButtonElement = document.createElement("button");
+        nextButton.textContent = "Next";
+        nextButton.addEventListener("click", async () => {
+            await fetchAndRenderPosts(page + 1);
+        });
+
+        paginationContainer.appendChild(prevButton);
+        paginationContainer.appendChild(nextButton);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => fetchAndRenderPosts(currentPage));
 }
 catch (error) {
-    console.error(error);
+    console.error("Error configuring API:", error);
+    alert("Failed to configure API. Please try again later.");
 }
