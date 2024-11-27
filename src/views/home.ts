@@ -27,14 +27,6 @@ try {
 
         document.querySelector(".username")!.innerHTML = `${parsedData.userData.first_name} ${parsedData.userData.last_name}`;
 
-        // const logOutElement: HTMLButtonElement = document.getElementById("logOut") as HTMLButtonElement;
-    // logOutElement.addEventListener("click", () => {
-    //     logOutElement.innerHTML = "Are you sure? <button class='sure'>Yes</button> | <button>No</button>";
-    //     document.querySelector(".sure")?.addEventListener("click", () => {
-    //         sessionStorage.removeItem("sessionKey");
-    //         url.redirect("index.html");
-    //     });
-    // });
     }
     else {
         alert("Geen sessie gevonden. Log opnieuw in.");
