@@ -1,20 +1,18 @@
 import { api } from "@hboictcloud/api";
 
-// Define the structure of the Post data, similar to how UserData is defined
-export type PostData = {
+type PostData = {
     post_id: number;
-    user_id: number;
-    date: string;
     title: string;
     description: string;
+    user_id: number;
+    date: string;
 };
 
 export class Post {
-    private _postId: number;
-    private _userId: number;
-    private _date: string;
+    private _id: number;
     private _title: string;
     private _description: string;
+    private _userId: number;
 
     public constructor(postId: number, userId: number, date: string, title: string, description: string) {
         this._postId = postId;
@@ -49,10 +47,24 @@ export class Post {
         }
     }
 
-    // Method to get all posts from the database
+    public static async savePost(title: string, description: string, user_id: number): Promise<boolean> {
+        try {
+            // Ipv { affectedRows: number }, PostData[]
+            const result: { affectedRows: number } = await api.queryDatabase("INSERT INTO post (title, description, user_id) VALUES (?, ?, ?)",
+                title,
+                description,
+                user_id
+            ) as { affectedRows: number };
+            return result.affectedRows > 0;
+        }
+        catch (error) {
+            console.error(error);
+            return false;
+        }
+    }
+
     public static async getAllPosts(): Promise<Post[]> {
         try {
-            // Query the database for all posts
             const result: PostData[] = await api.queryDatabase("SELECT * FROM post") as PostData[];
 
             // Map the results to Post objects
@@ -86,6 +98,10 @@ export class Post {
         return this._title;
     }
 
+    public set title(value: string) {
+        this._title = value;
+    }
+
     public get description(): string {
         return this._description;
     }
@@ -101,6 +117,8 @@ export class Post {
 
     public set date(date: string) {
         this._date = date;
+    public set description(value: string) {
+        this._description = value;
     }
 
     public set title(title: string) {
@@ -109,5 +127,7 @@ export class Post {
 
     public set description(description: string) {
         this._description = description;
+    public get userId(): number {
+        return this._userId;
     }
 }

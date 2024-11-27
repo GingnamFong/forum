@@ -1,5 +1,6 @@
 import { api, url } from "@hboictcloud/api";
 import * as bcrypt from "bcryptjs";
+import { Nav } from "../models/Nav";
 
 // Structuur die wordt gebruikt met het database, zodat er geen andere waardes kunnen worden ingevoerd
 type UserData = {
@@ -18,6 +19,8 @@ try {
         database: VITE_HBOICTCLOUD_DATABASE,
         environment: VITE_HBOICTCLOUD_ENVIRONMENT,
     });
+
+    new Nav("nav");
 
     const firstNameInput: HTMLInputElement = document.getElementById("first_name") as HTMLInputElement;
     const lastNameInput: HTMLInputElement = document.getElementById("last_name") as HTMLInputElement;
@@ -39,6 +42,11 @@ try {
 
         if (existingUsername.length > 0) {
             alert("Gebruikersnaam bestaal al. Kies wat anders");
+            return;
+        }
+
+        if (!passwordInput.value) {
+            alert("wachtwoord is vereist");
             return;
         }
 

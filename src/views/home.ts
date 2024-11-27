@@ -1,4 +1,6 @@
 import { api } from "@hboictcloud/api";
+import { Post } from "../models/Post";
+import { Nav } from "../models/Nav";
 
 const currentPage: number = 1;
 const postsPerPage: number = 10;
@@ -10,11 +12,13 @@ try {
         database: VITE_HBOICTCLOUD_DATABASE,
         environment: VITE_HBOICTCLOUD_ENVIRONMENT,
     });
+    new Nav("nav");
 
     const sessionData: string | null = sessionStorage.getItem("sessionKey");
 
     interface SessionData {
         userData: {
+            id: number;
             username: string;
             first_name: string;
             last_name: string;
@@ -23,22 +27,37 @@ try {
 
     if (sessionData) {
         const parsedData: SessionData = JSON.parse(sessionData) as SessionData;
-        console.log(parsedData.userData);
+        // console.log(parsedData.userData);
 
         document.querySelector(".username")!.innerHTML = `${parsedData.userData.first_name} ${parsedData.userData.last_name}`;
 
-        // const logOutElement: HTMLButtonElement = document.getElementById("logOut") as HTMLButtonElement;
-    // logOutElement.addEventListener("click", () => {
-    //     logOutElement.innerHTML = "Are you sure? <button class='sure'>Yes</button> | <button>No</button>";
-    //     document.querySelector(".sure")?.addEventListener("click", () => {
-    //         sessionStorage.removeItem("sessionKey");
-    //         url.redirect("index.html");
-    //     });
-    // });
+        // const allPosts: HTMLDivElement | null = document.getElementById("posts");
+        const titleHolder: HTMLInputElement = document.getElementById("titleHolder") as HTMLInputElement;
+        const descriptionHolder: HTMLInputElement = document.getElementById("textHolder") as HTMLInputElement;
+        const submitQuestion: HTMLButtonElement = document.querySelector(".submitQuestion")!;
+
+        submitQuestion.addEventListener("click", async () => {
+            const success: boolean = await Post.savePost(titleHolder.value, descriptionHolder.value, parsedData.userData.id);
+
+            if (success) {
+                console.log("Post succesvol opgeslagen.");
+                console.log(await Post.getAllPosts());
+
+                titleHolder.value = "";
+                descriptionHolder.value = "";
+            }
+            else {
+                console.error("Fout bij het opslaan van de post.");
+            }
+        });
     }
     else {
         alert("Geen sessie gevonden. Log opnieuw in.");
     }
+}
+catch (error) {
+    console.error(error);
+}
 
     interface Post {
         post_id: number;

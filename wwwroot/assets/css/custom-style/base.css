@@ -1,0 +1,26 @@
+:root {
+    --black: #0C0E10;
+    --white: #EDEEF1;
+    --light-grey: #D7DEE1;
+    --lightest-grey: #BBC4C9;
+    --paragraph: #5B6167;
+    --bg-white: #EDEEF1;
+    --error: #C55543;
+    --off-white: #F7F8F9;
+}
+
+.container {
+    max-width: 1200px;
+    width: 90%;
+    margin: 0 auto;
+    padding: 1rem;
+    /* background-color: #f9f9f9; */
+    /* border: 1px solid #ddd; */
+    border-radius: 5px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0.5rem;
+    }
+}

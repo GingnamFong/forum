@@ -1,5 +1,6 @@
 import { api } from "@hboictcloud/api";
 import { LoginController } from "../controllers/LoginController";
+import { Nav } from "../models/Nav";
 
 try {
     // TODO: Pas de .env bestanden aan met de gegevens van HBO-ICT.Cloud
@@ -12,6 +13,8 @@ try {
 
     const loginPageElement: HTMLElement = document.querySelector(".loginPage")!;
     new LoginController(loginPageElement);
+
+    new Nav("nav");
 }
 catch (reason) {
     console.error(reason);
