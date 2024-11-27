@@ -12,3 +12,12 @@ body {
     font-size: 1.2em;
     font-family: 'Inter', sans-serif;
 }
+
+li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: var(--black);
+}

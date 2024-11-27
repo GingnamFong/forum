@@ -1,7 +1,9 @@
-// import { Nav } from "../models/Nav";
+import { Nav } from "../models/Nav";
 
-// export class NavController {
-//     public constructor(navId: string) {
-//         new Nav(navId);
-//     }
-// }
+export class NavController {
+    private nav: Nav;
+
+    public constructor(navId: string) {
+        this.nav = new Nav(navId);
+    }
+}

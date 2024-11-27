@@ -28,6 +28,10 @@
     width: 100%;
 }
 
+.nav .inner .data .links .link a {
+    color: var(--paragraph);
+}
+
 .nav .inner .data .links {
     list-style: none;
     display: flex;
@@ -35,7 +39,7 @@
 
     font-size: 13px;
     font-weight: 300;
-    color: #5B6167;
+    color: var(--paragraph);
 
     transition: .25s;
 }
@@ -54,26 +58,33 @@
 
 .nav .button {
     padding: 12px 15px;
+    font-size: 16px;
     border: none;
     cursor: pointer;
+    border-radius: 50px;
+    
 }
 
 .nav .button.secundary {
-    background: #D7DEE1;
-    color: #5B6167;
-
+    background: var(--light-grey);
+    color: var(--black);
     font-weight: 500;
-    border-radius: 2px;
-    border: 1px solid #b4bbbe;
+    transition: .25s;
+}
+
+.nav .button.secundary:hover {
+    background-color: #e1ecf0;
 }
 
 .nav .button.primary {
-    background: #0C0E10;
-    color: #EDEEF1;
-
+    background: var(--black);
+    color: var(--white);
     font-weight: 500;
-    border-radius: 2px;
-    border: 1px solid #1d2125;
+    transition: .25s;
+}
+
+.nav .button.primary:hover {
+    background: #272525;
 }
 
 /* === USER SELECTION === */
@@ -136,6 +147,14 @@
     align-items: center;
     justify-content: space-between;
     font-size: 14px;
+}
+
+.dropdownLinkData {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    color: #000;
 }
 
 .dropdownLink img {

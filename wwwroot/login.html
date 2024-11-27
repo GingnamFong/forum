@@ -4,32 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>xchange | Login</title>
-
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="shortcut icon" href="assets/img/logo.svg" type="image/x-icon">
 </head>
 <body>
-    <div id="nav"></div>
-    <h1>Login</h1>
+    <nav class="nav" id="nav"></nav>
 
-    <div class="loginPage">
-        <div>
-            <label>Email: </label>
-            <input type="text" id="emailInput">
-            <span class="emailError"></span>
+    <main class="container">
+        <h1>Login</h1>
+
+        <div class="loginPage">
+            <div>
+                <label>Email: </label>
+                <input type="text" id="emailInput">
+                <span class="emailError"></span>
+            </div>
+            <div>
+                <label>Wachtwoord: </label>
+                <input type="password" id="passwordInput">
+                <input type="checkbox" onclick="passwordCheck()">
+                <span class="passwordError"></span>
+            </div>
+
+            <div>
+                <button id="loginButton">Inloggen</button><br>
+                <span class="loginError"></span>
+            </div>
         </div>
-        <div>
-            <label>Wachtwoord: </label>
-            <input type="password" id="passwordInput">
-            <input type="checkbox" onclick="passwordCheck()">
-            <span class="passwordError"></span>
-        </div>
-
-        <div>
-            <button id="loginButton">Inloggen</button><br>
-            <span class="loginError"></span>
-        </div>
-    </div>
-
-
     
 <!-- Google Sign-In Button -->
 <div id="g_id_onload"
@@ -42,6 +43,7 @@ data-callback="handleCredentialResponse">
     <br>
     <a href="register.html">No account? Register / </a>
     <a href="index.html">Go Home</a>
+</main>
 
     <script>
         function passwordCheck() {
@@ -57,5 +59,6 @@ data-callback="handleCredentialResponse">
     <script type="module" src="../src/views/login.ts"></script>
     <script src="/src/components/login.js"></script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <!-- <script src="/src/models/Nav.ts"></script> -->
 </body>
 </html>

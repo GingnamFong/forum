@@ -1,6 +1,6 @@
 import { api } from "@hboictcloud/api";
 import { Post } from "../models/Post";
-// import { Nav } from "../models/Nav";
+import { Nav } from "../models/Nav";
 
 try {
     api.configure({
@@ -9,7 +9,7 @@ try {
         database: VITE_HBOICTCLOUD_DATABASE,
         environment: VITE_HBOICTCLOUD_ENVIRONMENT,
     });
-    // new Nav("nav");
+    new Nav("nav");
 
     const sessionData: string | null = sessionStorage.getItem("sessionKey");
 

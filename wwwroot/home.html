@@ -5,21 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="assets/css/main.css">
-    
+    <link rel="shortcut icon" href="assets/img/logo.svg" type="image/x-icon">
 </head>
 <body>
-    <nav id="nav"></nav>
+    <nav class="nav" id="nav"></nav>
 
-    <h1 class="dashboard">Welkom <span class="username"></span></h1>
+    <main class="container">
+        <h1 class="dashboard">Welkom <span class="username"></span></h1>
 
-    <input type="text" id="titleHolder" placeholder="titel van vraag">
-    <input type="text" id="textHolder" placeholder="descriptie"><br>
-    <button class="submitQuestion">nieuwe vraag</button>
-    
+        <input type="text" id="titleHolder" placeholder="titel van vraag">
+        <input type="text" id="textHolder" placeholder="descriptie"><br>
+        <button class="submitQuestion">nieuwe vraag</button>
+    </main>
 </body>
 
 
-<script type="module" src="/src/views/nav.ts"></script>
+<!-- <script type="module" src="/src/views/nav.ts"></script> -->
 <script type="module" src="/src/controllers/LoginController.ts"></script>
 <script type="module" src="/src/views/home.ts"></script>
 </html>
