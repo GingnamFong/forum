@@ -54,10 +54,6 @@ try {
     else {
         alert("Geen sessie gevonden. Log opnieuw in.");
     }
-}
-catch (error) {
-    console.error(error);
-}
 
     interface Post {
         post_id: number;

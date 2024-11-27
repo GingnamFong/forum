@@ -117,17 +117,9 @@ export class Post {
 
     public set date(date: string) {
         this._date = date;
+    }
+
     public set description(value: string) {
         this._description = value;
-    }
-
-    public set title(title: string) {
-        this._title = title;
-    }
-
-    public set description(description: string) {
-        this._description = description;
-    public get userId(): number {
-        return this._userId;
     }
 }
