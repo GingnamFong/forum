@@ -9,10 +9,11 @@ type PostData = {
 };
 
 export class Post {
-    private _id: number;
+    private _postId: number;
     private _title: string;
     private _description: string;
     private _userId: number;
+    private _date: string;
 
     public constructor(postId: number, userId: number, date: string, title: string, description: string) {
         this._postId = postId;
@@ -80,7 +81,7 @@ export class Post {
         }
     }
 
-    // Getter methods for the Post class
+    // Getters
     public get postId(): number {
         return this._postId;
     }
@@ -103,19 +104,6 @@ export class Post {
 
     public get description(): string {
         return this._description;
-    }
-
-    // Setter methods for the Post class
-    public set postId(postId: number) {
-        this._postId = postId;
-    }
-
-    public set userId(userId: number) {
-        this._userId = userId;
-    }
-
-    public set date(date: string) {
-        this._date = date;
     }
 
     public set description(value: string) {
