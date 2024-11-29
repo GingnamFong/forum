@@ -29,6 +29,7 @@ try {
     const passwordInput: HTMLInputElement = document.getElementById("password") as HTMLInputElement;
 
     const registerButtonElement: HTMLButtonElement = document.getElementById("register-button") as HTMLButtonElement;
+    console.log(registerButtonElement);
 
     registerButtonElement.addEventListener("click", async () => {
         const existingEmail: UserData[] = await api.queryDatabase("SELECT email FROM user WHERE email = ?", emailInput.value) as UserData[];
@@ -68,6 +69,10 @@ try {
 
         console.log(result);
 
+        url.redirect("login.html");
+    });
+
+    document.querySelector(".redirect-button")?.addEventListener("click", () => {
         url.redirect("login.html");
     });
 }

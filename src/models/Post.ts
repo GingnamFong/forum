@@ -50,7 +50,6 @@ export class Post {
 
     public static async savePost(title: string, description: string, user_id: number): Promise<boolean> {
         try {
-            // Ipv { affectedRows: number }, PostData[]
             const result: { affectedRows: number } = await api.queryDatabase("INSERT INTO post (title, description, user_id) VALUES (?, ?, ?)",
                 title,
                 description,

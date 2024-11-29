@@ -1,3 +1,4 @@
+import { api } from "@hboictcloud/api";
 import * as express from "express";
 import { Request, Response } from "express";
 import { Post } from "../models/Post";

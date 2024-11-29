@@ -1,0 +1,69 @@
+.register-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.register-main .box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    height: 100%;
+    align-items: center;
+}
+
+.register-main .box .right {
+    display: flex;
+    justify-content: space-around;
+}
+
+
+.register-main {
+    width: 100%;
+}
+
+.register-main .left, 
+.register-main .right{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.register-main .right {
+    padding: 30px;
+    background-color: white;
+}
+
+
+.register-main .box .right {
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    /* justify-content: space-around; */
+    gap: 50px;
+}
+
+.register-main .box .heading-info {
+    text-align: center;
+}
+
+.register-main .box .heading-info h1 {
+    font-size: 45px;
+    font-weight: 600;
+}
+
+.register-main .box .heading-info p {
+    color: var(--paragraph);
+    font-weight: 300;
+}
+
+.register-main .box .right img {
+    width: 45px;
+    height: 45px;
+}
+
+.register-main .input-data-50 {
+    display: flex;
+    gap: 20px;
+}

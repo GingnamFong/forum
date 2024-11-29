@@ -1,6 +1,8 @@
 import { api } from "@hboictcloud/api";
 import * as bcrypt from "bcryptjs";
 
+// exporteren weghalen
+// werken met new User ipv userData model
 export type UserData = {
     user_id: number;
     first_name: string;
@@ -49,6 +51,7 @@ export class User {
         return result.length > 0;
     };
 
+    // static maken
     public async getUserById(id: number): Promise<User | undefined> {
         const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE id = ?", id) as UserData[];
 
@@ -93,6 +96,7 @@ export class User {
         return result.length > 0;
     }
 
+    // argumenten toevoegen voor wat de user wilt toevoegen
     public async update(): Promise<boolean> {
         const result: UserData[] = await api.queryDatabase("UPDATE users SET username = ?, password = ? WHERE id = ?", this._username, this._password, this._id) as UserData[];
         return result.length > 0;
