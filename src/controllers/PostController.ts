@@ -24,12 +24,12 @@ postRouter.get("/posts", async (req: Request, res: Response) => {
 // Route to get a specific post by ID
 postRouter.get("/posts/:id", async (req: Request, res: Response) => {
     try {
-        const postId = parseInt(req.params.id, 10);
+        const postId: number = parseInt(req.params.id, 10);
         if (isNaN(postId)) {
             return res.status(400).json({ message: "Invalid post ID." });
         }
 
-        const post = await Post.getPostById(postId);
+        const post: Post = await Post.getPostById(postId) as Post;
         if (!post) {
             return res.status(404).json({ message: "Post not found." });
         }

@@ -1,0 +1,10 @@
+.postContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.post {
+    background-color: var(--off-white);
+    padding: 20px;
+}

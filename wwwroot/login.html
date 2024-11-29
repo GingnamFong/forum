@@ -5,45 +5,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>xchange | Login</title>
     <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/login.css">
+
     <link rel="shortcut icon" href="assets/img/logo.svg" type="image/x-icon">
 </head>
 <body>
     <nav class="nav" id="nav"></nav>
-
-    <main class="container">
-        <h1>Login</h1>
-
-        <div class="loginPage">
-            <div>
-                <label>Email: </label>
-                <input type="text" id="emailInput">
-                <span class="emailError"></span>
+    <main class="login-main">
+        <div class="container box">
+            <div class="left">
+                <div class="heading-intro">
+                    <h2>Deel je uitdaging,<br>ontdek samen de oplossing.</h2>
+                    <p>Want codeerproblemen zijn er om samen op te lossen.</p>
+                </div>
             </div>
-            <div>
-                <label>Wachtwoord: </label>
-                <input type="password" id="passwordInput">
-                <input type="checkbox" onclick="passwordCheck()">
-                <span class="passwordError"></span>
-            </div>
+        
+            <div class="right">
+                <img src="assets/img/logo.svg" alt="">
 
-            <div>
-                <button id="loginButton">Inloggen</button><br>
-                <span class="loginError"></span>
+                <div class="heading-info">
+                    <h1>Welkom terug</h1>
+                    <p>Voeg uw informatie toe om te kunnen inloggen! </p>
+                </div>
+
+                <div class="info">
+                    <div class="inputs">
+                        <div class="input-data">
+                            <label>Email: </label>
+                            <input type="text" id="emailInput">
+                            <span class="emailError"></span>
+                        </div>
+                        <div class="input-data">
+                            <label>Wachtwoord: </label>
+                                <input type="password" id="passwordInput">
+                            <span class="passwordError"></span>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button id="loginButton">Inloggen</button>
+                        <div id="g_id_onload" data-client_id="17993556773-ft9qbb11icuimrtbs4jiv6mqqv0ugnjc.apps.googleusercontent.com" data-auto_prompt="false" data-callback="handleCredentialResponse"></div>
+                        <div class="g_id_signin" data-type="standard"></div>
+                    </div>
+                </div>
+
+                <span class="redirect">Geen account? <p class="redirect-button">Meld je aan</p></span>
             </div>
         </div>
+    </main>
     
 <!-- Google Sign-In Button -->
-<div id="g_id_onload"
-data-client_id="17993556773-ft9qbb11icuimrtbs4jiv6mqqv0ugnjc.apps.googleusercontent.com"
-data-auto_prompt="false"
-data-callback="handleCredentialResponse">
-</div>
-
-<div class="g_id_signin" data-type="standard"></div>
-    <br>
-    <a href="register.html">No account? Register / </a>
-    <a href="index.html">Go Home</a>
-</main>
 
     <script>
         function passwordCheck() {
@@ -55,10 +66,9 @@ data-callback="handleCredentialResponse">
         }
     }
     </script>
-    <script src="/src/views/nav.ts" type="module"></script>
     <script type="module" src="../src/views/login.ts"></script>
     <script src="/src/components/login.js"></script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <!-- <script src="/src/models/Nav.ts"></script> -->
+    <script src="/src/models/Nav.ts"></script>
 </body>
 </html>

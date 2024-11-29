@@ -1,0 +1,64 @@
+.login-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-main .box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    height: 100%;
+    align-items: center;
+}
+
+.login-main .box .right {
+    display: flex;
+    justify-content: space-around;
+}
+
+
+.login-main {
+    width: 100%;
+}
+
+.login-main .left, 
+.login-main .right{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.login-main .right {
+    padding: 30px;
+    background-color: white;
+}
+
+
+.login-main .box .right {
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    /* justify-content: space-around; */
+    gap: 50px;
+}
+
+.login-main .box .heading-info {
+    text-align: center;
+}
+
+.login-main .box .heading-info h1 {
+    font-size: 45px;
+    font-weight: 600;
+}
+
+.login-main .box .heading-info p {
+    color: var(--paragraph);
+    font-weight: 300;
+}
+
+.login-main .box .right img {
+    width: 45px;
+    height: 45px;
+}

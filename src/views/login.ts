@@ -1,4 +1,4 @@
-import { api } from "@hboictcloud/api";
+import { api, url } from "@hboictcloud/api";
 import { LoginController } from "../controllers/LoginController";
 import { Nav } from "../models/Nav";
 
@@ -15,6 +15,10 @@ try {
     new LoginController(loginPageElement);
 
     new Nav("nav");
+
+    document.querySelector(".redirect-button")?.addEventListener("click", () => {
+        url.redirect("register.html");
+    });
 }
 catch (reason) {
     console.error(reason);

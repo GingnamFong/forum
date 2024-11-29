@@ -24,3 +24,90 @@
         padding: 0.5rem;
     }
 }
+
+.heading-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.heading-intro h2 {
+    font-weight: 600;
+    font-size: 40px;
+}
+
+.heading-intro p {
+    max-width: 80%;
+}
+
+.inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.inputs .input-data {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.inputs .input-data label {
+    position: relative;
+    font-size: 15px;
+    color: var(--paragraph);
+}
+
+
+.inputs .input-data input {
+    height: 15px;
+    padding: 15px 0;
+    outline: none;
+    border: none;
+    border-bottom: 1px solid var(--black);
+}
+
+.right .info {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+
+    width: 100%;
+}
+
+.right .info .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.right .info .actions button {
+    height: 45px;
+    border-radius: 50px;
+    outline: none;
+    border: none;
+    background-color: var(--black);
+    color: var(--white);
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+button {
+    outline: none;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.redirect {
+    font-size: 12px;
+    display: flex;
+    gap: 5px;
+}
+
+.redirect-button {
+    cursor: pointer;
+    font-weight: 500;
+}
