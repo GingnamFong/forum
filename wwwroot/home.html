@@ -1,67 +1,31 @@
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Home</title> <style>
-            #postContainer {
-                margin: 20px auto;
-                padding: 20px;
-                width: 90%;
-                max-width: 800px;
-                background-color: #f9f9f9;
-                border: 1px solid #ddd;
-                border-radius: 8px;
-                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            }
-    
-            .post {
-                margin-bottom: 20px;
-                padding: 15px;
-                background-color: #ffffff;
-                border: 1px solid #ddd;
-                border-radius: 5px;
-                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-            }
-    
-            .post h3 {
-                margin: 0 0 10px;
-                font-size: 1.25em;
-                color: #333;
-            }
-    
-            .post p {
-                margin: 0 0 5px;
-                color: #555;
-                font-size: 0.9em;
-            }
-    
-            .post small {
-                color: #888;
-                font-size: 0.8em;
-            }
-        </style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="shortcut icon" href="assets/img/logo.svg" type="image/x-icon">
+</head>
+<body>
+    <nav class="nav" id="nav"></nav>
 
-    </head>
-    <body>
-        <nav id="nav"></nav>
+    <main class="container">
         <h1 class="dashboard">Welkom <span class="username"></span></h1>
 
         <input type="text" id="titleHolder" placeholder="titel van vraag">
         <input type="text" id="textHolder" placeholder="descriptie"><br>
         <button class="submitQuestion">nieuwe vraag</button>
-
-        <button class="logout" id="logOut">Uitloggen</button>
-
+    
         <div id="postContainer"></div>
         <div id="paginationContainer"></div>
-        
 
-        
+        </main>
 
     </body>
 
-    <script type="module" src="/src/views/nav.ts"></script>
-    <script type="module" src="/src/controllers/LoginController.ts"></script>
-    <script type="module" src="/src/views/home.ts"></script>
-    </html>
+
+<!-- <script type="module" src="/src/views/nav.ts"></script> -->
+<script type="module" src="/src/controllers/LoginController.ts"></script>
+<script type="module" src="/src/views/home.ts"></script>
+</html>

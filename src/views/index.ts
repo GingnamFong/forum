@@ -1,5 +1,5 @@
 import "../hicConfig";
-import { Post } from "../models/Post";
+import { Nav } from "../models/Nav";
 // import { BannerController } from "../controllers[vw-later]/BannerController";
 
 console.log("Welkom bij Code Exchange!");
@@ -7,9 +7,7 @@ console.log("Welkom bij Code Exchange!");
 // Verwijder vanaf hier
 
 function app(): void {
-    // const view: HTMLElement = document.querySelector("#banner-container") as HTMLElement;
-    // const bannerController: BannerController = new BannerController(view);
-    // bannerController.render();
+    new Nav("nav");
 }
 
 app();

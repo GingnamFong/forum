@@ -28,9 +28,20 @@ export class User {
     };
 
     public async doesUserExistForEmail(email: string): Promise<boolean | undefined> {
-        // Check database if email exist.
-        const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email) as UserData[];
-        return result.length > 0;
+        // Check database if email already exists.
+        try {
+            const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email) as UserData[];
+            return result.length > 0;
+        }
+        catch (error: unknown) {
+            if (error instanceof Error) {
+                console.log(error.message);
+            }
+            else {
+                console.log("An unknown error occurred.");
+            }
+            return true;
+        }
     };
 
     public async doesUserExistForUsername(username: string): Promise<boolean | undefined> {
