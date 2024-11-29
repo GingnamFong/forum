@@ -3,8 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title> <style>
-        #postContainer {
+    <title>Document</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="shortcut icon" href="assets/img/logo.svg" type="image/x-icon">
+</head>
+<body>
+    <nav class="nav" id="nav"></nav>
+    <style>
+        #postContainer, #replyContainer, #replyForm {
             margin: 20px auto;
             padding: 20px;
             width: 90%;
@@ -45,24 +51,21 @@
 </head>
 <body>
     <nav id="nav"></nav>
-    <h1 class="dashboard">Welkom</h1>
-
-    <input type="text" id="titleHolder" placeholder="titel van vraag">
-    <input type="text" id="textHolder" placeholder="descriptie"><br>
-    <button class="submitQuestion">nieuwe vraag</button>
+    <span class="username"></span>
 
     <div id="postContainer"></div>
     <div id="replyContainer"></div>
-    
     <form id="replyForm">
-        <textarea id="replyContent" placeholder="Write your reply..."></textarea>
-        <button type="submit">Post Reply</button>
+        <input type="text" id="replyTitle" placeholder="Reply Title" required />
+        <textarea id="replyDescription" placeholder="Reply Description" required></textarea>
+        <button type="submit">Submit Reply</button>
     </form>
+    
     
 
 </body>
 
-<script type="module" src="/src/views/nav.ts"></script>
+
 <script type="module" src="/src/controllers/LoginController.ts"></script>
 <script type="module" src="/src/views/post.ts"></script>
 </html>

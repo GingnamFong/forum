@@ -1,7 +1,7 @@
+import "../hicConfig";
 import { api } from "@hboictcloud/api";
 import { Post } from "../models/Post";
 import { Nav } from "../models/Nav";
-import "../hicConfig";
 
 const currentPage: number = 1;
 const postsPerPage: number = 10;

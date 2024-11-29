@@ -1,5 +1,4 @@
-import { api } from "@hboictcloud/api";
-import { Reply } from "../models/Reply";
+import { ReplyModel } from "../models/Reply";
 
 export class ReplyController {
     /**
@@ -24,14 +23,14 @@ export class ReplyController {
                 replyElement.className = "reply";
 
                 replyElement.innerHTML = `
-                    <p>${reply.reply}</p>
+                    <h4>${reply.title}</h4>
+                    <p>${reply.description}</p>
                     <small>By User: ${reply.user_id} on ${new Date(reply.date).toLocaleString()}</small>
                 `;
 
                 replyContainer.appendChild(replyElement);
             });
-        }
-        catch (error) {
+        } catch (error) {
             console.error("Error rendering replies:", error);
             replyContainer.innerHTML = "<p>Failed to load replies. Please try again later.</p>";
         }
@@ -40,24 +39,24 @@ export class ReplyController {
     /**
      * Handles submission of a reply for a given post.
      * @param postId - The ID of the post being replied to.
-     * @param replyText - The reply text entered by the user.
+     * @param title - The title of the reply.
+     * @param description - The description of the reply.
      * @param userId - The ID of the user submitting the reply.
      * @param containerId - The ID of the container to refresh replies after submission.
      */
-    static async handleReplySubmission(postId: string, replyText: string, userId: string, containerId: string): Promise<void> {
-        if (!replyText.trim()) {
-            alert("Reply cannot be empty.");
+    static async handleReplySubmission(postId: string, title: string, description: string, userId: string, containerId: string): Promise<void> {
+        if (!title.trim() || !description.trim()) {
+            alert("Both title and description are required.");
             return;
         }
 
         try {
-            await ReplyModel.submitReply(postId, replyText, userId);
+            await ReplyModel.submitReply(postId, title, description, userId);
             alert("Reply submitted successfully.");
 
             // Re-render replies to show the newly added one
             await this.renderReplies(postId, containerId);
-        }
-        catch (error) {
+        } catch (error) {
             console.error("Error handling reply submission:", error);
             alert("Failed to submit reply. Please try again.");
         }
