@@ -1,4 +1,3 @@
-import { api } from "@hboictcloud/api";
 import * as express from "express";
 import { Request, Response } from "express";
 import { Post } from "../models/Post";
@@ -9,7 +8,7 @@ const postRouter: express.Router = express.Router();
 // Route to get all posts
 postRouter.get("/posts", async (req: Request, res: Response) => {
     try {
-        const posts = await Post.getAllPosts();
+        const posts: Post[] = await Post.getAllPosts();
         if (posts.length === 0) {
             return res.status(404).json({ message: "No posts found." });
         }
@@ -24,12 +23,12 @@ postRouter.get("/posts", async (req: Request, res: Response) => {
 // Route to get a specific post by ID
 postRouter.get("/posts/:id", async (req: Request, res: Response) => {
     try {
-        const postId = parseInt(req.params.id, 10);
+        const postId: number = parseInt(req.params.id, 10);
         if (isNaN(postId)) {
             return res.status(400).json({ message: "Invalid post ID." });
         }
 
-        const post = await Post.getPostById(postId);
+        const post: Post | null = await Post.getPostById(postId);
         if (!post) {
             return res.status(404).json({ message: "Post not found." });
         }
@@ -44,13 +43,13 @@ postRouter.get("/posts/:id", async (req: Request, res: Response) => {
 // Route to create a new post
 postRouter.post("/posts", async (req: Request, res: Response) => {
     try {
-        const { userId, title, description } = req.body;
+        const { userId, title, description }: { userId: number; title: string; description: string } = req.body as { userId: number; title: string; description: string };
         if (!userId || !title || !description) {
             return res.status(400).json({ message: "Missing required fields." });
         }
 
-        const newPost = new Post(0, userId, new Date().toISOString(), title, description);
-        const success = await newPost.create();
+        const newPost: Post = new Post(0, userId, new Date().toISOString(), title, description);
+        const success: boolean = await newPost.create();
         if (success) {
             return res.status(201).json(newPost);
         }
@@ -67,24 +66,24 @@ postRouter.post("/posts", async (req: Request, res: Response) => {
 // Route to update a post
 postRouter.put("/posts/:id", async (req: Request, res: Response) => {
     try {
-        const postId = parseInt(req.params.id, 10);
+        const postId: number = parseInt(req.params.id, 10);
         if (isNaN(postId)) {
             return res.status(400).json({ message: "Invalid post ID." });
         }
 
-        const { title, description } = req.body;
+        const { title, description }: { title: string; description: string } = req.body as { title: string; description: string };
         if (!title || !description) {
             return res.status(400).json({ message: "Missing required fields." });
         }
 
-        const post = await Post.getPostById(postId);
+        const post: Post | null = await Post.getPostById(postId);
         if (!post) {
             return res.status(404).json({ message: "Post not found." });
         }
 
         post.title = title;
         post.description = description;
-        const success = await post.update();
+        const success: boolean = await post.update();
         if (success) {
             return res.status(200).json(post);
         }
@@ -101,17 +100,17 @@ postRouter.put("/posts/:id", async (req: Request, res: Response) => {
 // Route to delete a post
 postRouter.delete("/posts/:id", async (req: Request, res: Response) => {
     try {
-        const postId = parseInt(req.params.id, 10);
+        const postId: number = parseInt(req.params.id, 10);
         if (isNaN(postId)) {
             return res.status(400).json({ message: "Invalid post ID." });
         }
 
-        const post = await Post.getPostById(postId);
+        const post: Post | null = await Post.getPostById(postId);
         if (!post) {
             return res.status(404).json({ message: "Post not found." });
         }
 
-        const success = await post.delete();
+        const success: boolean = await post.delete();
         if (success) {
             return res.status(200).json({ message: "Post deleted successfully." });
         }

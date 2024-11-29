@@ -1,14 +1,7 @@
 import { api } from "@hboictcloud/api";
+import "../hicConfig";
 
 try {
-    // Configure the API
-    api.configure({
-        url: "https://api.hbo-ict.cloud",
-        apiKey: VITE_HBOICTCLOUD_APIKEY,
-        database: VITE_HBOICTCLOUD_DATABASE,
-        environment: VITE_HBOICTCLOUD_ENVIRONMENT,
-    });
-
     interface Post {
         post_id: number;
         title: string;
@@ -21,9 +14,9 @@ try {
     async function fetchPost(): Promise<void> {
         const postContainer: HTMLDivElement = document.getElementById("postContainer") as HTMLDivElement;
 
-        // Extract the postId from the URL
-        const urlParams = new URLSearchParams(window.location.search);
-        const postId = urlParams.get("id"); // Extracts the 'id' parameter from the URL
+        // postId from the URL
+        const urlParams: URLSearchParams = new URLSearchParams(window.location.search);
+        const postId: string | null = urlParams.get("id");
 
         if (!postId) {
             postContainer.innerHTML = "<p>Post ID is missing in the URL.</p>";
@@ -32,7 +25,12 @@ try {
 
         try {
             // Fetch the post by ID from the database
-            const posts: Post[] = await api.queryDatabase(`SELECT * FROM post WHERE post_id = ${postId}`);
+            const result: Post[] = await api.queryDatabase(`SELECT * FROM post WHERE post_id = ${postId}`);
+            if (typeof result === "string" || !Array.isArray(result)) {
+                postContainer.innerHTML = "<p>Failed to load post. Please try again later.</p>";
+                return;
+            }
+            const posts: Post[] = result;
 
             if (!posts || posts.length === 0) {
                 postContainer.innerHTML = "<p>Post not found.</p>";
@@ -64,7 +62,7 @@ try {
 
         try {
             // Fetch replies from the database for the given post
-            const replies = await api.queryDatabase(`SELECT * FROM replies WHERE post_id = ${postId} ORDER BY date ASC`);
+            const replies: { user_id: string; date: string; message: string }[] = await api.queryDatabase(`SELECT * FROM replies WHERE post_id = ${postId} ORDER BY date ASC`);
 
             // Clear existing replies
             replyContainer.innerHTML = "";
@@ -76,7 +74,7 @@ try {
 
             // Render each reply
             replies.forEach(reply => {
-                const replyElement = document.createElement("div");
+                const replyElement: HTMLDivElement = document.createElement("div");
                 replyElement.className = "reply";
                 replyElement.innerHTML = `
                     <p><strong>${reply.user_id}</strong> replied on ${new Date(reply.date).toLocaleString()}:</p>

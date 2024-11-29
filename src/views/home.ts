@@ -1,17 +1,12 @@
 import { api } from "@hboictcloud/api";
 import { Post } from "../models/Post";
 import { Nav } from "../models/Nav";
+import "../hicConfig";
 
 const currentPage: number = 1;
 const postsPerPage: number = 10;
 
 try {
-    api.configure({
-        url: "https://api.hbo-ict.cloud",
-        apiKey: VITE_HBOICTCLOUD_APIKEY,
-        database: VITE_HBOICTCLOUD_DATABASE,
-        environment: VITE_HBOICTCLOUD_ENVIRONMENT,
-    });
     new Nav("nav");
 
     const sessionData: string | null = sessionStorage.getItem("sessionKey");
