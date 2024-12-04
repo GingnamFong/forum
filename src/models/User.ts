@@ -53,7 +53,7 @@ export class User {
 
     // static maken
     public static async getUserById(id: number): Promise<User | undefined> {
-        const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE id = ?", id) as UserData[];
+        const result: UserData[] = await api.queryDatabase("SELECT username FROM user WHERE user_id = ?", id) as UserData[];
 
         if (result.length > 0) {
             const { user_id, email, password, username, first_name, last_name } = result[0];
@@ -62,15 +62,13 @@ export class User {
         return undefined;
     }
 
-    public static async getUsernameById(id: number): Promise<string | null> {
-        try {
-            const result: UserData[] = await api.queryDatabase("SELECT username FROM user WHERE id = ?", id) as UserData[];
-            return result.length > 0 ? result[0].username : null;
+    public static async getUsernameById(id: number): Promise<string | undefined> {
+        const result: UserData[] = await api.queryDatabase("SELECT username FROM user WHERE user_id = ?", id) as UserData[];
+
+        if (result.length > 0) {
+            return result[0].username;
         }
-        catch (error) {
-            console.error("Error fetching username by ID:", error);
-            return null;
-        }
+        return undefined;
     }
 
     public static async getUserByEmailAndPassword(email: string, password: string): Promise<User | null> {
@@ -120,6 +118,10 @@ export class User {
 
     public get id(): number {
         return this._id;
+    };
+
+    public set id(id: number) {
+        this._id = id;
     };
 
     public get email(): string {
