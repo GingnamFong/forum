@@ -3,15 +3,11 @@ import { User } from "../models/User";
 import { errorHandler } from "../handler/errorHandler";
 
 export class LoginController {
-    private _view: HTMLElement;
-
-    public constructor(viewElement: HTMLElement) {
-        this._view = viewElement;
-
+    public constructor() {
         const loginButtonElement: HTMLButtonElement = document.getElementById("loginButton") as HTMLButtonElement;
         loginButtonElement.addEventListener("click", () => this.onClickLogin());
 
-        // Allow the user to login with the 'Enter' button
+        // Gebruiker kan met het drukken van "Enter" inloggen
         document.addEventListener("keypress", async (e: KeyboardEvent) => {
             if (e.key === "Enter") {
                 await this.onClickLogin();
@@ -40,11 +36,10 @@ export class LoginController {
                 return;
             };
 
-            // Checks if the email and passwords exists for a user in the database
+            // Bekijkt of de user bestaat in het database
             const user: User | null = await User.getUserByEmailAndPassword(emailInput.value, passwordInput.value);
 
             if (user) {
-                // Genereate a sessionKey to store the data in.
                 const sessionData: object = {
                     sessionKey: this.generateSessionKey(),
                     userData: {
@@ -67,7 +62,7 @@ export class LoginController {
         };
     };
 
-    // Generates a unique key for the sessionKey
+    // Genereert een unieke key voor de SessionData
     private generateSessionKey(): string {
         return Math.random().toString(36).substring(2) + Date.now().toString(36);
     }

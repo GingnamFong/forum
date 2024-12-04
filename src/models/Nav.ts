@@ -71,7 +71,7 @@ export class Nav {
                         </div>
                         <div class="data">
                             <ul class="links">
-                                ${navLinks.map(link => { return `<li class="link"><a href="${link.url}">${link.title}</a></li>`; }).join("")}
+                                ${navLinks.filter(link => link.title !== "Vragen").map(link => { return `<li class="link"><a href="${link.url}">${link.title}</a></li>`; }).join("")}
                             </ul>
 
                         </div>
@@ -89,7 +89,7 @@ export class Nav {
                         </div>
                         <div class="data">
                             <ul class="links">
-                                ${navLinks.map(link => { return `<li class="link"><a href="${link.url}">${link.title}</a></li>`; }).join("")}
+                                ${navLinks.filter(link => link.title !== "Vragen").map(link => { return `<li class="link"><a href="${link.url}">${link.title}</a></li>`; }).join("")}
                             </ul>
 
                             <div class="actions">

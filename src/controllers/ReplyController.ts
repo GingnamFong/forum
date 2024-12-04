@@ -6,7 +6,7 @@ export class ReplyController {
      * @param postId - The ID of the post to display replies for.
      * @param containerId - The ID of the HTML container for rendering replies.
      */
-    static async renderReplies(postId: string, containerId: string): Promise<void> {
+    public static async renderReplies(postId: string, containerId: string): Promise<void> {
         const replyContainer: HTMLDivElement = document.getElementById(containerId) as HTMLDivElement;
 
         try {

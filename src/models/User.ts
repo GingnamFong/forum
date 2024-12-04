@@ -51,8 +51,7 @@ export class User {
         return result.length > 0;
     };
 
-    // static maken
-    public async getUserById(id: number): Promise<User | undefined> {
+    public static async getUserById(id: number): Promise<User | undefined> {
         const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE id = ?", id) as UserData[];
 
         if (result.length > 0) {

@@ -29,7 +29,7 @@ async function fetchPost(): Promise<void> {
 
     try {
         // Fetch the post by ID from the database
-        const result: Post[] = await api.queryDatabase(`SELECT * FROM post WHERE post_id = ${postId}`);
+        const result: Post[] = await api.queryDatabase(`SELECT * FROM post WHERE post_id = ${postId}`) as Post[];
         if (!Array.isArray(result) || result.length === 0) {
             postContainer.innerHTML = "<p>Post not found.</p>";
             return;
