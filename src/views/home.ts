@@ -56,6 +56,7 @@ try {
         description: string;
         date: string;
         user_id: string;
+        username: string;
     }
 
     async function fetchAndRenderPosts(page: number): Promise<void> {
@@ -85,7 +86,7 @@ try {
                     <a href="post.html?id=${post.post_id}" class="post-link">
                         <h3>${post.title}</h3>
                         <p>${post.description}</p>
-                        <p>Posted by: ${post.user_id}</p>
+                        <p>Posted by: ${post.username}</p>
                         <small>Posted on: ${new Date(post.date).toLocaleString()}</small>
                     </a>
                 `;

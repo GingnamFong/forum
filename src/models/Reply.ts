@@ -63,6 +63,7 @@ export class ReplyModel {
         }
     }
 
+
     // Getters
     public get replyId(): number { return this._replyId; }
     public get postId(): number { return this._postId; }

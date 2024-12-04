@@ -10,6 +10,7 @@ export class ReplyController {
         const replyContainer: HTMLDivElement = document.getElementById(containerId) as HTMLDivElement;
 
         try {
+            console.log(await User.getUsernameById(12));
             const replies: ReplyModel[] = await ReplyModel.getRepliesByPostId(Number(postId));
 
             replyContainer.innerHTML = ""; // Clear previous content
@@ -18,15 +19,16 @@ export class ReplyController {
                 return;
             }
 
-            replies.forEach(reply => {
+            replies.forEach(async reply => {
                 const replyElement: HTMLDivElement = document.createElement("div");
+
 
                 replyElement.className = "reply";
 
                 replyElement.innerHTML = `
                     <h4>${reply.title}</h4>
                     <p>${reply.description}</p>
-                    <small>By ${String(User.getUsernameById(reply.userId))} on ${new Date(reply.date).toLocaleString()}</small>
+                    <small>By ${await User.getUsernameById(reply.userId)} on ${new Date(reply.date).toLocaleString()}</small>
                 `;
 
                 replyContainer.appendChild(replyElement);
