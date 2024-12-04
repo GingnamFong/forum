@@ -3,6 +3,8 @@ import "../hicConfig";
 import { Nav } from "../models/Nav";
 import { ReplyController } from "../controllers/ReplyController";
 
+const sessionData: string | null = sessionStorage.getItem("sessionKey");
+
 interface Post {
     post_id: number;
     title: string;
@@ -18,7 +20,7 @@ async function fetchPost(): Promise<void> {
     const postContainer: HTMLDivElement = document.getElementById("postContainer") as HTMLDivElement;
     const replyContainerId: string = "replyContainer";
 
-    // postId from the URL
+    // Extract postId from the URL
     const urlParams: URLSearchParams = new URLSearchParams(window.location.search);
     const postId: string | null = urlParams.get("id");
 
@@ -28,35 +30,49 @@ async function fetchPost(): Promise<void> {
     }
 
     try {
-        // Fetch the post by ID from the database
+        // Fetch the post details from the database
         const result: Post[] = await api.queryDatabase(`SELECT * FROM post WHERE post_id = ${postId}`);
         if (!Array.isArray(result) || result.length === 0) {
             postContainer.innerHTML = "<p>Post not found.</p>";
             return;
         }
 
-        const post: Post = result[0]; // We expect only one post based on the ID
+        const post: Post = result[0];
 
-        // Display the post details
+        // Display post details
         postContainer.innerHTML = `
             <h2>${post.title}</h2>
             <p>${post.description}</p>
             <p>Posted by: ${post.user_id}</p>
             <small>Posted on: ${new Date(post.date).toLocaleString()}</small>
+            <div id="${replyContainerId}"></div>
         `;
 
         // Render replies for this post
         await ReplyController.renderReplies(postId, replyContainerId);
 
-        // Add reply form for user input
+        // Set up reply submission handler
         const replyForm: HTMLFormElement = document.getElementById("replyForm") as HTMLFormElement;
-        replyForm.onsubmit = async event => {
-            event.preventDefault();
-            const replyTitle: string = (document.getElementById("replyTitle") as HTMLInputElement).value;
-            const replyDescription: string = (document.getElementById("replyDescription") as HTMLInputElement).value;
-            const userId: string = "current_user_id";
-            await ReplyController.handleReplySubmission(postId, replyTitle, replyDescription, userId, replyContainerId);
-        };
+        if (replyForm) {
+            replyForm.onsubmit = async event => {
+                event.preventDefault();
+
+                const replyDescription: string = (document.getElementById("replyDescription") as HTMLInputElement).value.trim();
+                const replyTitle: string = (document.getElementById("replyTitle") as HTMLInputElement).value.trim();
+                if (!replyDescription || !replyTitle) {
+                    alert("Reply description is required.");
+                    return;
+                }
+
+                try {
+                    await ReplyController.handleReplySubmission(postId, replyDescription, replyContainerId);
+                }
+                catch (error) {
+                    console.error("Error submitting reply:", error);
+                    alert("Failed to submit reply. Please try again.");
+                }
+            };
+        }
     }
     catch (error) {
         console.error("Error fetching post:", error);

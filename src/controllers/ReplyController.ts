@@ -1,16 +1,11 @@
 import { ReplyModel } from "../models/Reply";
 
 export class ReplyController {
-    /**
-     * Renders all replies for a given post.
-     * @param postId - The ID of the post to display replies for.
-     * @param containerId - The ID of the HTML container for rendering replies.
-     */
     static async renderReplies(postId: string, containerId: string): Promise<void> {
         const replyContainer: HTMLDivElement = document.getElementById(containerId) as HTMLDivElement;
 
         try {
-            const replies = await ReplyModel.fetchRepliesByPost(postId);
+            const replies: ReplyModel[] = await ReplyModel.getRepliesByPostId(postId);
 
             replyContainer.innerHTML = ""; // Clear previous content
             if (replies.length === 0) {
@@ -25,40 +20,47 @@ export class ReplyController {
                 replyElement.innerHTML = `
                     <h4>${reply.title}</h4>
                     <p>${reply.description}</p>
-                    <small>By User: ${reply.user_id} on ${new Date(reply.date).toLocaleString()}</small>
+                    <small>By User: ${reply.user_id} on ${reply.date}</small>
                 `;
 
                 replyContainer.appendChild(replyElement);
             });
-        } catch (error) {
+        }
+        catch (error) {
             console.error("Error rendering replies:", error);
             replyContainer.innerHTML = "<p>Failed to load replies. Please try again later.</p>";
         }
     }
 
-    /**
-     * Handles submission of a reply for a given post.
-     * @param postId - The ID of the post being replied to.
-     * @param title - The title of the reply.
-     * @param description - The description of the reply.
-     * @param userId - The ID of the user submitting the reply.
-     * @param containerId - The ID of the container to refresh replies after submission.
-     */
-    static async handleReplySubmission(postId: string, title: string, description: string, userId: string, containerId: string): Promise<void> {
-        if (!title.trim() || !description.trim()) {
-            alert("Both title and description are required.");
+    public static async handleReplySubmission(postId: number, replyDescription: string, replyContainerId: string): Promise<void> {
+        const sessionData: string | null = sessionStorage.getItem("sessionKey");
+        if (!sessionData) {
+            alert("You must be logged in to reply.");
+            window.location.href = "/login.html";
             return;
         }
 
         try {
-            await ReplyModel.submitReply(postId, title, description, userId);
-            alert("Reply submitted successfully.");
+            interface SessionData {
+                userData: {
+                    id: number;
+                };
+            }
 
-            // Re-render replies to show the newly added one
-            await this.renderReplies(postId, containerId);
-        } catch (error) {
-            console.error("Error handling reply submission:", error);
-            alert("Failed to submit reply. Please try again.");
+            const parsedSessionData: SessionData = JSON.parse(sessionData) as SessionData;
+            const userId: number = parsedSessionData.userData.id;
+
+            const isSaved: ReplyData = await ReplyModel.saveReply(postId, description, userId, title);
+            if (isSaved) {
+                await this.renderReplies(postId, replyContainerId);
+            }
+            else {
+                alert("Failed to submit reply.");
+            }
+        }
+        catch (error) {
+            console.error("Error submitting reply:", error);
+            alert("An error occurred while submitting your reply.");
         }
     }
 }

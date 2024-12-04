@@ -1,53 +1,75 @@
 import { api } from "@hboictcloud/api";
 
-export interface Reply {
-    reply_id: string;
-    user_id: string;
-    date: string;
-    title: string;
+export type ReplyData = {
+    reply_id: number;
+    post_id: number;
     description: string;
-    post_id: string;
-}
+    user_id: number;
+    title: string;
+    date: string;
+};
 
 export class ReplyModel {
-    /**
-     * Fetch all replies for a given post ID.
-     * @param postId - The ID of the post to fetch replies for.
-     * @returns {Promise<Reply[]>} - List of replies.
-     */
-    public static async fetchRepliesByPost(postId: string): Promise<Reply[]> {
+    private _replyId: number;
+    private _postId: number;
+    private _description: string;
+    private _userId: number;
+    private _title: string;
+    private _date: string;
+    public constructor(replyId: number, postId: number, description: string, userId: number, title: string, date: string) {
+        this._replyId = replyId;
+        this._postId = postId;
+        this._description = description;
+        this._userId = userId;
+        this._title = title;
+        this._date = date;
+    }
+
+    public static async getRepliesByPostId(postId: number): Promise<ReplyModel[]> {
         try {
-            const result: Reply[] = await api.queryDatabase(`
-                SELECT * FROM reply WHERE post_id = '${postId}' ORDER BY date DESC
-            `);
-            if (!Array.isArray(result)) {
-                throw new Error("Failed to fetch replies.");
-            }
-            return result;
+            const result: ReplyData[] = await api.queryDatabase(
+                "SELECT * FROM reply WHERE post_id = ? ORDER BY date DESC",
+                postId
+            ) as ReplyData[];
+
+            return result.map(reply => new ReplyModel(
+                reply.reply_id,
+                reply.post_id,
+                reply.description,
+                reply.user_id,
+                reply.title,
+                reply.date
+            ));
         }
         catch (error) {
             console.error("Error fetching replies:", error);
-            throw new Error("Failed to fetch replies.");
+            return [];
         }
     }
 
-    /**
-     * Submit a new reply to a post.
-     * @param postId - The ID of the post being replied to.
-     * @param title - The title of the reply.
-     * @param description - The description of the reply.
-     * @param userId - The ID of the user submitting the reply.
-     */
-    static async submitReply(postId: string, title: string, description: string, userId: string): Promise<void> {
+    public static async saveReply(postId: number, description: string, userId: number, title: string): Promise<boolean> {
         try {
-            await api.queryDatabase(`
-                INSERT INTO reply (post_id, title, description, user_id, date)
-                VALUES ('${postId}', '${title}', '${description}', '${userId}', NOW())
-            `);
+            const result: { affectedRows: number } = await api.queryDatabase(
+                "INSERT INTO reply (post_id, description, user_id, title, date) VALUES (?, ?, ?, ?, NOW())",
+                postId,
+                description,
+                userId,
+                title
+            ) as { affectedRows: number };
+
+            return result.affectedRows > 0;
         }
         catch (error) {
-            console.error("Error submitting reply:", error);
-            throw new Error("Failed to submit reply.");
+            console.error("Error saving reply:", error);
+            return false;
         }
     }
+
+    // Getters
+    public get replyId(): number { return this._replyId; }
+    public get postId(): number { return this._postId; }
+    public get description(): string { return this._description; }
+    public get userId(): number { return this._userId; }
+    public get title(): string { return this._title; }
+    public get date(): string { return this._date; }
 }
