@@ -3,8 +3,6 @@ import "../hicConfig";
 import { Nav } from "../models/Nav";
 import { ReplyController } from "../controllers/ReplyController";
 
-const sessionData: string | null = sessionStorage.getItem("sessionKey");
-
 interface Post {
     post_id: number;
     title: string;
@@ -45,7 +43,6 @@ async function fetchPost(): Promise<void> {
             <p>${post.description}</p>
             <p>Posted by: ${post.user_id}</p>
             <small>Posted on: ${new Date(post.date).toLocaleString()}</small>
-            <div id="${replyContainerId}"></div>
         `;
 
         // Render replies for this post
@@ -53,26 +50,25 @@ async function fetchPost(): Promise<void> {
 
         // Set up reply submission handler
         const replyForm: HTMLFormElement = document.getElementById("replyForm") as HTMLFormElement;
-        if (replyForm) {
-            replyForm.onsubmit = async event => {
-                event.preventDefault();
-            
-                const replyDescription: string = (document.getElementById("replyDescription") as HTMLInputElement).value.trim();
-                const replyTitle: string = (document.getElementById("replyTitle") as HTMLInputElement).value.trim();
-            
-                if (!replyDescription || !replyTitle) {
-                    alert("Reply title and description are required.");
-                    return;
-                }
-            
-                try {
-                    await ReplyController.handleReplySubmission(parseInt(postId), replyDescription, replyTitle, replyContainerId);
-                } catch (error) {
-                    console.error("Error submitting reply:", error);
-                    alert("Failed to submit reply. Please try again.");
-                }
-            };
-        }
+        replyForm.onsubmit = async event => {
+            event.preventDefault();
+
+            const replyDescription: string = (document.getElementById("replyDescription") as HTMLInputElement).value.trim();
+            const replyTitle: string = (document.getElementById("replyTitle") as HTMLInputElement).value.trim();
+
+            if (!replyDescription || !replyTitle) {
+                alert("Reply title and description are required.");
+                return;
+            }
+
+            try {
+                await ReplyController.handleReplySubmission(parseInt(postId), replyDescription, replyTitle, replyContainerId);
+            }
+            catch (error) {
+                console.error("Error submitting reply:", error);
+                alert("Failed to submit reply. Please try again.");
+            }
+        };
     }
     catch (error) {
         console.error("Error fetching post:", error);
