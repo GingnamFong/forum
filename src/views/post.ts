@@ -56,18 +56,18 @@ async function fetchPost(): Promise<void> {
         if (replyForm) {
             replyForm.onsubmit = async event => {
                 event.preventDefault();
-
+            
                 const replyDescription: string = (document.getElementById("replyDescription") as HTMLInputElement).value.trim();
                 const replyTitle: string = (document.getElementById("replyTitle") as HTMLInputElement).value.trim();
+            
                 if (!replyDescription || !replyTitle) {
-                    alert("Reply description is required.");
+                    alert("Reply title and description are required.");
                     return;
                 }
-
+            
                 try {
-                    await ReplyController.handleReplySubmission(postId, replyDescription, replyContainerId);
-                }
-                catch (error) {
+                    await ReplyController.handleReplySubmission(parseInt(postId), replyDescription, replyTitle, replyContainerId);
+                } catch (error) {
                     console.error("Error submitting reply:", error);
                     alert("Failed to submit reply. Please try again.");
                 }

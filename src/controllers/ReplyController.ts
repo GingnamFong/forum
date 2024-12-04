@@ -32,7 +32,7 @@ export class ReplyController {
         }
     }
 
-    public static async handleReplySubmission(postId: number, replyDescription: string, replyContainerId: string): Promise<void> {
+    public static async handleReplySubmission(postId: number, replyDescription: string, replyTitle: string, replyContainerId: string): Promise<void> {
         const sessionData: string | null = sessionStorage.getItem("sessionKey");
         if (!sessionData) {
             alert("You must be logged in to reply.");
@@ -50,7 +50,7 @@ export class ReplyController {
             const parsedSessionData: SessionData = JSON.parse(sessionData) as SessionData;
             const userId: number = parsedSessionData.userData.id;
 
-            const isSaved: ReplyData = await ReplyModel.saveReply(postId, description, userId, title);
+            const isSaved: boolean = await ReplyModel.saveReply(postId, replyDescription, userId, replyTitle);
             if (isSaved) {
                 await this.renderReplies(postId, replyContainerId);
             }
