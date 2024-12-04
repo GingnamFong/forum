@@ -16,6 +16,7 @@ export class ReplyModel {
     private _userId: number;
     private _title: string;
     private _date: string;
+
     public constructor(replyId: number, postId: number, description: string, userId: number, title: string, date: string) {
         this._replyId = replyId;
         this._postId = postId;
@@ -27,10 +28,7 @@ export class ReplyModel {
 
     public static async getRepliesByPostId(postId: number): Promise<ReplyModel[]> {
         try {
-            const result: ReplyData[] = await api.queryDatabase(
-                "SELECT * FROM reply WHERE post_id = ? ORDER BY date DESC",
-                postId
-            ) as ReplyData[];
+            const result: ReplyData[] = await api.queryDatabase("SELECT * FROM reply WHERE post_id = ? ORDER BY date DESC", postId) as ReplyData[];
 
             return result.map(reply => new ReplyModel(
                 reply.reply_id,
@@ -50,7 +48,7 @@ export class ReplyModel {
     public static async saveReply(postId: number, description: string, userId: number, title: string): Promise<boolean> {
         try {
             const result: { affectedRows: number } = await api.queryDatabase(
-                "INSERT INTO reply (post_id, description, user_id, title, date) VALUES (?, ?, ?, ?, NOW())",
+                "INSERT INTO reply (post_id, description, user_id, title) VALUES (?, ?, ?, ?)",
                 postId,
                 description,
                 userId,

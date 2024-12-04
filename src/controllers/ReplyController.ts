@@ -1,11 +1,15 @@
 import { ReplyModel } from "../models/Reply";
 
 export class ReplyController {
-    static async renderReplies(postId: string, containerId: string): Promise<void> {
+    public constructor() {
+        console.log("reply controller");
+    }
+
+    public static async renderReplies(postId: string, containerId: string): Promise<void> {
         const replyContainer: HTMLDivElement = document.getElementById(containerId) as HTMLDivElement;
 
         try {
-            const replies: ReplyModel[] = await ReplyModel.getRepliesByPostId(postId);
+            const replies: ReplyModel[] = await ReplyModel.getRepliesByPostId(Number(postId));
 
             replyContainer.innerHTML = ""; // Clear previous content
             if (replies.length === 0) {
@@ -14,13 +18,13 @@ export class ReplyController {
             }
 
             replies.forEach(reply => {
-                const replyElement = document.createElement("div");
+                const replyElement: HTMLDivElement = document.createElement("div");
                 replyElement.className = "reply";
 
                 replyElement.innerHTML = `
                     <h4>${reply.title}</h4>
                     <p>${reply.description}</p>
-                    <small>By User: ${reply.user_id} on ${reply.date}</small>
+                    <small>By ${reply.userId} on ${new Date(reply.date).toLocaleString()}</small>
                 `;
 
                 replyContainer.appendChild(replyElement);
