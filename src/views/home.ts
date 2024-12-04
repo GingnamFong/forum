@@ -24,7 +24,7 @@ try {
         const parsedData: SessionData = JSON.parse(sessionData) as SessionData;
         // console.log(parsedData.userData);
 
-        document.querySelector(".username")!.innerHTML = `${parsedData.userData.first_name} ${parsedData.userData.last_name}`;
+        // document.querySelector(".username")!.innerHTML = `${parsedData.userData.first_name} ${parsedData.userData.last_name}`;
 
         // const allPosts: HTMLDivElement | null = document.getElementById("posts");
         const titleHolder: HTMLInputElement = document.getElementById("titleHolder") as HTMLInputElement;
@@ -40,6 +40,11 @@ try {
 
                 titleHolder.value = "";
                 descriptionHolder.value = "";
+
+                document.getElementById("popup")?.classList.toggle("active");
+
+                // Automatically update the page with the uplaoded question
+                // await fetchAndRenderPosts(1);
             }
             else {
                 console.error("Fout bij het opslaan van de post.");
@@ -140,6 +145,14 @@ try {
     }
 
     document.addEventListener("DOMContentLoaded", () => fetchAndRenderPosts(currentPage));
+
+    document.querySelector(".new-question")?.addEventListener("click", () => {
+        document.getElementById("popup")?.classList.toggle("active");
+    });
+
+    document.getElementById("popup-close")?.addEventListener("click", () => {
+        document.getElementById("popup")?.classList.toggle("active");
+    });
 }
 catch (error) {
     console.error("Error configuring API:", error);

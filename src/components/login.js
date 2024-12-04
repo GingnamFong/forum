@@ -1,4 +1,4 @@
-import { api, url } from '@hboictcloud/api';
+// import { api, url } from '@hboictcloud/api';
 
 function handleCredentialResponse(response) {
     // Decode the JWT token
@@ -13,13 +13,13 @@ function handleCredentialResponse(response) {
 }
 
 function parseJwt(token) {
-    const base64Url = token.split('.')[1];
-    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    const base64Url = token.split(".")[1];
+    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, "/");
     const jsonPayload = decodeURIComponent(
         atob(base64)
-            .split('')
-            .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-            .join('')
+            .split("")
+            .map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+            .join("")
     );
 
     return JSON.parse(jsonPayload);
@@ -32,8 +32,8 @@ window.onload = function () {
     });
 
     google.accounts.id.renderButton(
-        document.querySelector('.g_id_signin'), // Container for the button
-        { theme: 'outline', size: 'large' } 
+        document.querySelector(".g_id_signin"), // Container for the button
+        { theme: "outline", size: "large" }
     );
 
     google.accounts.id.prompt();

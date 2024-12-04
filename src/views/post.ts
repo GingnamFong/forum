@@ -1,7 +1,6 @@
 import { api } from "@hboictcloud/api";
 import "../hicConfig";
 import { Nav } from "../models/Nav";
-import { User } from "../models/User";
 import { ReplyController } from "../controllers/ReplyController";
 
 interface Post {
@@ -20,7 +19,7 @@ async function fetchPost(): Promise<void> {
     const postContainer: HTMLDivElement = document.getElementById("postContainer") as HTMLDivElement;
     const replyContainerId: string = "replyContainer";
 
-    // Extract postId from the URL
+    // postId from the URL
     const urlParams: URLSearchParams = new URLSearchParams(window.location.search);
     const postId: string | null = urlParams.get("id");
 
@@ -40,7 +39,7 @@ async function fetchPost(): Promise<void> {
         const post: Post = result[0];
         console.log(post);
 
-        // Display post details
+        // Display the post details
         postContainer.innerHTML = `
             <h2>${post.title}</h2>
             <p>${post.description}</p>
@@ -51,7 +50,7 @@ async function fetchPost(): Promise<void> {
         // Render replies for this post
         await ReplyController.renderReplies(postId, replyContainerId);
 
-        // Set up reply submission handler
+        // reply form for user input
         const replyForm: HTMLFormElement = document.getElementById("replyForm") as HTMLFormElement;
         replyForm.onsubmit = async event => {
             event.preventDefault();

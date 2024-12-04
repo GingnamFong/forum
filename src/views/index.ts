@@ -1,11 +1,6 @@
 import "../hicConfig";
 import { Nav } from "../models/Nav";
 import { Post } from "../models/Post";
-// import { BannerController } from "../controllers[vw-later]/BannerController";
-
-console.log("Welkom bij Code Exchange!");
-
-// Verwijder vanaf hier
 
 function app(): void {
     new Nav("nav");

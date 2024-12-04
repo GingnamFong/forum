@@ -10,12 +10,10 @@
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 1024px; /* OG: 1200px */
     width: 90%;
     margin: 0 auto;
     padding: 1rem;
-    /* background-color: #f9f9f9; */
-    /* border: 1px solid #ddd; */
     border-radius: 5px;
 }
 
@@ -101,6 +99,14 @@ button {
     cursor: pointer;
 }
 
+button.primary {
+    background-color: var(--black);
+    padding: 5px 15px;
+    color: var(--white);
+    font-size: 16px;
+    border-radius: 50px;
+}
+
 .redirect {
     font-size: 12px;
     display: flex;
@@ -110,4 +116,8 @@ button {
 .redirect-button {
     cursor: pointer;
     font-weight: 500;
+}
+
+textarea {
+    resize: none;
 }

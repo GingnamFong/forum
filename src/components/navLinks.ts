@@ -2,7 +2,7 @@ export const navLinks: { title: string; url: string }[] = [
     { title: "Home", url: "/" },
     { title: "Over Ons", url: "#" },
     { title: "Hoe het werkt", url: "#" },
-    // { title: "Vragen", url: "home.html" },
+    { title: "Vragen", url: "home.html" },
 ];
 
 export const navDropdownLinks: { title: string; icon: string; url: string; id: string }[] = [

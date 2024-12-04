@@ -3,30 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Vragen</title>
     <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/home.css">
     <link rel="shortcut icon" href="assets/img/logo.svg" type="image/x-icon">
 </head>
 <body>
+    <div class="popup" id="popup">
+        <div class="overlay"></div>
+
+        <div class="content">
+            <div class="data">
+                <div class="top">
+                    <h1>Nieuwe vraag</h1>
+                    <div class="close-btn popup__close-js" id="popup-close">
+                        <img src="assets/img/icons/add.svg" alt="" />
+                    </div>
+                </div>
+
+                <div class="input__content">
+                    <div class="input-part">
+                        <label for="input ">Titel</label>
+                        <input class="input input-text" type="text" id="titleHolder">
+                    </div>
+                    <div class="input-part">
+                        <label for="input input-description">Jouw probleem</label>
+                         <textarea class="textarea input-description" id="textHolder" rows="10"></textarea>
+                    </div>
+                </div>
+
+                <button class="submitQuestion primary" id="submit-question">Upload uw vraag</button>
+            </div>
+        </div>
+    </div>
+    
     <nav class="nav" id="nav"></nav>
 
     <main class="container">
-        <h1 class="dashboard">Welkom <span class="username"></span></h1>
-
-        <input type="text" id="titleHolder" placeholder="titel van vraag">
-        <input type="text" id="textHolder" placeholder="descriptie"><br>
-        <button class="submitQuestion">nieuwe vraag</button>
-    
-        <div class="postContainer" id="postContainer">
-            <!-- All questions will be inserted here-->
-        </div>
+         <div class="heading">
+             <h1 class="question-title">Vragen</h1>
+             <button class="new-question primary">Nieuwe vraag</button>
+         </div>
+        
+        <div class="postContainer" id="postContainer"></div>
         <div id="paginationContainer"></div>
+    </main>
 
-        </main>
-
-    </body>
-
-
-<script type="module" src="/src/controllers/LoginController.ts"></script>
+</body>
 <script type="module" src="/src/views/home.ts"></script>
 </html>
