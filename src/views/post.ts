@@ -41,7 +41,7 @@ async function fetchPost(): Promise<void> {
         postContainer.innerHTML = `
             <h2>${post.title}</h2>
             <p>${post.description}</p>
-            <p>Posted by: ${post.user_id}</p>
+            <p>Posted by: ${post.username}</p>
             <small>Posted on: ${new Date(post.date).toLocaleString()}</small>
         `;
 

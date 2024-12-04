@@ -62,12 +62,15 @@ export class User {
         return undefined;
     }
 
-    public static async getUsernameById(id: number): Promise<string | undefined> {
-        const result: UserData[] = await api.queryDatabase("SELECT username FROM user WHERE id = ?", id) as UserData[];
-        if (result.length > 0) {
-            return result[0].username;
+    public static async getUsernameById(id: number): Promise<string | null> {
+        try {
+            const result: UserData[] = await api.queryDatabase("SELECT username FROM user WHERE id = ?", id) as UserData[];
+            return result.length > 0 ? result[0].username : null;
         }
-        return ""; // Return an empty string if no user is found
+        catch (error) {
+            console.error("Error fetching username by ID:", error);
+            return null;
+        }
     }
 
     public static async getUserByEmailAndPassword(email: string, password: string): Promise<User | null> {

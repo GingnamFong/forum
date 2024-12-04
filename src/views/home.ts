@@ -55,7 +55,7 @@ try {
         title: string;
         description: string;
         date: string;
-        user_id: string;
+        username: string;
     }
 
     async function fetchAndRenderPosts(page: number): Promise<void> {
@@ -64,7 +64,16 @@ try {
         try {
             // OFFSET for pagination
             const offset: number = (page - 1) * postsPerPage;
-            const posts: Post[] = await api.queryDatabase(`SELECT * FROM post ORDER BY date DESC LIMIT ${postsPerPage} OFFSET ${offset}`);
+
+            // Join the post table with the user table to get the username
+            const posts: { post_id: number; title: string; description: string; date: string; username: string }[] =
+                await api.queryDatabase(`
+                    SELECT post.post_id, post.title, post.description, post.date, user.username 
+                    FROM post 
+                    INNER JOIN user ON post.user_id = user.user_id 
+                    ORDER BY post.date DESC 
+                    LIMIT ${postsPerPage} OFFSET ${offset}
+                `);
 
             // Clear any existing content in the container
             postContainer.innerHTML = "";
@@ -85,7 +94,7 @@ try {
                     <a href="post.html?id=${post.post_id}" class="post-link">
                         <h3>${post.title}</h3>
                         <p>${post.description}</p>
-                        <p>Posted by: ${post.user_id}</p>
+                        <p>Posted by: ${post.username}</p>
                         <small>Posted on: ${new Date(post.date).toLocaleString()}</small>
                     </a>
                 `;
