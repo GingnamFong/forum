@@ -1,6 +1,7 @@
 import { api } from "@hboictcloud/api";
 import "../hicConfig";
 import { Nav } from "../models/Nav";
+import { User } from "../models/User";
 import { ReplyController } from "../controllers/ReplyController";
 
 interface Post {
@@ -9,6 +10,7 @@ interface Post {
     description: string;
     date: string;
     user_id: string;
+    username: string;
 }
 
 new Nav("nav");
@@ -36,12 +38,13 @@ async function fetchPost(): Promise<void> {
         }
 
         const post: Post = result[0];
+        console.log(post);
 
         // Display post details
         postContainer.innerHTML = `
             <h2>${post.title}</h2>
             <p>${post.description}</p>
-            <p>Posted by: ${post.user_id}</p>
+            <p>Posted by: ${await User.getUsernameById(post.user_id)}</p>
             <small>Posted on: ${new Date(post.date).toLocaleString()}</small>
         `;
 
