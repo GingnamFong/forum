@@ -2,6 +2,7 @@ import { api } from "@hboictcloud/api";
 import "../hicConfig";
 import { Nav } from "../models/Nav";
 import { ReplyController } from "../controllers/ReplyController";
+import { User } from "../models/User";
 
 interface Post {
     post_id: number;
