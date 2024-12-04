@@ -1,6 +1,7 @@
 import { api } from "@hboictcloud/api";
 import "../hicConfig";
 import { Nav } from "../models/Nav";
+import { User } from "../models/User";
 import { ReplyController } from "../controllers/ReplyController";
 import { User } from "../models/User";
 
@@ -38,7 +39,6 @@ async function fetchPost(): Promise<void> {
         }
 
         const post: Post = result[0];
-        console.log(post);
 
         // Display the post details
         postContainer.innerHTML = `

@@ -2,6 +2,7 @@ import "../hicConfig";
 import { api } from "@hboictcloud/api";
 import { Post } from "../models/Post";
 import { Nav } from "../models/Nav";
+import { ReplyController } from "../controllers/ReplyController";
 
 const currentPage: number = 1;
 const postsPerPage: number = 10;
@@ -44,7 +45,7 @@ try {
                 document.getElementById("popup")?.classList.toggle("active");
 
                 // Automatically update the page with the uplaoded question
-                // await fetchAndRenderPosts(1);
+                await fetchAndRenderPosts(1);
             }
             else {
                 console.error("Fout bij het opslaan van de post.");
@@ -91,7 +92,7 @@ try {
             }
 
             // Iterate through the posts and render each one
-            posts.forEach(post => {
+            posts.forEach(async post => {
                 console.log(post);
                 const postElement: HTMLDivElement = document.createElement("div");
                 postElement.className = "post";
@@ -102,7 +103,9 @@ try {
                         <h3>${post.title}</h3>
                         <p>${post.description}</p>
                         <p>Posted by: ${post.username}</p>
-                        <small>Posted on: ${new Date(post.date).toLocaleString()}</small>
+                        <small>Posted on: ${new Date(post.date).toLocaleString()}</small><br>
+
+                        <small>Replies: ${await ReplyController.getAmountOfReplies(post.post_id)}</small>
                     </a>
                 `;
 
