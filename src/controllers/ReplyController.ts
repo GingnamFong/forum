@@ -1,3 +1,4 @@
+import { User } from "../models/User";
 import { ReplyModel } from "../models/Reply";
 
 export class ReplyController {
@@ -19,12 +20,13 @@ export class ReplyController {
 
             replies.forEach(reply => {
                 const replyElement: HTMLDivElement = document.createElement("div");
+
                 replyElement.className = "reply";
 
                 replyElement.innerHTML = `
                     <h4>${reply.title}</h4>
                     <p>${reply.description}</p>
-                    <small>By ${reply.userId} on ${new Date(reply.date).toLocaleString()}</small>
+                    <small>By ${String(User.getUsernameById(reply.userId))} on ${new Date(reply.date).toLocaleString()}</small>
                 `;
 
                 replyContainer.appendChild(replyElement);
