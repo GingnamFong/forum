@@ -71,4 +71,15 @@ export class ReplyController {
             alert("An error occurred while submitting your reply.");
         }
     }
+
+    public static async getAmountOfReplies(postId: number): Promise<number> {
+        try {
+            const replies: ReplyModel[] = await ReplyModel.getRepliesByPostId(postId);
+            return replies.length;
+        }
+        catch (error) {
+            console.error("Error getting amount of replies:", error);
+            return 0;
+        }
+    }
 }
