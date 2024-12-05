@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/custom-style/navTemplate.css">
+    <title>Nav Template</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.css">
+</head>
+<body>
+
+    <nav class="header">
+        <div class="nav container">
+           <a href="#" class="nav__logo">
+                <img src="assets/img/full-logo.svg" alt="">
+           </a>
+
+           <div class="nav__menu" id="nav-menu">
+              <ul class="nav__list">
+                 <li><a href="#" class="nav__link">Home</a></li>
+                 <li><a href="#" class="nav__link">Products</a></li>
+              </ul>
+
+              <!-- Close button -->
+              <div class="nav__close" id="nav-close">
+                 <i class="ri-close-large-line"></i>
+              </div>
+           </div>
+
+           <div class="nav__actions">
+              <!-- Dropdown -->
+              <div class="dropdown" id="dropdown">
+                 <div class="dropdown__profile">
+                    <div class="dropdown__image">
+                        <img src="https://picsum.photos/200/200?1" alt="image">
+                     </div>
+                    <div class="dropdown__names">
+                       <h3>Mark Sparks</h3>
+                    </div>
+                    <img class="dropdownIcon" src="assets/img/icons/chevron-down.svg" alt="">
+                 </div>
+  
+                 <div class="dropdown__list">
+                    <a href="#" class="dropdown__link">
+                       <i class="ri-user-line"></i>
+                       <span>Profile</span>
+                    </a>
+  
+                    <a href="#" class="dropdown__link">
+                       <i class="ri-settings-3-line"></i>
+                       <span>Settings</span>
+                    </a>
+  
+                    <a href="#" class="dropdown__link">
+                       <i class="ri-logout-box-r-line"></i>
+                       <span>Logout</span>
+                    </a>
+                 </div>
+              </div>
+
+              <!-- Toggle button -->
+              <div class="nav__toggle" id="nav-toggle">
+                 <i class="ri-menu-line"></i>
+              </div>
+           </div>
+        </div>
+     </nav>
+
+</body>
+<script>
+    /*=============== SHOW MENU ===============*/
+const navMenu = document.getElementById('nav-menu'),
+      navToggle = document.getElementById('nav-toggle'),
+      navClose = document.getElementById('nav-close')
+
+/* Menu show */
+if(navToggle){
+   navToggle.addEventListener('click', () =>{
+      navMenu.classList.add('show-menu')
+   })
+}
+
+/* Menu hidden */
+if(navClose){
+   navClose.addEventListener('click', () =>{
+      navMenu.classList.remove('show-menu')
+   })
+}
+
+/*=============== REMOVE MENU MOBILE ===============*/
+const navLink = document.querySelectorAll('.nav__link')
+
+const linkAction = () =>{
+   const navMenu = document.getElementById('nav-menu')
+   // When we click on each nav__link, we remove the show-menu class
+   navMenu.classList.remove('show-menu')
+}
+navLink.forEach(n => n.addEventListener('click', linkAction))
+
+/*=============== SHOW DROPDOWN ===============*/
+const showDropdown = (dropdownId) =>{
+   const dropdown = document.getElementById(dropdownId)
+
+   dropdown.addEventListener('click', ()=>{
+      /* Show dropdown */
+      dropdown.classList.toggle('show-dropdown')
+   })
+}
+showDropdown('dropdown')
+</script>
+</html>
