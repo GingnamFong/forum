@@ -44,7 +44,7 @@ async function fetchPost(): Promise<void> {
         postContainer.innerHTML = `
             <h2>${post.title}</h2>
             <p>${post.description}</p>
-            <p>Posted by: ${await User.getUsernameById(post.user_id)}</p>
+            <p>Posted by: ${await User.getUsernameById(Number(post.user_id))}</p>
             <small>Posted on: ${new Date(post.date).toLocaleString()}</small>
         `;
 
@@ -63,9 +63,15 @@ async function fetchPost(): Promise<void> {
                 alert("Reply title and description are required.");
                 return;
             }
-
+            // Confirm popup
+            const isSure: boolean = confirm("Are you sure you want to submit this reply?");
+            if (!isSure) {
+                return;
+            }
             try {
                 await ReplyController.handleReplySubmission(parseInt(postId), replyDescription, replyTitle, replyContainerId);
+                (document.getElementById("replyDescription") as HTMLInputElement).value = "";
+                (document.getElementById("replyTitle") as HTMLInputElement).value = "";
             }
             catch (error) {
                 console.error("Error submitting reply:", error);
