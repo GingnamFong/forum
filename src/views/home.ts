@@ -93,7 +93,6 @@ try {
 
             // Iterate through the posts and render each one
             posts.forEach(async post => {
-                console.log(post);
                 const postElement: HTMLDivElement = document.createElement("div");
                 postElement.className = "post";
 
