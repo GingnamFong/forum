@@ -71,6 +71,15 @@ export class User {
         return undefined;
     }
 
+    public static async getPhotoById(id: number): Promise<string | undefined> {
+        const result: { photo: string }[] = await api.queryDatabase("SELECT photo FROM user WHERE user_id = ?", id) as { photo: string }[];
+
+        if (result.length > 0) {
+            return result[0].photo;
+        }
+        return undefined;
+    }
+
     public static async getUserByEmailAndPassword(email: string, password: string): Promise<User | null> {
         try {
             const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email) as UserData[];

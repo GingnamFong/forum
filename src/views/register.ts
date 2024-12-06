@@ -1,5 +1,6 @@
 // import { api, url } from "@hboictcloud/api";
 import "../hicConfig";
+import { errorHandler } from "../handler/errorHandler";
 import { api, url } from "@hboictcloud/api";
 import * as bcrypt from "bcryptjs";
 import { Nav } from "../models/Nav";
@@ -27,20 +28,27 @@ console.log(registerButtonElement);
 registerButtonElement.addEventListener("click", async () => {
     const existingEmail: UserData[] = await api.queryDatabase("SELECT email FROM user WHERE email = ?", emailInput.value) as UserData[];
 
+    if (!emailInput.value && !passwordInput.value && !usernameInput.value) {
+        errorHandler(document.querySelector(".usernameError") as HTMLSpanElement, "* Voeg een gebruikersnaam toe");
+        errorHandler(document.querySelector(".emailError") as HTMLSpanElement, "* Voeg een email toe");
+        errorHandler(document.querySelector(".passwordError") as HTMLSpanElement, "* Voeg een sterk wachtwoord toe");
+        return;
+    }
+
     if (existingEmail.length > 0) {
-        alert("Email bestaat al. Inloggen?");
+        errorHandler(document.querySelector(".emailError") as HTMLSpanElement, "* Deze email bestaat al");
         return;
     }
 
     const existingUsername: UserData[] = await api.queryDatabase("SELECT username FROM user WHERE username = ?", usernameInput.value) as UserData[];
 
     if (existingUsername.length > 0) {
-        alert("Gebruikersnaam bestaal al. Kies wat anders");
+        errorHandler(document.querySelector(".usernameError") as HTMLSpanElement, "* Gebruikersnaam bestaal al. Kies wat anders");
         return;
     }
 
     if (!passwordInput.value) {
-        alert("wachtwoord is vereist");
+        errorHandler(document.querySelector(".passwordError") as HTMLSpanElement, "* Een wachtwoord is vereist");
         return;
     }
 

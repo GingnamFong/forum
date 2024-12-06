@@ -1,6 +1,3 @@
-/* TODO: verander de kleuren met ROOT elementen (var) */
-/* !!Doesn't work without importing the base.css first!! */
-
 .nav {
     margin-top: 1rem;
     width: 100%;
@@ -21,6 +18,7 @@
 }
 
 .nav .inner .data {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -49,7 +47,6 @@
 }
 
 
-/* === ACTION STYLING === */
 .nav .actions .button-group {
     display: flex;
     align-items: center;
@@ -87,7 +84,6 @@
     background: #272525;
 }
 
-/* === USER SELECTION === */
 .nav .userActions {
     position: relative;
     display: flex;
@@ -112,7 +108,7 @@
 }
 
 .nav .userActions .dropdown {
-    min-width: 150px;
+    width: 100%;
     position: absolute;
     display: none;
     margin-top: 5px;
@@ -137,8 +133,8 @@
     width: 100%;
 
     padding: 10px;
-    background-color: #E7E7EA;
-    border: 1px solid #B9BFC5;
+    background-color: #fdfeff;
+    border: 1px solid #c9d1d9;
     border-radius: 4px;
 }
 
@@ -155,9 +151,61 @@
     justify-content: space-between;
     align-items: center;
     color: #000;
+    padding: 3px;
+    border-radius: 2px;
+    transition: .25s;
+}
+
+.dropdownLinkData:hover {
+    background: var(--bg-white);
 }
 
 .dropdownLink img {
     width: 20px;
     height: 20px;
+}
+
+.navToggle {
+    position: relative;
+    display: none;
+}
+
+.navToggle img {
+    width: 23px;
+    height: 23px;
+}
+
+@media screen and (max-width: 680px) {
+    .navToggle {
+        position: fixed;
+        right: 4%;
+        cursor: pointer;
+        display: block;
+    }
+    .nav .inner .data {
+        position: fixed;
+        top: -120%;
+        padding-top: 40px;
+        right: 0;
+        background-color: #fdfeff;
+        flex-direction: column;
+        box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+        height: 40%;
+        width: 100%;
+        gap: 30px;
+        justify-content: center;
+        z-index: -1;
+    }
+    .nav .inner .data.active {
+        top: 0;
+    }
+    .nav .inner .data .links {
+        flex-direction: column;
+        align-items: center;
+    }
+    .nav .inner {
+        position: relative;
+        justify-content: space-between;
+        z-index: 100;
+    }
 }

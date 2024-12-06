@@ -28,7 +28,7 @@ export class ReplyController {
                 replyElement.innerHTML = `
                     <h4>${reply.title}</h4>
                     <p>${reply.description}</p>
-                    <small>By ${await User.getUsernameById(reply.userId)} on ${new Date(reply.date).toLocaleString()}</small>
+                    <small>By ${await User.getUsernameById(reply.userId)} on ${new Date(new Date(reply.date).getTime() - 60 * 60 * 1000).toLocaleString()}</small>
                 `;
 
                 replyContainer.appendChild(replyElement);
