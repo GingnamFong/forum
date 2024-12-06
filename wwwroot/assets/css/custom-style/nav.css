@@ -151,6 +151,13 @@
     justify-content: space-between;
     align-items: center;
     color: #000;
+    padding: 3px;
+    border-radius: 2px;
+    transition: .25s;
+}
+
+.dropdownLinkData:hover {
+    background: var(--bg-white);
 }
 
 .dropdownLink img {

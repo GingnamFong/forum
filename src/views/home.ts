@@ -102,7 +102,7 @@ try {
                         <h3>${post.title}</h3>
                         <p>${post.description}</p>
                         <p>Posted by: ${post.username}</p>
-                        <small>Posted on: ${new Date(post.date).toLocaleString()}</small><br>
+                        <small>Posted on: ${new Date(new Date(post.date).getTime() - 60 * 60 * 1000).toLocaleString()}</small><br>
 
                         <small>Replies: ${await ReplyController.getAmountOfReplies(post.post_id)}</small>
                     </a>
