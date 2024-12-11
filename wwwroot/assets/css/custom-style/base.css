@@ -18,9 +18,20 @@
 }
 
 @media (max-width: 768px) {
-    .container {
+    .container,
+    .small-container {
         padding: 0.5rem;
     }
+    
+}
+
+.small-container {
+    max-width: 904px; 
+    width: 90%;
+    margin: 0 auto;
+    padding: 1rem;
+    border-radius: 5px;
+    margin-top: 50px;
 }
 
 .heading-intro {

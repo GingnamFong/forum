@@ -3,7 +3,7 @@ import * as bcrypt from "bcryptjs";
 
 // exporteren weghalen
 // werken met new User ipv userData model
-export type UserData = {
+type UserData = {
     user_id: number;
     first_name: string;
     last_name: string;

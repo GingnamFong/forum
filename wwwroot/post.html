@@ -51,23 +51,19 @@
 </head>
 <body>
     <nav id="nav"></nav>
-    <span class="username"></span>
+    <!-- <span class="username"></span> -->
 
-    <div id="postContainer"></div>
-    <div id="replyContainer"></div>
-    
-    <form id="replyForm">
-        <input type="text" id="replyTitle" placeholder="Reply Title" required />
-        <textarea id="replyDescription" placeholder="Reply Description" required></textarea>
-        <button type="submit">Submit Reply</button>
-    </form>
-    
-
-
+    <div class="small-container">
+        <div id="postContainer"></div>
+        <div id="replyContainer"></div>
+        
+        <form id="replyForm">
+            <input type="text" id="replyTitle" placeholder="Reply Title" required />
+            <textarea id="replyDescription" placeholder="Reply Description" required></textarea>
+            <button type="submit">Submit Reply</button>
+        </form>
+    </div>
 </body>
-
-<script type="module" src="/src/views/nav.ts"></script>
 <script type="module" src="/src/controllers/LoginController.ts"></script>
 <script type="module" src="/src/views/post.ts"></script>
-<script src="/src/models/Nav.ts"></script>
 </html>

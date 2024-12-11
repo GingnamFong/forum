@@ -5,7 +5,7 @@ import { Nav } from "../models/Nav";
 import { ReplyController } from "../controllers/ReplyController";
 
 const currentPage: number = 1;
-const postsPerPage: number = 10;
+const postsPerPage: number = 5;
 
 try {
     new Nav("nav");
@@ -42,6 +42,8 @@ try {
                 titleHolder.value = "";
                 descriptionHolder.value = "";
 
+                submitQuestion.disabled = true;
+
                 document.getElementById("popup")?.classList.toggle("active");
 
                 // Automatically update the page with the uplaoded question
@@ -73,14 +75,14 @@ try {
             const offset: number = (page - 1) * postsPerPage;
 
             // Join the post table with the user table to get the username
-            const posts: { post_id: number; title: string; description: string; date: string; username: string }[] =
+            const posts: Post[] =
                 await api.queryDatabase(`
                     SELECT post.post_id, post.title, post.description, post.date, user.username 
                     FROM post 
                     INNER JOIN user ON post.user_id = user.user_id 
                     ORDER BY post.date DESC 
                     LIMIT ${postsPerPage} OFFSET ${offset}
-                `);
+                `) as Post[];
 
             // Clear any existing content in the container
             postContainer.innerHTML = "";

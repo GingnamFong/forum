@@ -3,7 +3,6 @@ import "../hicConfig";
 import { Nav } from "../models/Nav";
 import { User } from "../models/User";
 import { ReplyController } from "../controllers/ReplyController";
-import { User } from "../models/User";
 
 interface Post {
     post_id: number;
@@ -32,7 +31,7 @@ async function fetchPost(): Promise<void> {
 
     try {
         // Fetch the post details from the database
-        const result: Post[] = await api.queryDatabase(`SELECT * FROM post WHERE post_id = ${postId}`);
+        const result: Post[] = await api.queryDatabase(`SELECT * FROM post WHERE post_id = ${postId}`) as Post[];
         if (!Array.isArray(result) || result.length === 0) {
             postContainer.innerHTML = "<p>Post not found.</p>";
             return;
