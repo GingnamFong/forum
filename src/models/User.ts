@@ -1,8 +1,6 @@
 import { api } from "@hboictcloud/api";
 import * as bcrypt from "bcryptjs";
 
-// exporteren weghalen
-// werken met new User ipv userData model
 type UserData = {
     user_id: number;
     first_name: string;
