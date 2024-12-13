@@ -3,24 +3,14 @@ import "../hicConfig";
 import { Nav } from "../models/Nav";
 import { User } from "../models/User";
 import { ReplyController } from "../controllers/ReplyController";
-
-interface Post {
-    post_id: number;
-    title: string;
-    description: string;
-    date: string;
-    user_id: string;
-    username: string;
-}
+import { Post } from "../models/Post";
 
 new Nav("nav");
 
-// Function to fetch the post by ID from the URL query string
 async function fetchPost(): Promise<void> {
     const postContainer: HTMLDivElement = document.getElementById("postContainer") as HTMLDivElement;
-    const replyContainerId: string = "replyContainer";
 
-    // postId from the URL
+    // Get the postId from the URL
     const urlParams: URLSearchParams = new URLSearchParams(window.location.search);
     const postId: string | null = urlParams.get("id");
 
@@ -43,34 +33,34 @@ async function fetchPost(): Promise<void> {
         postContainer.innerHTML = `
             <h2>${post.title}</h2>
             <p>${post.description}</p>
-            <p>Posted by: ${await User.getUsernameById(Number(post.user_id))}</p>
+            <p>Posted by: ${await User.getUsernameById(Number(post.userId))}</p>
             <small>Posted on: ${new Date(post.date).toLocaleString()}</small>
         `;
 
         // Render replies for this post
-        await ReplyController.renderReplies(postId, replyContainerId);
+        await ReplyController.renderReplies(postId, "replyContainer");
 
         // reply form for user input
-        const replyForm: HTMLFormElement = document.getElementById("replyForm") as HTMLFormElement;
+        const replyForm: HTMLFormElement = document.getElementById("popupReplyForm") as HTMLFormElement;
         replyForm.onsubmit = async event => {
             event.preventDefault();
-
-            const replyDescription: string = (document.getElementById("replyDescription") as HTMLInputElement).value.trim();
-            const replyTitle: string = (document.getElementById("replyTitle") as HTMLInputElement).value.trim();
+            const replyDescription: string = (document.getElementById("popupReplyDescription") as HTMLInputElement).value.trim();
+            const replyTitle: string = (document.getElementById("popupReplyTitle") as HTMLInputElement).value.trim();
 
             if (!replyDescription || !replyTitle) {
                 alert("Reply title and description are required.");
                 return;
             }
+
             // Confirm popup
             const isSure: boolean = confirm("Are you sure you want to submit this reply?");
-            if (!isSure) {
-                return;
-            }
+            if (!isSure) return;
+
             try {
-                await ReplyController.handleReplySubmission(parseInt(postId), replyDescription, replyTitle, replyContainerId);
-                (document.getElementById("replyDescription") as HTMLInputElement).value = "";
-                (document.getElementById("replyTitle") as HTMLInputElement).value = "";
+                await ReplyController.handleReplySubmission(parseInt(postId), replyDescription, replyTitle, "replyContainer");
+                (document.getElementById("popupReplyDescription") as HTMLInputElement).value = "";
+                (document.getElementById("popupReplyTitle") as HTMLInputElement).value = "";
+                document.getElementById("popup")?.classList.remove("active"); // Close the popup
             }
             catch (error) {
                 console.error("Error submitting reply:", error);
@@ -82,6 +72,15 @@ async function fetchPost(): Promise<void> {
         console.error("Error fetching post:", error);
         postContainer.innerHTML = "<p>Failed to load post. Please try again later.</p>";
     }
+
+    // Show the popup when the 'Reply' button is clicked
+    document.querySelector(".new-question")?.addEventListener("click", () => {
+        document.getElementById("popup")?.classList.toggle("active");
+    });
+
+    document.getElementById("popup-close")?.addEventListener("click", () => {
+        document.getElementById("popup")?.classList.toggle("active");
+    });
 }
 
 document.addEventListener("DOMContentLoaded", fetchPost);
