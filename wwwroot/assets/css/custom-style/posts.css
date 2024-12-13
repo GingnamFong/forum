@@ -49,6 +49,7 @@
 }
 
 button.submitQuestion {
+    margin-top: 10px;
     padding: 15px 20px;
 }
 
@@ -60,6 +61,10 @@ button.submitQuestion {
 	gap: 20px;
 	height: 100%;
 	align-items: center;
+}
+
+form#popupReplyForm {
+    min-width: 75%;
 }
 
 .popup .input__content {
