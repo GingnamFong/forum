@@ -2,6 +2,7 @@ import "../hicConfig";
 import { api } from "@hboictcloud/api";
 import { Post } from "../models/Post";
 import { Nav } from "../models/Nav";
+import { User } from "../models/User";
 import { ReplyController } from "../controllers/ReplyController";
 
 const currentPage: number = 1;
@@ -23,11 +24,7 @@ try {
 
     if (sessionData) {
         const parsedData: SessionData = JSON.parse(sessionData) as SessionData;
-        // console.log(parsedData.userData);
 
-        // document.querySelector(".username")!.innerHTML = `${parsedData.userData.first_name} ${parsedData.userData.last_name}`;
-
-        // const allPosts: HTMLDivElement | null = document.getElementById("posts");
         const titleHolder: HTMLInputElement = document.getElementById("titleHolder") as HTMLInputElement;
         const descriptionHolder: HTMLInputElement = document.getElementById("textHolder") as HTMLInputElement;
         const submitQuestion: HTMLButtonElement = document.querySelector(".submitQuestion")!;
@@ -77,12 +74,13 @@ try {
             // Join the post table with the user table to get the username
             const posts: Post[] =
                 await api.queryDatabase(`
-                    SELECT post.post_id, post.title, post.description, post.date, user.username 
+                    SELECT post.post_id, post.title, post.description, post.date, user.username, user.user_id 
                     FROM post 
                     INNER JOIN user ON post.user_id = user.user_id 
                     ORDER BY post.date DESC 
                     LIMIT ${postsPerPage} OFFSET ${offset}
                 `) as Post[];
+            console.log(posts);
 
             // Clear any existing content in the container
             postContainer.innerHTML = "";
@@ -97,16 +95,24 @@ try {
             posts.forEach(async post => {
                 const postElement: HTMLDivElement = document.createElement("div");
                 postElement.className = "post";
+                const replies: number = await ReplyController.getAmountOfReplies(post.post_id)
 
                 // Add a link to open the post in another page
                 postElement.innerHTML = `
-                    <a href="post.html?id=${post.post_id}" class="post-link">
-                        <h3>${post.title}</h3>
-                        <p>${post.description}</p>
-                        <p>Posted by: ${post.username}</p>
-                        <small>Posted on: ${new Date(new Date(post.date).getTime() - 60 * 60 * 1000).toLocaleString()}</small><br>
+                    <a href="post.html?id=${post.post_id}" class="post-link post-card">
+                        <h2 class="post-title">${post.title}</h2>
+                        <p class="post-description">${post.description}</p>
 
-                        <small>Replies: ${await ReplyController.getAmountOfReplies(post.post_id)}</small>
+                        <div class="post-details">
+                            <div class="post-author">
+                                <img src="${await User.getPhotoById(Number(post.user_id))}" class="author-img">
+                                <small class="post-username">${post.username}</small>
+                                <small class="post-date">${new Date(new Date(post.date).getTime() - 60 * 60 * 1000).toLocaleString()}</small>
+                            </div>
+                            <div class="post-credentials">
+                                <small class="post-replies">  ${replies === 0 ? "0 replies" : replies === 1 ? "1 reply" : `${replies} replies`}</small>
+                            </div>
+                        </div>                    
                     </a>
                 `;
 

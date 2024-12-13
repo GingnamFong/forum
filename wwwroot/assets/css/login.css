@@ -12,6 +12,11 @@
     align-items: center;
 }
 
+@media screen and (max-width: 826px) {
+    .login-main .box { grid-template-columns: 1fr; margin-top: 50px;}
+}
+
+
 .login-main .box .right {
     display: flex;
     justify-content: space-around;

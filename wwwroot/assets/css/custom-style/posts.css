@@ -6,5 +6,54 @@
 
 .post {
     background-color: var(--off-white);
-    padding: 20px;
+    padding: 25px 40px;
+    border-radius: 5px;
+    transition: .25s;
+    border: 1px solid var(--off-white);
+}
+
+.post-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.post-title {
+    font-weight: 600;
+    max-width: 80%;
+}
+
+.post-description {
+    font-weight: 300;
+    color: var(--paragraph);
+    font-size: 14px;
+    max-width: 85%;
+}
+
+.post-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.post-author {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.post-author img {
+    width: 25px;
+    height: 25px;
+    border: 1px solid var(--lightest-grey);
+    border-radius: 3px;
+}
+
+.post-author .post-username {
+    font-size: 13px;
+}
+
+.post:hover {
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    border: 1px solid var(--lightest-grey);
 }

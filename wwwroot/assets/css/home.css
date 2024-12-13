@@ -116,6 +116,10 @@ button.submitQuestion {
 	transform: rotate(45deg);
 }
 
+.close-btn {
+    cursor: pointer;
+}
+
 .popup.active .overlay {
 	display: block;
 }
@@ -124,3 +128,4 @@ button.submitQuestion {
 	transition: all 0.25s ease-in-out;
 	transform: translate(-50%, -50%) scale(1);
 }
+
