@@ -1,0 +1,149 @@
+.heading {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    border-bottom: 1px solid var(--light-grey);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.heading .title {
+    font-weight: 500;
+}
+
+.profile {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.profile .box {
+    background-color: var(--off-white);
+    padding: 20px 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 5px;
+    width: 100%;
+}
+
+.box .info img {
+    width: 85px;
+    height: 85px;
+    border-radius: 5px;
+    border: 1px solid var(--black);
+}
+
+.tag {
+    color: var(--paragraph);
+}
+
+.box .info .part {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.part .user-details {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.part .user-details .stack {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-details .full-name {
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.user-details .expertise {
+    font-weight: 400;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 15px;
+}
+
+.box .info h2.info {
+    font-weight: 500;
+    font-size: 25px;
+}
+
+.box .info h5.description {
+    color: var(--paragraph);
+    font-weight: 300;
+}
+
+.actions {
+    display: flex;
+    gap: 5px;
+}
+
+.box.own {
+    height: max-content;
+}
+
+button.upload {
+    padding: 5px 15px;
+    border: 1px solid var(--light-grey);
+    border-radius: 50px;
+    font-size: 16px;
+}
+
+.box .sections {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.box .sections .section {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--off-white);  
+}
+
+.box .sections .section.double {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.box .sections .section .sect {
+    display: flex;
+    flex-direction: column;
+}
+
+.section h3 {
+    padding: 3px 10px;
+    padding-left: 0;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.section .inputField,
+.sect .inputField {
+    display: none;
+}
+
+.section.show .inputField, 
+.sec.show .inputField{
+    display: block;
+    width: max-content;
+}
+
+.section.show h3 , 
+.sec.show h3 {
+    display: none;
+}
+
+button#saveInfo {
+    display: none;
+}

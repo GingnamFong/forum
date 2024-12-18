@@ -25,10 +25,23 @@ export class ReplyController {
                 replyElement.className = "reply";
 
                 replyElement.innerHTML = `
-                    <h4>${reply.title}</h4>
-                    <p>${reply.description}</p>
-                    <small>By ${await User.getUsernameById(reply.userId)} on ${new Date(new Date(reply.date).getTime() - 60 * 60 * 1000).toLocaleString()}</small>
-                `;
+                <p class="response">${reply.description}</p>
+                <!-- <span class="code-block">
+                    <pre><code>CREATE TABLE Orders (
+    OrderID int NOT NULL,
+    OrderNumber int NOT NULL,
+    PersonID int,
+    PRIMARY KEY (OrderID),
+    FOREIGN KEY (PersonID) REFERENCES Persons(PersonID)
+);</code></pre>
+                </span> -->
+
+                <div class="reply-author">
+                    <img src="${await User.getPhotoById(Number(reply.userId))}" alt="">
+                    <div class="author-information">
+                        <h4 class="reply-name">${await User.getUsernameById(Number(reply.userId))}, ${new Date(new Date(reply.date).getTime() - 60 * 60 * 1000).toLocaleString()}</h4>
+                    </div>
+                </div>`;
 
                 replyContainer.appendChild(replyElement);
             });

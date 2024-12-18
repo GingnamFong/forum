@@ -11,48 +11,48 @@
 <body>
     <nav class="nav" id="nav"></nav>
 
-    <main class="small-container">
-        <div class="heading">
-            <h1 class="question-title">Vraag</h1>
-            <button class="new-question primary">Reply</button>
-        </div>
+    <div class="container margin-top">
+        <div class="question" id="postContainer"></div>
+    </div>
 
-        <div class="small-container">
-            <div id="postContainer"></div>
-            <div id="replyContainer"></div>
-            <form id="replyForm"></form>
-        </div>
+    <div class="small-container">
+        <div class="replies" id="replyContainer"></div>
 
-        <!-- Popup Container -->
-        <div class="popup" id="popup">
-            <div class="overlay"></div>
-            <div class="content">
-                <div class="top">
-                    <h1>Submit Reply</h1>
-                    <div class="close-btn popup__close-js" id="popup-close">
-                        <img src="assets/img/icons/add.svg" alt="" />
-                    </div>
-                </div>
-                <div class="data">
-                    <form id="popupReplyForm">
-                        <div class="input__content">
-                            <div class="input-part">
-                                <label for="popupReplyTitle">Title</label>
-                                <input id="popupReplyTitle" class="input-text" type="text" required />
-                            </div>
-                            <div class="input-part">
-                                <label for="popupReplyDescription">Description</label>
-                                <textarea id="popupReplyDescription" class="input-description" required></textarea>
-                                <button class="submitQuestion primary" id="submit-question">Upload uw vraag</button>
-                            </div>
-                        </div>
-                    </form>
+        <form id="replyForm">
+            <input type="text" id="replyTitle" placeholder="Reply Title" required />
+            <textarea id="replyDescription" placeholder="Reply Description" required></textarea>
+            <button type="submit">Submit Reply</button>
+        </form>
+    </div>
+    <!-- Popup Container -->
+    <div class="popup" id="popup">
+        <div class="overlay"></div>
+        <div class="content">
+            <div class="top">
+                <h1>Submit Reply</h1>
+                <div class="close-btn popup__close-js" id="popup-close">
+                    <img src="assets/img/icons/add.svg" alt="" />
                 </div>
             </div>
+            <div class="data">
+                <form id="popupReplyForm">
+                    <div class="input__content">
+                        <div class="input-part">
+                            <label for="popupReplyTitle">Title</label>
+                            <input id="popupReplyTitle" class="input-text" type="text" required />
+                        </div>
+                        <div class="input-part">
+                            <label for="popupReplyDescription">Description</label>
+                            <textarea id="popupReplyDescription" class="input-description" required></textarea>
+                            <button class="submitQuestion primary" id="submit-question">Upload uw vraag</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
         </div>
-    </main>
+    </div>
 
-    <script type="module" src="/src/controllers/LoginController.ts"></script>
-    <script type="module" src="/src/views/post.ts"></script>
+
 </body>
+<script type="module" src="/src/views/post.ts"></script>
 </html>

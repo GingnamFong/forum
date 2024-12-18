@@ -7,8 +7,10 @@ import { Post } from "../models/Post";
 
 new Nav("nav");
 
+// Function to fetch the post by ID from the URL query string
 async function fetchPost(): Promise<void> {
     const postContainer: HTMLDivElement = document.getElementById("postContainer") as HTMLDivElement;
+    const replyContainerId: string = "replyContainer";
 
     // Get the postId from the URL
     const urlParams: URLSearchParams = new URLSearchParams(window.location.search);
@@ -31,11 +33,26 @@ async function fetchPost(): Promise<void> {
 
         // Display the post details
         postContainer.innerHTML = `
-            <h2>${post.title}</h2>
-            <p>${post.description}</p>
-            <p>Posted by: ${await User.getUsernameById(Number(post.userId))}</p>
-            <small>Posted on: ${new Date(post.date).toLocaleString()}</small>
-        `;
+            <div class="question-header">
+                <small class="question-date">Gepubliceerd: ${new Date(post.date).toLocaleString()}</small>
+                <h1 class="question-title">${post.title}</h1>
+                <p class="question-description">
+                    ${post.description}
+                </p>
+                <!-- <span class="code-block">
+                    <pre>
+                        <code>
+                        </code>
+                    </pre>
+                </span> -->
+
+                <div class="question-author">
+                    <img src="${await User.getPhotoById(Number(post.user_id))}" alt="">
+                    <div class="author-information">
+                        <h4 class="author-name">${await User.getUsernameById(Number(post.user_id))}</h4>
+                    </div>
+                </div>
+            </div> `;
 
         // Render replies for this post
         await ReplyController.renderReplies(postId, "replyContainer");

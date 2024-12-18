@@ -12,6 +12,10 @@
     align-items: center;
 }
 
+@media screen and (max-width: 826px) {
+    .register-main .box { grid-template-columns: 1fr; margin-top: 50px;}
+}
+
 .register-main .box .right {
     display: flex;
     justify-content: space-around;
