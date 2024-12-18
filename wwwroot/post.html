@@ -10,21 +10,20 @@
 </head>
 <body>
     <nav class="nav" id="nav"></nav>
-
+<main>
     <div class="container margin-top">
         <div class="question" id="postContainer"></div>
+        
     </div>
 
     <div class="small-container">
         <div class="replies" id="replyContainer"></div>
     </div>
-
-    <!-- Popup Container -->
+    <button class="new-question primary">Reply</button>
     <div class="popup" id="popup">
         <div class="overlay"></div>
         <div class="content">
             <div class="top">
-                <button class="new-question primary">Reply</button>
                 <div class="close-btn popup__close-js" id="popup-close">
                     <img src="assets/img/icons/add.svg" alt="Close Button">
                 </div>
@@ -48,7 +47,7 @@
             </div>
         </div>
     </div>
-
+</main>
     <script type="module" src="/src/views/post.ts"></script>
 </body>
 </html>
