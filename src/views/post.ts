@@ -10,7 +10,6 @@ new Nav("nav");
 // Function to fetch the post by ID from the URL query string
 async function fetchPost(): Promise<void> {
     const postContainer: HTMLDivElement = document.getElementById("postContainer") as HTMLDivElement;
-    const replyContainerId: string = "replyContainer";
 
     // Get the postId from the URL
     const urlParams: URLSearchParams = new URLSearchParams(window.location.search);

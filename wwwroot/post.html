@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<htm lang="en">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,18 +17,16 @@
 
     <div class="small-container">
         <div class="replies" id="replyContainer"></div>
-
-
     </div>
+
     <!-- Popup Container -->
     <div class="popup" id="popup">
         <div class="overlay"></div>
         <div class="content">
             <div class="top">
-                
-            <button class="new-question primary">Reply</button>
+                <button class="new-question primary">Reply</button>
                 <div class="close-btn popup__close-js" id="popup-close">
-                    <img src="assets/img/icons/add.svg" alt="" />
+                    <img src="assets/img/icons/add.svg" alt="Close Button">
                 </div>
             </div>
             <div class="data">
@@ -36,12 +34,14 @@
                     <div class="input__content">
                         <div class="input-part">
                             <label for="popupReplyTitle">Title</label>
-                            <input id="popupReplyTitle" class="input-text" type="text" required />
+                            <input id="popupReplyTitle" class="input-text" type="text" required>
                         </div>
                         <div class="input-part">
                             <label for="popupReplyDescription">Description</label>
                             <textarea id="popupReplyDescription" class="input-description" required></textarea>
-                            <button class="submitQuestion primary" id="submit-question">Upload uw vraag</button>
+                        </div>
+                        <div class="input-part">
+                            <button type="submit" class="submitQuestion primary" id="submit-question">Upload uw vraag</button>
                         </div>
                     </div>
                 </form>
@@ -49,8 +49,6 @@
         </div>
     </div>
 
-
-</body>
     <script type="module" src="/src/views/post.ts"></script>
-
+</body>
 </html>
