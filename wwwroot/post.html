@@ -5,57 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/custom-style/post.css">
     <link rel="shortcut icon" href="assets/img/logo.svg" type="image/x-icon">
 </head>
 <body>
     <nav class="nav" id="nav"></nav>
-    <style>
-        #postContainer, #replyContainer, #replyForm {
-            margin: 20px auto;
-            padding: 20px;
-            width: 90%;
-            max-width: 800px;
-            background-color: #f9f9f9;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
 
-        .post {
-            margin-bottom: 20px;
-            padding: 15px;
-            background-color: #ffffff;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-        }
-
-        .post h3 {
-            margin: 0 0 10px;
-            font-size: 1.25em;
-            color: #333;
-        }
-
-        .post p {
-            margin: 0 0 5px;
-            color: #555;
-            font-size: 0.9em;
-        }
-
-        .post small {
-            color: #888;
-            font-size: 0.8em;
-        }
-    </style>
-
-</head>
-<body>
-    <nav id="nav"></nav>
-    <!-- <span class="username"></span> -->
+    <div class="container margin-top">
+        <div class="question" id="postContainer"></div>
+    </div>
 
     <div class="small-container">
-        <div id="postContainer"></div>
-        <div id="replyContainer"></div>
+        <div class="replies" id="replyContainer"></div>
         
         <form id="replyForm">
             <input type="text" id="replyTitle" placeholder="Reply Title" required />
@@ -64,6 +25,5 @@
         </form>
     </div>
 </body>
-<script type="module" src="/src/controllers/LoginController.ts"></script>
 <script type="module" src="/src/views/post.ts"></script>
 </html>

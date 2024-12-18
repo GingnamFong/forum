@@ -8,6 +8,10 @@ export type UserData = {
     email: string;
     password: string;
     username: string;
+    photo: string;
+    experience: number;
+    expertise: string;
+    birthdate: Date;
 };
 
 export class User {
@@ -17,18 +21,25 @@ export class User {
     private _username: string;
     private _firstName: string;
     private _lastName: string;
+    private _photo: string;
+    public experience: number;
+    public expertise: string;
+    public birthdate: Date;
 
-    public constructor(id: number, email: string, password: string, username: string, firstName: string, lastName: string) {
+    public constructor(id: number, email: string, password: string, username: string, firstName: string, lastName: string, photo: string, expertise: string, experience: number, birthdate: Date) {
         this._id = id;
         this._email = email;
         this._password = password;
         this._username = username;
         this._firstName = firstName;
         this._lastName = lastName;
+        this._photo = photo;
+        this.expertise = expertise;
+        this.experience = experience;
+        this.birthdate = birthdate;
     };
 
     public async doesUserExistForEmail(email: string): Promise<boolean | undefined> {
-        // Check database if email already exists.
         try {
             const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email) as UserData[];
             return result.length > 0;
@@ -49,13 +60,12 @@ export class User {
         return result.length > 0;
     };
 
-    // static maken
     public static async getUserById(id: number): Promise<User | undefined> {
-        const result: UserData[] = await api.queryDatabase("SELECT username FROM user WHERE user_id = ?", id) as UserData[];
+        const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE user_id = ?", id) as UserData[];
 
         if (result.length > 0) {
-            const { user_id, email, password, username, first_name, last_name } = result[0];
-            return new User(user_id, email, password, username, first_name, last_name);
+            const { user_id, email, password, username, first_name, last_name, photo, experience, expertise, birthdate } = result[0];
+            return new User(user_id, email, password, username, first_name, last_name, photo, expertise, experience, birthdate);
         }
         return undefined;
     }
@@ -83,13 +93,12 @@ export class User {
             const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email) as UserData[];
 
             if (result.length > 0) {
-                const { user_id, email, password: hashedPassword, username, first_name, last_name } = result[0];
+                const { user_id, email, password: hashedPassword, username, first_name, last_name, photo, expertise, experience, birthdate } = result[0];
 
                 // Use bcrypt.compare to check the password
                 const isPasswordMatch: boolean = await bcrypt.compare(password, hashedPassword);
                 if (isPasswordMatch) {
-                    return new User(user_id, email, hashedPassword, username, first_name, last_name);
-                }
+                    return new User(user_id, email, password, username, first_name, last_name, photo, expertise, experience, birthdate);                }
                 else {
                     return null; // Password does not match
                 }
@@ -104,6 +113,30 @@ export class User {
                 console.log("An unknown error occurred.");
             }
             return null;
+        }
+    }
+
+    public static async updateUser(
+        updatedData: { first_name: string; last_name: string; email: string; username: string; expertise: string; experience: number; birthdate: Date | string },
+        id: number
+    ): Promise<boolean> {
+        try {
+            const result: { affectedRows: number } = await api.queryDatabase(
+                "UPDATE user SET first_name = ?, last_name = ?, email = ?, username = ?, expertise = ?, experience = ?, birthdate = ? WHERE user_id = ?",
+                updatedData.first_name,
+                updatedData.last_name,
+                updatedData.email,
+                updatedData.username,
+                updatedData.expertise,
+                updatedData.experience,
+                updatedData.birthdate,
+                id
+            ) as { affectedRows: number };
+            return result.affectedRows > 0;
+        }
+        catch (error) {
+            console.error("Fout bij het updaten van de gebruiker:", error);
+            return false;
         }
     }
 
@@ -169,5 +202,13 @@ export class User {
 
     public set last_name(last_name: string) {
         this._lastName = last_name;
+    };
+
+    public set photo(photo: string) {
+        this._photo = photo;
+    };
+
+    public get photo(): string {
+        return this._photo;
     };
 }

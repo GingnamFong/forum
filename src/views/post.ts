@@ -41,11 +41,26 @@ async function fetchPost(): Promise<void> {
 
         // Display the post details
         postContainer.innerHTML = `
-            <h2>${post.title}</h2>
-            <p>${post.description}</p>
-            <p>Posted by: ${await User.getUsernameById(Number(post.user_id))}</p>
-            <small>Posted on: ${new Date(post.date).toLocaleString()}</small>
-        `;
+            <div class="question-header">
+                <small class="question-date">Gepubliceerd: ${new Date(post.date).toLocaleString()}</small>
+                <h1 class="question-title">${post.title}</h1>
+                <p class="question-description">
+                    ${post.description}
+                </p>
+                <!-- <span class="code-block">
+                    <pre>
+                        <code>
+                        </code>
+                    </pre>
+                </span> -->
+
+                <div class="question-author">
+                    <img src="${await User.getPhotoById(Number(post.user_id))}" alt="">
+                    <div class="author-information">
+                        <h4 class="author-name">${await User.getUsernameById(Number(post.user_id))}</h4>
+                    </div>
+                </div>
+            </div> `;
 
         // Render replies for this post
         await ReplyController.renderReplies(postId, replyContainerId);
