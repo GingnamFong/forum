@@ -81,6 +81,25 @@ export class Post {
         }
     }
 
+    public static async getPostsByUserId(userId: number): Promise<Post[]> {
+        try {
+            // Query the database for posts with the given user_id
+            const result: PostData[] = await api.queryDatabase("SELECT * FROM post WHERE user_id = ?", userId) as PostData[];
+
+            // Map the results
+            return result.map(postData => new Post(postData.post_id, postData.user_id, postData.date, postData.title, postData.description));
+        }
+        catch (error: unknown) {
+            if (error instanceof Error) {
+                console.log(error.message);
+            }
+            else {
+                console.log("An unknown error occurred.");
+            }
+            return [];
+        }
+    }
+
     // Getters
     public get postId(): number {
         return this._postId;

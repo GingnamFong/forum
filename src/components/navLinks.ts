@@ -6,7 +6,7 @@ export const navLinks: { title: string; url: string }[] = [
 ];
 
 export const navDropdownLinks: { title: string; icon: string; url: string; id: string }[] = [
-    { title: "Mijn vragen", icon: "/assets/img/icons/questions.svg", url: "#", id: "myQuestions" },
+    { title: "Mijn vragen", icon: "/assets/img/icons/questions.svg", url: "myquestions.html", id: "myQuestions" },
     { title: "Bewerk profiel", icon: "/assets/img/icons/profile.svg", url: "#", id: "myProfile" },
     { title: "Uitloggen", icon: "/assets/img/icons/arrowOut.svg", url: "#", id: "logoutButton" },
 ];

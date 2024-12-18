@@ -22,7 +22,6 @@ export class ReplyController {
             replies.forEach(async reply => {
                 const replyElement: HTMLDivElement = document.createElement("div");
 
-
                 replyElement.className = "reply";
 
                 replyElement.innerHTML = `
