@@ -5,14 +5,14 @@ import { Nav } from "../models/Nav";
 new Nav("nav");
 
 async function fetchMyQuestions(): Promise<void> {
-    const myQuestionsContainer: HTMLDivElement = document.getElementById("myQuestionsContainer") as HTMLDivElement;
+    const postContainer: HTMLDivElement = document.getElementById("postContainer") as HTMLDivElement;
 
     try {
         // Retrieve session data from sessionStorage
         const sessionDataString: string | null = sessionStorage.getItem("sessionKey");
 
         if (!sessionDataString) {
-            myQuestionsContainer.innerHTML = "<p>You must be logged in to view your questions.</p>";
+            postContainer.innerHTML = "<p>You must be logged in to view your questions.</p>";
             return;
         }
 
@@ -30,7 +30,7 @@ async function fetchMyQuestions(): Promise<void> {
         const posts: Post[] = await Post.getPostsByUserId(currentUserId);
 
         if (posts.length === 0) {
-            myQuestionsContainer.innerHTML = "<p>You have not created any questions yet.</p>";
+            postContainer.innerHTML = "<p>You have not created any questions yet.</p>";
             return;
         }
 
@@ -45,11 +45,11 @@ async function fetchMyQuestions(): Promise<void> {
             `)
             .join("");
 
-        myQuestionsContainer.innerHTML = questionsHTML;
+        postContainer.innerHTML = questionsHTML;
     }
     catch (error) {
         console.error("Error fetching questions:", error);
-        myQuestionsContainer.innerHTML = "<p>Failed to load your questions. Please try again later.</p>";
+        postContainer.innerHTML = "<p>Failed to load your questions. Please try again later.</p>";
     }
 }
 
