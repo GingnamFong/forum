@@ -45,10 +45,13 @@ async function fetchPost(): Promise<void> {
                 </span> -->
 
                 <div class="question-author">
-                    <img src="${await User.getPhotoById(Number(post.user_id))}" alt="">
-                    <div class="author-information">
-                        <h4 class="author-name">${await User.getUsernameById(Number(post.user_id))}</h4>
+                    <div class="post-author">
+                        <img src="${await User.getPhotoById(Number(post.user_id))}" alt="">
+                        <div class="author-information">
+                            <h4 class="author-name">${await User.getUsernameById(Number(post.user_id))}</h4>
+                        </div>
                     </div>
+                    <button class="new-question primary">Reply</button>
                 </div>
             </div> `;
 
