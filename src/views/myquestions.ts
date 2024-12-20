@@ -29,12 +29,15 @@ async function fetchMyQuestions(): Promise<void> {
         const currentUserId: number = sessionData.userData.id;
 
         // Fetch posts created by the current user
-        const posts: Post[] = await Post.getPostsByUserId(currentUserId);
+        let posts: Post[] = await Post.getPostsByUserId(currentUserId);
 
         if (posts.length === 0) {
             postContainer.innerHTML = "<p>You have not created any questions yet.</p>";
             return;
         }
+
+        // Sort posts by date (newest first)
+        posts = posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
         // Render the list of questions
         const questionsHTML: string = await Promise.all(

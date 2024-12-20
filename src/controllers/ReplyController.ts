@@ -10,7 +10,6 @@ export class ReplyController {
         const replyContainer: HTMLDivElement = document.getElementById(containerId) as HTMLDivElement;
 
         try {
-            console.log(await User.getUsernameById(12));
             const replies: ReplyModel[] = await ReplyModel.getRepliesByPostId(Number(postId));
 
             replyContainer.innerHTML = ""; // Clear previous content
@@ -19,10 +18,17 @@ export class ReplyController {
                 return;
             }
 
-            replies.forEach(async reply => {
+            for (const reply of replies) {
                 const replyElement: HTMLDivElement = document.createElement("div");
-
                 replyElement.className = "reply";
+
+                // Fetch the user information
+                const username: string | undefined = await User.getUsernameById(Number(reply.userId));
+                const expertise: string | undefined = (await User.getUserById(Number(reply.userId)))?.expertise;
+                const userPhoto: string | undefined = await User.getPhotoById(Number(reply.userId));
+
+                // Format the date
+                const formattedDate: string = new Date(new Date(reply.date).getTime() - 60 * 60 * 1000).toLocaleString();
 
                 replyElement.innerHTML = `
                 <p class="response">${reply.description}</p>
@@ -35,18 +41,20 @@ export class ReplyController {
                         FOREIGN KEY (PersonID) REFERENCES Persons(PersonID)
                     );</code></pre>
                 </span> -->
-
                 <div class="reply-author">
-                    <img src="${await User.getPhotoById(Number(reply.userId))}" alt="">
+                    <img src="${userPhoto || 'default-photo-url'}" alt="">
                     <div class="author-information">
-                        <h4 class="reply-name">${await User.getUsernameById(Number(reply.userId))}, ${new Date(new Date(reply.date).getTime() - 60 * 60 * 1000).toLocaleString()}</h4>
+                        <h4 class="reply-name">
+                            ${username || 'Unknown User'} 
+                            ${expertise ? ` - ${expertise}` : ''}, 
+                            ${formattedDate}
+                        </h4>
                     </div>
                 </div>`;
 
                 replyContainer.appendChild(replyElement);
-            });
-        }
-        catch (error) {
+            }
+        } catch (error) {
             console.error("Error rendering replies:", error);
             replyContainer.innerHTML = "<p>Failed to load replies. Please try again later.</p>";
         }
@@ -73,12 +81,10 @@ export class ReplyController {
             const isSaved: boolean = await ReplyModel.saveReply(postId, replyDescription, userId, replyTitle);
             if (isSaved) {
                 await this.renderReplies(postId, replyContainerId);
-            }
-            else {
+            } else {
                 alert("Failed to submit reply.");
             }
-        }
-        catch (error) {
+        } catch (error) {
             console.error("Error submitting reply:", error);
             alert("An error occurred while submitting your reply.");
         }
@@ -88,8 +94,7 @@ export class ReplyController {
         try {
             const replies: ReplyModel[] = await ReplyModel.getRepliesByPostId(postId);
             return replies.length;
-        }
-        catch (error) {
+        } catch (error) {
             console.error("Error getting amount of replies:", error);
             return 0;
         }
