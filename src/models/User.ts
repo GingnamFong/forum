@@ -117,7 +117,7 @@ export class User {
     }
 
     public static async updateUser(
-        updatedData: { first_name: string; last_name: string; email: string; username: string; expertise: string; experience: number; birthdate: Date | string },
+        updatedData: { first_name: string; last_name: string; email: string; username: string; expertise: string; experience: number; birthdate: string },
         id: number
     ): Promise<boolean> {
         try {

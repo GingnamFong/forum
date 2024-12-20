@@ -40,14 +40,13 @@ export class Nav {
                             <div class="userActions" id="userActions">
                                 <img class="userPhoto" src="${await User.getPhotoById(parsedData.userData.id)}" alt="profile photo">
                                 <div class="userPart" id="toggleDropdown">
-                                    <h5 class="userName">${parsedData.userData.username}</h5>
+                                    <h5 class="userName">${await User.getUsernameById(parsedData.userData.id)}</h5>
                                     <img class="dropdownIcon" src="assets/img/icons/chevron-down.svg" alt="">
                                 </div>
 
                                 <div class="dropdown" id="dropdown">
                                     <div class="dropdownContent">
-                                        
-                                    ${navDropdownLinks.map(link => { return `<li class="dropdownLink" id="${link.id}"><a class="dropdownLinkData" href="${link.url}"><img src="${link.icon}" alt="">${link.title}</a></li>`; }).join("")}
+                                        ${navDropdownLinks.map(link => { return `<li class="dropdownLink" id="${link.id}"><a class="dropdownLinkData" href="${link.url}"><img src="${link.icon}" alt="">${link.title}</a></li>`; }).join("")}
                                     </div>
                                 </div>
                             </div> 

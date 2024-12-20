@@ -65,6 +65,21 @@ export class RegisterController {
 
         console.log(result);
         url.redirect("login.html");
+
+        // const sendEmail: string = await api.sendEmail({
+        //     from: {
+        //         name: "Code Exchange",
+        //         address: "hbo@ict.cloud",
+        //     },
+        //     to: [
+        //         {
+        //             name: "Ramzus hagus",
+        //             address: emailInput.value,
+        //         },
+        //     ],
+        //     subject: "Welkom bij Code Exchange!",
+        //     html: "<h1>Hello Lennard!</h1><p>This is an email :)</p>",
+        // });
     }
 
     public redirectToLogin(): void {

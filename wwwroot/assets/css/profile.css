@@ -1,3 +1,21 @@
+/* Stijl voor de aangepaste bestandskeuze knop */
+.custom-file-upload {
+    padding: 5px 15px;
+    border: 1px solid var(--light-grey);
+    border-radius: 50px;
+    font-size: 16px;
+    display: inline-block; /* Zorgt ervoor dat de label naast de knop staat */
+    cursor: pointer;
+}
+
+.custom-file-save {
+    background-color: var(--black);
+    padding: 5px 15px;
+    color: var(--white);
+    font-size: 16px;
+    border-radius: 50px;
+}
+
 .heading {
     display: flex;
     justify-content: space-between;
@@ -114,6 +132,11 @@ button.upload {
 .box .sections .section.double {
     flex-direction: row;
     justify-content: space-between;
+}
+
+.section.double .sect:nth-child(2n) {
+    display: flex;
+    align-items: end;
 }
 
 .box .sections .section .sect {

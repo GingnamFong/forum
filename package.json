@@ -23,6 +23,7 @@
         "@types/node": "^20.x",
         "bcrypt": "^5.1.1",
         "bcryptjs": "^2.4.3",
+        "compressorjs": "^1.2.1",
         "eslint": "9.13.0",
         "gapi-script": "^1.2.0",
         "glob": "11.0.0",
