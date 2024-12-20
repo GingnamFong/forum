@@ -28,12 +28,12 @@ export class ReplyController {
                 <p class="response">${reply.description}</p>
                 <!-- <span class="code-block">
                     <pre><code>CREATE TABLE Orders (
-    OrderID int NOT NULL,
-    OrderNumber int NOT NULL,
-    PersonID int,
-    PRIMARY KEY (OrderID),
-    FOREIGN KEY (PersonID) REFERENCES Persons(PersonID)
-);</code></pre>
+                        OrderID int NOT NULL,
+                        OrderNumber int NOT NULL,
+                        PersonID int,
+                        PRIMARY KEY (OrderID),
+                        FOREIGN KEY (PersonID) REFERENCES Persons(PersonID)
+                    );</code></pre>
                 </span> -->
 
                 <div class="reply-author">
