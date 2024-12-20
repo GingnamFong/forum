@@ -42,11 +42,11 @@ export class ReplyController {
                     );</code></pre>
                 </span> -->
                 <div class="reply-author">
-                    <img src="${userPhoto || 'default-photo-url'}" alt="">
+                    <img src="${userPhoto || "default-photo-url"}" alt="">
                     <div class="author-information">
                         <h4 class="reply-name">
-                            ${username || 'Unknown User'} 
-                            ${expertise ? ` - ${expertise}` : ''}, 
+                            ${username || "Unknown User"} 
+                            ${expertise ? ` - ${expertise}` : ""}, 
                             ${formattedDate}
                         </h4>
                     </div>
@@ -54,7 +54,8 @@ export class ReplyController {
 
                 replyContainer.appendChild(replyElement);
             }
-        } catch (error) {
+        }
+        catch (error) {
             console.error("Error rendering replies:", error);
             replyContainer.innerHTML = "<p>Failed to load replies. Please try again later.</p>";
         }
@@ -81,10 +82,12 @@ export class ReplyController {
             const isSaved: boolean = await ReplyModel.saveReply(postId, replyDescription, userId, replyTitle);
             if (isSaved) {
                 await this.renderReplies(postId, replyContainerId);
-            } else {
+            }
+            else {
                 alert("Failed to submit reply.");
             }
-        } catch (error) {
+        }
+        catch (error) {
             console.error("Error submitting reply:", error);
             alert("An error occurred while submitting your reply.");
         }
@@ -94,7 +97,8 @@ export class ReplyController {
         try {
             const replies: ReplyModel[] = await ReplyModel.getRepliesByPostId(postId);
             return replies.length;
-        } catch (error) {
+        }
+        catch (error) {
             console.error("Error getting amount of replies:", error);
             return 0;
         }
