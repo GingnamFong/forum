@@ -1,7 +1,7 @@
 import { publicDecrypt } from "crypto";
 import { User } from "../models/User";
 import { Nav } from "../models/Nav";
-import { api, utils } from "@hboictcloud/api";
+import { api, url } from "@hboictcloud/api";
 import Compressor from "compressorjs";
 
 const sessionData: string | null = sessionStorage.getItem("sessionKey");
@@ -39,6 +39,7 @@ export class ProfileController {
                         <div class="profile">
                             <div id="profile-part"></div>
                             <div id="info-part"></div>
+                            <div id="delete-part"></div>
                         </div>
                     </main>`;
             await this.renderContent();
@@ -60,7 +61,7 @@ export class ProfileController {
         profilePartContainer.innerHTML = `
         <div class="left box own">
             <div class="info">
-                <img src="${user.photo}" alt="" class="user-photo">
+                <img src="${user.photo || "assets/img/default-profile.jpg"}" alt="" class="user-photo">
                 <div class="part">
                     <div class="user-info">
                         <div class="stack2">
@@ -69,65 +70,17 @@ export class ProfileController {
                         </div>
                     </div>
                 </div>
-                <div class="actions">
-                    <button class="edit upload" id="upload">Upload</button>
-                    <button class="edit primary" id="profile">Opslaan</button>
-                </div>
-
-                <!-- DIT VOEGT FUNCTIONALITEIT TOE VAN FILE UPLOADEN -->
-                <!-- <form>
+                <div class="user-photo-actions">
                     <input id="fileUpload" type="file" name="photo" style="display: none;" />
                     <label for="fileUpload" class="custom-file-upload">Upload</label>
-                    <button id="submit" class="custom-file-save">Opslaan</button>
-                </form> -->
+                    <button id="submit" class="custom-file-save" style="display: none;">Opslaan</button>
+                </div> 
             </div>
         </div>`;
 
-        // FUNCTIE VOOR TOEVOEGEN FOTO
-        // in de database moet de `photo` worden gewijzigd naar "longtext" ZONDER default value. dan werkt de code hieronder
-        // document.getElementById("submit")?.addEventListener("click", async () => {
-        //     console.log("KLIK");
-
-        //     const fileInput = document.getElementById("fileUpload") as HTMLInputElement;
-        //     const file = fileInput?.files?.[0];
-
-        //     if (!file) {
-        //         console.error("Geen bestand geselecteerd");
-        //         return;
-        //     }
-
-        //     new Compressor(file, {
-        //         quality: 0.1,
-        //         maxWidth: 800,
-        //         maxHeight: 800,
-        //         success: result => {
-        //             console.log("Compressed file", result);
-
-        //             // Zet de gecomprimeerde afbeelding om naar een Base64 string
-        //             const reader: FileReader = new FileReader();
-        //             reader.onloadend = async () => {
-        //                 const compressedBase64: string = reader.result as string;
-        //                 console.log("Base64 gecomprimeerde afbeelding:", compressedBase64);
-
-        //                 // Verstuur de gecomprimeerde afbeelding naar de server of database
-        //                 const data: object = {
-        //                     fileName: file.name,
-        //                     extension: file.type.split("/")[1],
-        //                     mimeType: file.type,
-        //                     isImage: true,
-        //                     url: compressedBase64,
-        //                 };
-        //                 console.log(data);
-        //                 const call = await api.queryDatabase("UPDATE user SET photo = ? WHERE user_id = ? ", compressedBase64, parsedData.userData.id);
-        //                 console.log("api call", call);
-        //             };
-        //             reader.readAsDataURL(result);
-        //         },
-        //         error(err) {
-        //             console.error("Compressie fout:", err);
-        //         },
-        //     });
-        // });
+        document.getElementById("fileUpload")?.addEventListener("click", () => {
+            this.handleFileUpload();
+        });
 
         const infoPartContainer: HTMLDivElement = document.getElementById("info-part") as HTMLDivElement;
         infoPartContainer.innerHTML = `
@@ -165,16 +118,15 @@ export class ProfileController {
                             <input class="inputField" type="text" name="expertise" id="" value="${user.expertise || ""}">
                         </div>
                         <div class="sect">
-                            <small class="tag">Ervaring</small>
+                            <small class="tag">Ervaring (jaren)</small>
                             <h3 class="experience">${user.experience || "Ontbreekt"}</h3> 
-                            <input class="inputField" type="number" name="experience" id="experience" value="${user.experience || ""}">
+                            <input class="inputField" type="number" name="experience" id="experience" value="${user.experience || "0"}" max="100">
                         </div>
                     </div>
                     <div class="section">
                         <small class="tag">Geboortedatum</small>
                         <h3 class="birthdate">${user.birthdate ? formatDate(user.birthdate.split("T")[0]) : "Ontbreekt"}</h3>
                         <input class="inputField" type="date" name="birthdate"  id="birthdate" value="${user.birthdate ? formatDate(user.birthdate.split("T")[0]) : ""}"">
-                        <!-- <input class="inputField" type="date" name="birthdate" id="birthdate" value="${user.birthdate}"> -->
                     </div>
                 </div>
                 <div class="actions">
@@ -235,6 +187,122 @@ export class ProfileController {
 
             await this.renderContent();
             new Nav("nav");
+        });
+
+        const deleteProfileContainer: HTMLElement | null = document.getElementById("delete-part");
+        if (deleteProfileContainer) {
+            deleteProfileContainer.innerHTML = `
+            <div class="left box own">
+                <div class="info">
+                    <div class="part">
+                        <div class="user-info">
+                            <div class="stack2">
+                                <h2 class="info">Account verwijderen</h2>
+                                <h5 class="description">Verwijder jouw account en al je persoonlijke gegevens. Jouw gegevens kunnen <b>niet</b> hersteld worden</h5>
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="btn-delete" class="primary">Ik ben bewust van mijn actie</button>
+                </div>
+            </div>`;
+        }
+
+        document.getElementById("btn-delete")?.addEventListener("click", () => {
+            this.handleAccountDelete();
+        });
+    }
+
+    private handleFileUpload(): void {
+        const parsedData: SessionData = JSON.parse(sessionData) as SessionData;
+
+        const submitButton: HTMLElement | null = document.getElementById("submit");
+        if (submitButton) {
+            submitButton.style.display = "block";
+        }
+        document.getElementById("submit")?.addEventListener("click", () => {
+            const fileInput: HTMLInputElement = document.getElementById("fileUpload") as HTMLInputElement;
+            const file: File | undefined = fileInput.files?.[0];
+
+            if (!file) {
+                alert("Geen bestand geselecteerd");
+                return;
+            }
+
+            new Compressor(file, {
+                quality: 0.3,
+                maxWidth: 800,
+                maxHeight: 800,
+                success: result => {
+                    console.log("Compressed file", result);
+
+                    // Zet de gecomprimeerde afbeelding om naar een Base64 string
+                    const reader: FileReader = new FileReader();
+                    reader.onloadend = async () => {
+                        const compressedBase64: string = reader.result as string;
+
+                        // Verstuur de gecomprimeerde afbeelding naar de server of database
+                        const data: object = {
+                            fileName: file.name,
+                            extension: file.type.split("/")[1],
+                            mimeType: file.type,
+                            isImage: true,
+                            url: compressedBase64,
+                        };
+                        console.log(data);
+                        const call = await api.queryDatabase("UPDATE user SET photo = ? WHERE user_id = ? ", compressedBase64, parsedData.userData.id);
+                        console.log("api call", call);
+
+                        if (submitButton) {
+                            submitButton.style.display = "none";
+                        }
+                        await this.renderContent();
+                        new Nav("nav");
+                    };
+                    reader.readAsDataURL(result);
+                },
+                error(err) {
+                    console.error("Compressie fout:", err);
+                },
+            });
+        });
+    }
+
+    private handleAccountDelete(): void {
+        const parsedData: SessionData = JSON.parse(sessionData) as SessionData;
+        const buttonElement: HTMLButtonElement = document.getElementById("btn-delete");
+
+        // Initialiseer met een waarschuwende melding
+        buttonElement.innerHTML = "Weet je zeker?";
+        buttonElement.style.backgroundColor = "#1d444f";
+
+        // Voeg een click-eventlistener toe voor de initiële actie
+        buttonElement.addEventListener("click", () => {
+            buttonElement.disabled = true; // Knop tijdelijk uitschakelen
+            buttonElement.style.opacity = "0.7";
+            buttonElement.style.cursor = "wait";
+
+            // Na 2 seconden wordt de knop hersteld
+            setTimeout(() => {
+                buttonElement.disabled = false; // Knop heractiveren
+                buttonElement.style.opacity = "1";
+                buttonElement.style.cursor = "pointer";
+
+                // Pas knop terug naar standaardstijl
+                buttonElement.innerHTML = "Account verwijderen";
+                buttonElement.style.backgroundColor = "#FF4D4F";
+
+                // Voeg een tweede eventlistener toe om succes te loggen
+                buttonElement.addEventListener("click", async () => {
+                    buttonElement.innerHTML = "Totziens!";
+
+                    console.log("success verwijder");
+                    await api.queryDatabase("DELETE FROM user WHERE user_id = ?", parsedData.userData.id);
+                    sessionStorage.clear();
+                    url.redirect("login.html");
+                }, { once: true }); // Zorg dat deze listener slechts één keer wordt uitgevoerd
+            }, 2000);
         });
     }
 }

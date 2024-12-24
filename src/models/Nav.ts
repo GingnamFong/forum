@@ -38,7 +38,7 @@ export class Nav {
 
                         <div class="actions">
                             <div class="userActions" id="userActions">
-                                <img class="userPhoto" src="${await User.getPhotoById(parsedData.userData.id)}" alt="profile photo">
+                                <img class="userPhoto" src="${await User.getPhotoById(parsedData.userData.id) || "assets/img/default-profile.jpg"}" alt="profile photo">
                                 <div class="userPart" id="toggleDropdown">
                                     <h5 class="userName">${await User.getUsernameById(parsedData.userData.id)}</h5>
                                     <img class="dropdownIcon" src="assets/img/icons/chevron-down.svg" alt="">
@@ -66,7 +66,7 @@ export class Nav {
         // Er is GEEN sessieKey beschikbaar: HTML voor niet-ingelogde gebruikers wordt weergegeven
         else {
             // Als de gebruiker op de login- of registratiepagina is, wordt specifieke navigatie getoond
-            if (window.location.href.includes("login.html") || window.location.href.includes("register.html")) {
+            if (window.location.pathname.includes("login.html") || window.location.pathname.includes("register.html")) {
                 this._view.innerHTML = `
                 <div class="container">
                     <div class="inner">
