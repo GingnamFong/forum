@@ -74,14 +74,14 @@
 }
 
 .nav .button.primary {
-    background: var(--black);
+    background: var(--primary);
     color: var(--white);
     font-weight: 500;
     transition: .25s;
 }
 
 .nav .button.primary:hover {
-    background: #272525;
+    background: #2a5c85;
 }
 
 .nav .userActions {

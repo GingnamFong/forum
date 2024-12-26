@@ -80,7 +80,6 @@ try {
                     ORDER BY post.date DESC 
                     LIMIT ${postsPerPage} OFFSET ${offset}
                 `) as Post[];
-            console.log(posts);
 
             // Clear any existing content in the container
             postContainer.innerHTML = "";
@@ -95,7 +94,7 @@ try {
             posts.forEach(async post => {
                 const postElement: HTMLDivElement = document.createElement("div");
                 postElement.className = "post";
-                const replies: number = await ReplyController.getAmountOfReplies(post.post_id)
+                const replies: number = await ReplyController.getAmountOfReplies(post.post_id);
 
                 // Add a link to open the post in another page
                 postElement.innerHTML = `

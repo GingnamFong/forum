@@ -6,11 +6,10 @@ export class ReplyController {
         console.log("reply controller");
     }
 
-    public static async renderReplies(postId: string, containerId: string): Promise<void> {
+    public static async renderReplies(postId: number, containerId: string): Promise<void> {
         const replyContainer: HTMLDivElement = document.getElementById(containerId) as HTMLDivElement;
 
         try {
-            console.log(await User.getUsernameById(12));
             const replies: ReplyModel[] = await ReplyModel.getRepliesByPostId(Number(postId));
 
             replyContainer.innerHTML = ""; // Clear previous content
@@ -52,7 +51,7 @@ export class ReplyController {
         }
     }
 
-    public static async handleReplySubmission(postId: number, replyDescription: string, replyTitle: string, replyContainerId: string): Promise<void> {
+    public async handleReplySubmission(postId: number, replyDescription: string, replyTitle: string, replyContainerId: string): Promise<void> {
         const sessionData: string | null = sessionStorage.getItem("sessionKey");
         if (!sessionData) {
             alert("You must be logged in to reply.");
@@ -72,7 +71,7 @@ export class ReplyController {
 
             const isSaved: boolean = await ReplyModel.saveReply(postId, replyDescription, userId, replyTitle);
             if (isSaved) {
-                await this.renderReplies(postId, replyContainerId);
+                await ReplyController.renderReplies(postId, replyContainerId);
             }
             else {
                 alert("Failed to submit reply.");

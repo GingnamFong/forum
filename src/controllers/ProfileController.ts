@@ -1,4 +1,4 @@
-import { publicDecrypt } from "crypto";
+// import { publicDecrypt } from "crypto";
 import { User } from "../models/User";
 import { Nav } from "../models/Nav";
 import { api, url } from "@hboictcloud/api";
@@ -54,8 +54,11 @@ export class ProfileController {
 
     private async renderContent(): Promise<void> {
         const parsedData: SessionData = JSON.parse(sessionData) as SessionData;
-        const user: User = await User.getUserById(parsedData.userData.id);
-        console.log(user);
+        const user: User | undefined = await User.getUserById(parsedData.userData.id);
+
+        if (!user) {
+            throw new Error("User is not found");
+        }
 
         const profilePartContainer: HTMLDivElement = document.getElementById("profile-part") as HTMLDivElement;
         profilePartContainer.innerHTML = `
@@ -271,7 +274,7 @@ export class ProfileController {
 
     private handleAccountDelete(): void {
         const parsedData: SessionData = JSON.parse(sessionData) as SessionData;
-        const buttonElement: HTMLButtonElement = document.getElementById("btn-delete");
+        const buttonElement: HTMLButtonElement = document.getElementById("btn-delete") as HTMLButtonElement;
 
         // Initialiseer met een waarschuwende melding
         buttonElement.innerHTML = "Weet je zeker?";
@@ -297,7 +300,6 @@ export class ProfileController {
                 buttonElement.addEventListener("click", async () => {
                     buttonElement.innerHTML = "Totziens!";
 
-                    console.log("success verwijder");
                     await api.queryDatabase("DELETE FROM user WHERE user_id = ?", parsedData.userData.id);
                     sessionStorage.clear();
                     url.redirect("login.html");
