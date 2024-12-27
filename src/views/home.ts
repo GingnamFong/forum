@@ -27,10 +27,11 @@ try {
 
         const titleHolder: HTMLInputElement = document.getElementById("titleHolder") as HTMLInputElement;
         const descriptionHolder: HTMLInputElement = document.getElementById("textHolder") as HTMLInputElement;
+        const codeHolder: HTMLInputElement = document.getElementById("codeHolder") as HTMLInputElement;
         const submitQuestion: HTMLButtonElement = document.querySelector(".submitQuestion")!;
 
         submitQuestion.addEventListener("click", async () => {
-            const success: boolean = await Post.savePost(titleHolder.value, descriptionHolder.value, parsedData.userData.id);
+            const success: boolean = await Post.savePost(titleHolder.value, descriptionHolder.value, codeHolder.value, parsedData.userData.id);
 
             if (success) {
                 console.log("Post succesvol opgeslagen.");
@@ -38,6 +39,7 @@ try {
 
                 titleHolder.value = "";
                 descriptionHolder.value = "";
+                codeHolder.value = "";
 
                 submitQuestion.disabled = true;
 
@@ -60,8 +62,9 @@ try {
         title: string;
         description: string;
         date: string;
-        user_id: string;
+        user_id: number;
         username: string;
+        code: string;
     }
 
     async function fetchAndRenderPosts(page: number): Promise<void> {
@@ -74,37 +77,38 @@ try {
             // Join the post table with the user table to get the username
             const posts: Post[] =
                 await api.queryDatabase(`
-                    SELECT post.post_id, post.title, post.description, post.date, user.username, user.user_id 
+                    SELECT post.post_id, post.title, post.description, post.date, post.code, user.username, user.user_id 
                     FROM post 
                     INNER JOIN user ON post.user_id = user.user_id 
                     ORDER BY post.date DESC 
                     LIMIT ${postsPerPage} OFFSET ${offset}
                 `) as Post[];
-
+            console.log(posts);
             // Clear any existing content in the container
             postContainer.innerHTML = "";
 
             // Check if there are posts to display
-            if (!posts || posts.length === 0) {
+            if (posts.length === 0) {
                 postContainer.innerHTML = "<p>No posts available.</p>";
                 return;
             }
 
             // Iterate through the posts and render each one
             posts.forEach(async post => {
+                const replies: number = await ReplyController.getAmountOfReplies(post.post_id);
+                const user: User | undefined = await User.getUserById(post.user_id);
+
                 const postElement: HTMLDivElement = document.createElement("div");
                 postElement.className = "post";
-                const replies: number = await ReplyController.getAmountOfReplies(post.post_id);
-
                 // Add a link to open the post in another page
                 postElement.innerHTML = `
                     <a href="post.html?id=${post.post_id}" class="post-link post-card">
                         <h2 class="post-title">${post.title}</h2>
-                        <p class="post-description">${post.description}</p>
+                        <p class="post-description clamp-text">${post.description}</p>
 
                         <div class="post-details">
                             <div class="post-author">
-                                <img src="${await User.getPhotoById(Number(post.user_id))}" class="author-img">
+                                ${user ? `<img src="${user.photo}" class="author-img">` : ""}
                                 <small class="post-username">${post.username}</small>
                                 <small class="post-date">${new Date(new Date(post.date).getTime() - 60 * 60 * 1000).toLocaleString()}</small>
                             </div>

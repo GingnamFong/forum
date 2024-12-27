@@ -6,6 +6,7 @@ type PostData = {
     description: string;
     user_id: number;
     date: string;
+    code: string;
 };
 
 export class Post {
@@ -14,13 +15,15 @@ export class Post {
     private _description: string;
     private _userId: number;
     private _date: string;
+    private _code: string;
 
-    public constructor(postId: number, userId: number, date: string, title: string, description: string) {
+    public constructor(postId: number, userId: number, date: string, title: string, description: string, code: string) {
         this._postId = postId;
         this._userId = userId;
         this._date = date;
         this._title = title;
         this._description = description;
+        this._code = code;
     }
 
     // Method to get a post by its ID
@@ -30,8 +33,9 @@ export class Post {
             const result: PostData[] = await api.queryDatabase("SELECT * FROM post WHERE post_id = ?", postId) as PostData[];
 
             if (result.length > 0) {
-                const { post_id, user_id, date, title, description } = result[0];
-                return new Post(post_id, user_id, date, title, description);
+                const { post_id, user_id, date, title, description, code } = result[0];
+                console.log(result);
+                return new Post(post_id, user_id, date, title, description, code);
             }
 
             // If no post found, return null
@@ -48,11 +52,12 @@ export class Post {
         }
     }
 
-    public static async savePost(title: string, description: string, user_id: number): Promise<boolean> {
+    public static async savePost(title: string, description: string, code: string, user_id: number): Promise<boolean> {
         try {
-            const result: { affectedRows: number } = await api.queryDatabase("INSERT INTO post (title, description, user_id) VALUES (?, ?, ?)",
+            const result: { affectedRows: number } = await api.queryDatabase("INSERT INTO post (title, description, code, user_id) VALUES (?, ?, ?, ?)",
                 title,
                 description,
+                code,
                 user_id
             ) as { affectedRows: number };
             return result.affectedRows > 0;
@@ -68,7 +73,7 @@ export class Post {
             const result: PostData[] = await api.queryDatabase("SELECT * FROM post") as PostData[];
 
             // Map the results to Post objects
-            return result.map(postData => new Post(postData.post_id, postData.user_id, postData.date, postData.title, postData.description));
+            return result.map(postData => new Post(postData.post_id, postData.user_id, postData.date, postData.title, postData.description, postData.code));
         }
         catch (error: unknown) {
             if (error instanceof Error) {
@@ -87,7 +92,7 @@ export class Post {
             const result: PostData[] = await api.queryDatabase("SELECT * FROM post WHERE user_id = ?", userId) as PostData[];
 
             // Map the results
-            return result.map(postData => new Post(postData.post_id, postData.user_id, postData.date, postData.title, postData.description));
+            return result.map(postData => new Post(postData.post_id, postData.user_id, postData.date, postData.title, postData.description, postData.code));
         }
         catch (error: unknown) {
             if (error instanceof Error) {
@@ -101,21 +106,11 @@ export class Post {
     }
 
     // Getters
-    public get postId(): number {
-        return this._postId;
-    }
-
-    public get userId(): number {
-        return this._userId;
-    }
-
-    public get date(): string {
-        return this._date;
-    }
-
-    public get title(): string {
-        return this._title;
-    }
+    public get postId(): number { return this._postId; }
+    public get userId(): number { return this._userId; }
+    public set userId(id: number) { this._userId = id; }
+    public get date(): string { return this._date; }
+    public get title(): string { return this._title; }
 
     public set title(value: string) {
         this._title = value;
@@ -127,5 +122,13 @@ export class Post {
 
     public set description(value: string) {
         this._description = value;
+    }
+
+    public get code(): string {
+        return this._code;
+    }
+
+    public set code(value: string) {
+        this._code = value;
     }
 }
