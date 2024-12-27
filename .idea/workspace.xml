@@ -5,8 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f113a8f1-11f3-40f0-ad1c-f6b2b5d6ff22" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/controllers/ProfileController.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/ProfileController.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/login.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/controllers/RegisterController.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/RegisterController.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wwwroot/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/wwwroot/register.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -27,6 +28,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "ging",
     "last_opened_file_path": "C:/Users/Ging/Desktop/Rando/HVA/geegaaruuzaa75",
     "node.js.detected.package.eslint": "true",
@@ -41,7 +43,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-7c0b70fcd90d-JavaScript-WS-242.21829.149" />
+        <option value="bundled-js-predefined-d6986cc7102b-deb605915726-JavaScript-WS-243.22562.222" />
       </set>
     </attachedChunks>
   </component>
@@ -56,6 +58,7 @@
       <workItem from="1732707371411" duration="739000" />
       <workItem from="1732891835017" duration="254000" />
       <workItem from="1733318717604" duration="486000" />
+      <workItem from="1735316884233" duration="371000" />
     </task>
     <servers />
   </component>
