@@ -48,21 +48,21 @@ async function fetchMyQuestions(): Promise<void> {
                 const repliesText: string = replies === 0 ? "0 replies" : replies === 1 ? "1 reply" : `${replies} replies`;
 
                 return `
-            <a href="post.html?id=${post.postId}" class="post post-link">
-                <h3>${post.title}</h3>
-                <p>${post.description}</p>
-                <div class="post-details">
-                    <div class="post-author">
-                        <img src="${userPhoto}" class="author-img">
-                        <small class="post-username">${post.username}</small>
-                        <small class="post-date">${formattedDate}</small>
-                    </div>
-                    <div class="post-credentials">
-                        <small class="post-replies">${repliesText}</small>
-                    </div>
-                </div>          
-            </a>
-        `;
+                    <a href="post.html?id=${post.postId}" class="post post-link">
+                        <h3>${post.title}</h3>
+                        <p>${post.description}</p>
+                        <div class="post-details">
+                            <div class="post-author">
+                                <img src="${userPhoto}" class="author-img">
+                                <small class="post-username">${await User.getUsernameById(post.userId)}</small>
+                                <small class="post-date">${formattedDate}</small>
+                            </div>
+                            <div class="post-credentials">
+                                <small class="post-replies">${repliesText}</small>
+                            </div>
+                        </div>          
+                    </a>
+                `;
             })
         ).then(htmlArray => htmlArray.join(""));
 
