@@ -1,9 +1,11 @@
-import { api } from "@hboictcloud/api";
 import "../hicConfig";
+import { api } from "@hboictcloud/api";
 import { Nav } from "../models/Nav";
 import { User } from "../models/User";
 import { ReplyController } from "../controllers/ReplyController";
 import { Post } from "../models/Post";
+import hljs from "highlight.js";
+import "highlight.js/styles/atom-one-dark.css";
 
 new Nav("nav");
 
@@ -27,7 +29,8 @@ async function fetchPost(): Promise<void> {
             return;
         }
 
-        const post: Post = result[0];
+        const post: Post = await Post.getPostById(Number(postId)) as Post;
+        document.title = post.title;
 
         // Display the post details
         postContainer.innerHTML = `
@@ -37,36 +40,40 @@ async function fetchPost(): Promise<void> {
                 <p class="question-description">
                     ${post.description}
                 </p>
-                <!-- <span class="code-block">
-                    <pre>
-                        <code>
-                        </code>
-                    </pre>
-                </span> -->
-
+                ${
+                post.code
+                    ? `<span class="code-block">
+                            <pre><code>${post.code}</code></pre>
+                        </span> `
+                    : ""
+                }
                 <div class="question-author">
                     <div class="post-author">
-                        <img src="${await User.getPhotoById(Number(post.user_id))}" alt="">
+                        <img src="${await User.getPhotoById(post.userId)}" alt="">
                         <div class="author-information">
-                            <h4 class="author-name">${await User.getUsernameById(Number(post.user_id))}</h4>
+                            <h4 class="author-name">${await User.getUsernameById(post.userId)}</h4>
                         </div>
                     </div>
                     <button class="new-question primary">Reply</button>
                 </div>
             </div> `;
 
+        postContainer.querySelectorAll("pre code").forEach(block => {
+            hljs.highlightElement(block as HTMLElement);
+        });
+
         // Render replies for this post
-        await ReplyController.renderReplies(postId, "replyContainer");
+        await ReplyController.renderReplies(Number(postId), "replyContainer");
 
         // reply form for user input
         const replyForm: HTMLFormElement = document.getElementById("popupReplyForm") as HTMLFormElement;
         replyForm.onsubmit = async event => {
             event.preventDefault();
             const replyDescription: string = (document.getElementById("popupReplyDescription") as HTMLInputElement).value.trim();
-            const replyTitle: string = (document.getElementById("popupReplyTitle") as HTMLInputElement).value.trim();
+            const replyCode: string = (document.getElementById("popupReplyCode") as HTMLInputElement).value.trim();
 
-            if (!replyDescription || !replyTitle) {
-                alert("Reply title and description are required.");
+            if (!replyDescription) {
+                alert("Reply description are required.");
                 return;
             }
 
@@ -75,9 +82,9 @@ async function fetchPost(): Promise<void> {
             if (!isSure) return;
 
             try {
-                await ReplyController.handleReplySubmission(parseInt(postId), replyDescription, replyTitle, "replyContainer");
+                await ReplyController.handleReplySubmission(Number(postId), replyDescription, replyCode, "replyContainer");
                 (document.getElementById("popupReplyDescription") as HTMLInputElement).value = "";
-                (document.getElementById("popupReplyTitle") as HTMLInputElement).value = "";
+                (document.getElementById("popupReplyCode") as HTMLInputElement).value = "";
                 document.getElementById("popup")?.classList.remove("active"); // Close the popup
             }
             catch (error) {

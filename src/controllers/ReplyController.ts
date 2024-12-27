@@ -1,59 +1,59 @@
 import { User } from "../models/User";
 import { ReplyModel } from "../models/Reply";
+import { url } from "@hboictcloud/api";
+import hljs from "highlight.js";
+import "highlight.js/styles/atom-one-dark.css";
 
+/* eslint-disable @typescript-eslint/no-extraneous-class */
 export class ReplyController {
     public constructor() {
         console.log("reply controller");
     }
 
-    public static async renderReplies(postId: string, containerId: string): Promise<void> {
+    public static async renderReplies(postId: number, containerId: string): Promise<void> {
         const replyContainer: HTMLDivElement = document.getElementById(containerId) as HTMLDivElement;
 
         try {
             const replies: ReplyModel[] = await ReplyModel.getRepliesByPostId(Number(postId));
+            console.log(replies);
 
-            replyContainer.innerHTML = ""; // Clear previous content
+            replyContainer.innerHTML = "";
             if (replies.length === 0) {
-                replyContainer.innerHTML = "<p>No replies yet. Be the first to reply!</p>";
+                replyContainer.innerHTML = "<p>Nog geen reacties!</p>";
                 return;
             }
 
-            for (const reply of replies) {
-                const replyElement: HTMLDivElement = document.createElement("div");
-                replyElement.className = "reply";
+            const repliesHTML: string = await Promise.all(
+                replies.map(async reply => {
+                    const { description, code } = reply;
+                    const userPhoto: string | undefined = await User.getPhotoById(Number(reply.userId));
+                    const username: string | undefined = await User.getUsernameById(Number(reply.userId));
+                    const formattedDate: string = new Date(new Date(reply.date).getTime() - 60 * 60 * 1000).toLocaleString();
 
-                // Fetch the user information
-                const username: string | undefined = await User.getUsernameById(Number(reply.userId));
-                const expertise: string | undefined = (await User.getUserById(Number(reply.userId)))?.expertise;
-                const userPhoto: string | undefined = await User.getPhotoById(Number(reply.userId));
+                    return `
+                    <div class="reply">
+                        <p class="response">${description}</p>
+                        ${
+                            reply.code
+                                ? `<span class="code-block">
+                                        <pre><code>${code}</code></pre>
+                                </span>`
+                                : ""
+                        }
+                        <div class="reply-author">
+                            <img src="${userPhoto}" alt="">
+                            <div class="author-information">
+                                <h4 class="reply-name">${username ? username : "deleted user"}, ${formattedDate}</h4>
+                            </div>
+                        </div>
+                    </div>`;
+                })
+            ).then(reply => reply.join(""));
+            replyContainer.innerHTML = repliesHTML;
 
-                // Format the date
-                const formattedDate: string = new Date(new Date(reply.date).getTime() - 60 * 60 * 1000).toLocaleString();
-
-                replyElement.innerHTML = `
-                <p class="response">${reply.description}</p>
-                <!-- <span class="code-block">
-                    <pre><code>CREATE TABLE Orders (
-                        OrderID int NOT NULL,
-                        OrderNumber int NOT NULL,
-                        PersonID int,
-                        PRIMARY KEY (OrderID),
-                        FOREIGN KEY (PersonID) REFERENCES Persons(PersonID)
-                    );</code></pre>
-                </span> -->
-                <div class="reply-author">
-                    <img src="${userPhoto || "default-photo-url"}" alt="">
-                    <div class="author-information">
-                        <h4 class="reply-name">
-                            ${username || "Unknown User"} 
-                            ${expertise ? ` - ${expertise}` : ""}, 
-                            ${formattedDate}
-                        </h4>
-                    </div>
-                </div>`;
-
-                replyContainer.appendChild(replyElement);
-            }
+            replyContainer.querySelectorAll("pre code").forEach(block => {
+                hljs.highlightElement(block as HTMLElement);
+            });
         }
         catch (error) {
             console.error("Error rendering replies:", error);
@@ -61,11 +61,11 @@ export class ReplyController {
         }
     }
 
-    public static async handleReplySubmission(postId: number, replyDescription: string, replyTitle: string, replyContainerId: string): Promise<void> {
+    public static async handleReplySubmission(postId: number, description: string, code: string, containerId: string): Promise<void> {
         const sessionData: string | null = sessionStorage.getItem("sessionKey");
         if (!sessionData) {
             alert("You must be logged in to reply.");
-            window.location.href = "/login.html";
+            url.redirect("login.html");
             return;
         }
 
@@ -79,9 +79,9 @@ export class ReplyController {
             const parsedSessionData: SessionData = JSON.parse(sessionData) as SessionData;
             const userId: number = parsedSessionData.userData.id;
 
-            const isSaved: boolean = await ReplyModel.saveReply(postId, replyDescription, userId, replyTitle);
+            const isSaved: boolean = await ReplyModel.saveReply(postId, description, userId, code);
             if (isSaved) {
-                await this.renderReplies(postId, replyContainerId);
+                await ReplyController.renderReplies(postId, containerId);
             }
             else {
                 alert("Failed to submit reply.");

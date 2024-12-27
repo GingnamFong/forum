@@ -98,7 +98,8 @@ export class User {
                 // Use bcrypt.compare to check the password
                 const isPasswordMatch: boolean = await bcrypt.compare(password, hashedPassword);
                 if (isPasswordMatch) {
-                    return new User(user_id, email, password, username, first_name, last_name, photo, expertise, experience, birthdate);                }
+                    return new User(user_id, email, password, username, first_name, last_name, photo, expertise, experience, birthdate);
+                }
                 else {
                     return null; // Password does not match
                 }
@@ -117,7 +118,7 @@ export class User {
     }
 
     public static async updateUser(
-        updatedData: { first_name: string; last_name: string; email: string; username: string; expertise: string; experience: number; birthdate: Date | string },
+        updatedData: { first_name: string; last_name: string; email: string; username: string; expertise: string; experience: number; birthdate: string },
         id: number
     ): Promise<boolean> {
         try {

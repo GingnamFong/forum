@@ -108,9 +108,11 @@ button.submitQuestion {
     height: 40px;
 }
 
-.popup .input__content .input-description {
+.popup .input__content .input-description,
+.popup .input__content .input-code {
     height: 150px;
 }
+
 
 .close-btn img {
 	transform: rotate(45deg);

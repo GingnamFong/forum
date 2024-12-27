@@ -1,5 +1,5 @@
 :root {
-    --primary: #dcad50;
+    --primary: #3c7cb0;
     --black: #0C0E10;
     --white: #EDEEF1;
     --light-grey: #D7DEE1;
@@ -112,11 +112,21 @@ button {
 }
 
 button.primary {
-    background-color: var(--black);
+    background-color: var(--primary);
     padding: 5px 15px;
     color: var(--white);
     font-size: 16px;
     border-radius: 50px;
+}
+
+button.primary.delete {
+    background-color: #FF4D4F;
+    font-weight: 600;
+}
+
+button.primary.delete.confirm {
+    background-color: #FF4D4F;
+    font-weight: 600;
 }
 
 .redirect {
@@ -132,4 +142,18 @@ button.primary {
 
 textarea {
     resize: none;
+}
+
+.clamp-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2; 
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+pre code {
+    margin-top: 15px;
+    border-radius: 5px;
+    /* max-width: max-content; */
 }

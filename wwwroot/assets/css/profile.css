@@ -1,3 +1,27 @@
+/* Stijl voor de aangepaste bestandskeuze knop */
+.custom-file-upload {
+    padding: 5px 15px;
+    border: 1px solid var(--light-grey);
+    border-radius: 50px;
+    font-size: 16px;
+    display: inline-block; /* Zorgt ervoor dat de label naast de knop staat */
+    cursor: pointer;
+}
+
+.custom-file-save {
+    background-color: var(--black);
+    padding: 5px 15px;
+    color: var(--white);
+    font-size: 16px;
+    border-radius: 50px;
+}
+
+.user-photo-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
 .heading {
     display: flex;
     justify-content: space-between;
@@ -14,7 +38,7 @@
 .profile {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 30px;
+    gap: 20px;
 }
 
 .profile .box {
@@ -22,9 +46,15 @@
     padding: 20px 35px;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     gap: 10px;
+    align-content: ce;
     border-radius: 5px;
     width: 100%;
+}
+
+div#profile-part {
+    height: 100%;
 }
 
 .box .info img {
@@ -74,6 +104,7 @@
 
 .box .info h2.info {
     font-weight: 500;
+    line-height: 1.6;
     font-size: 25px;
 }
 
@@ -88,7 +119,7 @@
 }
 
 .box.own {
-    height: max-content;
+    height: 100%;
 }
 
 button.upload {
@@ -114,6 +145,11 @@ button.upload {
 .box .sections .section.double {
     flex-direction: row;
     justify-content: space-between;
+}
+
+.section.double .sect:nth-child(2n) {
+    display: flex;
+    align-items: end;
 }
 
 .box .sections .section .sect {
@@ -146,4 +182,10 @@ button.upload {
 
 button#saveInfo {
     display: none;
+}
+
+@media screen and (max-width: 620px) {
+    .profile {
+        grid-template-columns: 1fr;
+    }
 }
