@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f113a8f1-11f3-40f0-ad1c-f6b2b5d6ff22" name="Changes" comment="" />
+    <list default="true" id="f113a8f1-11f3-40f0-ad1c-f6b2b5d6ff22" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/controllers/ProfileController.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/ProfileController.ts" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -24,7 +27,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "dev",
+    "git-widget-placeholder": "ging",
     "last_opened_file_path": "C:/Users/Ging/Desktop/Rando/HVA/geegaaruuzaa75",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",

@@ -53,6 +53,9 @@ export class ProfileController {
     }
 
     private async renderContent(): Promise<void> {
+        if (!sessionData) {
+            throw new Error("Session data is not available");
+        }
         const parsedData: SessionData = JSON.parse(sessionData) as SessionData;
         const user: User | undefined = await User.getUserById(parsedData.userData.id);
 
@@ -128,8 +131,8 @@ export class ProfileController {
                     </div>
                     <div class="section">
                         <small class="tag">Geboortedatum</small>
-                        <h3 class="birthdate">${user.birthdate ? formatDate(user.birthdate.split("T")[0]) : "Ontbreekt"}</h3>
-                        <input class="inputField" type="date" name="birthdate"  id="birthdate" value="${user.birthdate ? formatDate(user.birthdate.split("T")[0]) : ""}"">
+                        <h3 class="birthdate">${formatDate((user.birthdate as unknown as string).split("T")[0])}</h3>
+                        <input class="inputField" type="date" name="birthdate"  id="birthdate" value="${formatDate((user.birthdate as unknown as string).split("T")[0])}">
                     </div>
                 </div>
                 <div class="actions">
