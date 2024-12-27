@@ -16,7 +16,7 @@
     font-weight: 300;
 }
 
-.code-block {
+/* .code-block {
     margin: 15px 0;
     display: block;
     background-color: #2d2d2d;
@@ -25,7 +25,7 @@
     border-radius: 5px;
     font-family: 'Courier New', Courier, monospace;
     padding: 10px;
-}
+} */
 
 .question-author {
     display: flex;

@@ -1,9 +1,11 @@
-import { api } from "@hboictcloud/api";
 import "../hicConfig";
+import { api } from "@hboictcloud/api";
 import { Nav } from "../models/Nav";
 import { User } from "../models/User";
 import { ReplyController } from "../controllers/ReplyController";
 import { Post } from "../models/Post";
+import hljs from "highlight.js";
+import "highlight.js/styles/atom-one-dark.css";
 
 new Nav("nav");
 
@@ -55,6 +57,10 @@ async function fetchPost(): Promise<void> {
                     <button class="new-question primary">Reply</button>
                 </div>
             </div> `;
+
+        postContainer.querySelectorAll("pre code").forEach(block => {
+            hljs.highlightElement(block as HTMLElement);
+        });
 
         // Render replies for this post
         await ReplyController.renderReplies(Number(postId), "replyContainer");

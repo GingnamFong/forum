@@ -1,6 +1,8 @@
 import { User } from "../models/User";
 import { ReplyModel } from "../models/Reply";
 import { url } from "@hboictcloud/api";
+import hljs from "highlight.js";
+import "highlight.js/styles/atom-one-dark.css";
 
 /* eslint-disable @typescript-eslint/no-extraneous-class */
 export class ReplyController {
@@ -48,6 +50,10 @@ export class ReplyController {
                 })
             ).then(reply => reply.join(""));
             replyContainer.innerHTML = repliesHTML;
+
+            replyContainer.querySelectorAll("pre code").forEach(block => {
+                hljs.highlightElement(block as HTMLElement);
+            });
         }
         catch (error) {
             console.error("Error rendering replies:", error);
