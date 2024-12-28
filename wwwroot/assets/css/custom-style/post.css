@@ -86,6 +86,7 @@
 .reply .response {
     width: 100%;
     white-space: pre-wrap;
+    line-height: 1.4;
 }
 
 .reply-author {
@@ -243,4 +244,8 @@ form#popupReplyForm {
 #popupReplyDescription, 
 #popupReplyCode {
     height: 150px;
+}
+
+.close-btn {
+    cursor: pointer;
 }

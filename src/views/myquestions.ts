@@ -40,7 +40,7 @@ async function fetchMyQuestions(): Promise<void> {
                 <a href="post.html?id=${post.postId}" class="post-link">
                     <h3>${post.title}</h3>
                     <p>${post.description}</p>
-                    </a>
+                </a>
           
             `)
             .join("");

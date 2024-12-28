@@ -12,27 +12,28 @@ new Nav("nav");
 async function fetchPost(): Promise<void> {
     const postContainer: HTMLDivElement = document.getElementById("postContainer") as HTMLDivElement;
 
-    // Get the postId from the URL
+    // Krijg de post-id uit de URL
     const urlParams: URLSearchParams = new URLSearchParams(window.location.search);
     const postId: string | null = urlParams.get("id");
 
     if (!postId) {
-        postContainer.innerHTML = "<p>Post ID is missing in the URL.</p>";
+        postContainer.innerHTML = "<p>Post-ID ontbreekt in de URL.</p>";
         return;
     }
 
     try {
-        // Fetch the post details from the database
+        // Vraag details van de post op uit de database
         const result: Post[] = await api.queryDatabase(`SELECT * FROM post WHERE post_id = ${postId}`) as Post[];
         if (!Array.isArray(result) || result.length === 0) {
-            postContainer.innerHTML = "<p>Post not found.</p>";
+            postContainer.innerHTML = "<p>Post niet gevonden.</p>";
             return;
         }
 
         const post: Post = await Post.getPostById(Number(postId)) as Post;
         document.title = post.title;
 
-        // Display the post details
+        // Toon de desbetreffende details
+        const user: User | undefined = await User.getUserById(post.userId);
         postContainer.innerHTML = `
             <div class="question-header">
                 <small class="question-date">Gepubliceerd: ${new Date(post.date).toLocaleString()}</small>
@@ -49,23 +50,34 @@ async function fetchPost(): Promise<void> {
                 }
                 <div class="question-author">
                     <div class="post-author">
-                        <img src="${await User.getPhotoById(post.userId)}" alt="">
+                        ${user
+                            ? `<img 
+                                src="${user.photo ? user.photo : "assets/img/default-profile.jpg"}" 
+                                alt=""
+                            >`
+                            : ""}
                         <div class="author-information">
-                            <h4 class="author-name">${await User.getUsernameById(post.userId)}</h4>
+                        ${user
+                            ? `<h4 class="author-name">
+                                    ${user.username ? user.username : "Onbekende Gebruiker"} 
+                                    ${user.expertise ? `(${user.expertise})` : ""}
+                                </h4>`
+                            : ""}                        
                         </div>
                     </div>
                     <button class="new-question primary">Reply</button>
                 </div>
             </div> `;
 
+        // Selecteer elke `pre code` en gebruikt highlight om kleur te geven aan de code snippet
         postContainer.querySelectorAll("pre code").forEach(block => {
             hljs.highlightElement(block as HTMLElement);
         });
 
-        // Render replies for this post
+        // Toon de antwoorden met de desbetreffende containerId
         await ReplyController.renderReplies(Number(postId), "replyContainer");
 
-        // reply form for user input
+        // Functionaliteit om een reactie te geven
         const replyForm: HTMLFormElement = document.getElementById("popupReplyForm") as HTMLFormElement;
         replyForm.onsubmit = async event => {
             event.preventDefault();
@@ -73,29 +85,29 @@ async function fetchPost(): Promise<void> {
             const replyCode: string = (document.getElementById("popupReplyCode") as HTMLInputElement).value.trim();
 
             if (!replyDescription) {
-                alert("Reply description are required.");
+                alert("Reactiebeschrijving is vereist.");
                 return;
             }
 
             // Confirm popup
-            const isSure: boolean = confirm("Are you sure you want to submit this reply?");
+            const isSure: boolean = confirm("Weet je zeker dat je deze reactie wilt indienen?");
             if (!isSure) return;
 
             try {
                 await ReplyController.handleReplySubmission(Number(postId), replyDescription, replyCode, "replyContainer");
                 (document.getElementById("popupReplyDescription") as HTMLInputElement).value = "";
                 (document.getElementById("popupReplyCode") as HTMLInputElement).value = "";
-                document.getElementById("popup")?.classList.remove("active"); // Close the popup
+                document.getElementById("popup")?.classList.remove("active");
             }
             catch (error) {
                 console.error("Error submitting reply:", error);
-                alert("Failed to submit reply. Please try again.");
+                alert("Reactie versturen is mislukt. Probeer het opnieuw.");
             }
         };
     }
     catch (error) {
         console.error("Error fetching post:", error);
-        postContainer.innerHTML = "<p>Failed to load post. Please try again later.</p>";
+        postContainer.innerHTML = "<p>Het laden van de post is mislukt. Probeer het later opnieuw.</p>";
     }
 
     // Show the popup when the 'Reply' button is clicked

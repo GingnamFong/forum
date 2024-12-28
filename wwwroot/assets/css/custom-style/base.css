@@ -1,5 +1,5 @@
 :root {
-    --primary: #3c7cb0;
+    --primary: #4b667b;
     --black: #0C0E10;
     --white: #EDEEF1;
     --light-grey: #D7DEE1;
@@ -156,4 +156,13 @@ pre code {
     margin-top: 15px;
     border-radius: 5px;
     /* max-width: max-content; */
+}
+
+#loader {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    color: #333;
 }

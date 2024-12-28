@@ -113,7 +113,7 @@ try {
                                 <small class="post-date">${new Date(new Date(post.date).getTime() - 60 * 60 * 1000).toLocaleString()}</small>
                             </div>
                             <div class="post-credentials">
-                                <small class="post-replies">  ${replies === 0 ? "0 replies" : replies === 1 ? "1 reply" : `${replies} replies`}</small>
+                                <small class="post-replies">  ${replies === 0 ? "0 reacties" : replies === 1 ? "1 reactie" : `${replies} reacties`}</small>
                             </div>
                         </div>                    
                     </a>
