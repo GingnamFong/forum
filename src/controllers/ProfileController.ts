@@ -4,7 +4,7 @@ import { Nav } from "../models/Nav";
 import { api, url } from "@hboictcloud/api";
 import Compressor from "compressorjs";
 
-const sessionData: string | null = sessionStorage.getItem("sessionKey");
+const sessionData: string | null = localStorage.getItem("sessionKey");
 
 interface SessionData {
     userData: {
@@ -301,7 +301,7 @@ export class ProfileController {
                     buttonElement.innerHTML = "Totziens!";
 
                     await api.queryDatabase("DELETE FROM user WHERE user_id = ?", parsedData.userData.id);
-                    sessionStorage.clear();
+                    localStorage.clear();
                     url.redirect("login.html");
                 }, { once: true }); // Zorg dat deze listener slechts één keer wordt uitgevoerd
             }, 2000);

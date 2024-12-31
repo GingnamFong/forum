@@ -70,7 +70,7 @@ export class ReplyController {
     }
 
     public static async handleReplySubmission(postId: number, description: string, code: string, containerId: string): Promise<void> {
-        const sessionData: string | null = sessionStorage.getItem("sessionKey");
+        const sessionData: string | null = localStorage.getItem("sessionKey");
         if (!sessionData) {
             alert("Je moet ingelogd zijn om te reageren.");
             url.redirect("login.html");

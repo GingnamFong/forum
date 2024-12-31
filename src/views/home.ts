@@ -11,7 +11,7 @@ const postsPerPage: number = 5;
 try {
     new Nav("nav");
 
-    const sessionData: string | null = sessionStorage.getItem("sessionKey");
+    const sessionData: string | null = localStorage.getItem("sessionKey");
 
     interface SessionData {
         userData: {

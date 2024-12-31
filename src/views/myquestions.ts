@@ -9,7 +9,7 @@ async function fetchMyQuestions(): Promise<void> {
 
     try {
         // Retrieve session data from sessionStorage
-        const sessionDataString: string | null = sessionStorage.getItem("sessionKey");
+        const sessionDataString: string | null = localStorage.getItem("sessionKey");
 
         if (!sessionDataString) {
             postContainer.innerHTML = "<p>You must be logged in to view your questions.</p>";
