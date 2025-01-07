@@ -116,7 +116,7 @@ button.primary {
     padding: 5px 15px;
     color: var(--white);
     font-size: 16px;
-    border-radius: 50px;
+    border-radius: 5px;
 }
 
 button.primary.delete {
