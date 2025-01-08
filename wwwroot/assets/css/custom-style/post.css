@@ -16,6 +16,10 @@
     font-weight: 300;
 }
 
+button.primary {
+    padding: 10px 25px;
+}
+
 /* .code-block {
     margin: 15px 0;
     display: block;

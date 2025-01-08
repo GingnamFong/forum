@@ -1,6 +1,7 @@
 import { User } from "../models/User";
 import { ReplyModel } from "../models/Reply";
 import { url } from "@hboictcloud/api";
+import { Post } from "../models/Post";
 import hljs from "highlight.js";
 import "highlight.js/styles/atom-one-dark.css";
 
@@ -101,6 +102,25 @@ export class ReplyController {
         catch (error) {
             console.error("Error getting amount of replies:", error);
             return 0;
+        }
+    }
+
+    public static async deletePost(postId: string): Promise<void> {
+        try {
+            const confirmed: boolean = confirm("Are you sure you want to delete this post?");
+            if (!confirmed) return;
+            const success: boolean = await Post.deleteById(Number(postId));
+            if (success) {
+                alert("Post deleted successfully!");
+                window.location.reload();
+            }
+            else {
+                alert("Failed to delete the post. Please try again.");
+            }
+        }
+        catch (error) {
+            console.error("Error deleting post:", error);
+            alert("An error occurred while deleting the post.");
         }
     }
 }

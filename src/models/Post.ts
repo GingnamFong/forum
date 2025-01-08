@@ -105,6 +105,28 @@ export class Post {
         }
     }
 
+    public static async deleteById(postId: number): Promise<boolean> {
+        try {
+            // Query the database to delete the post with the given post_id
+            const result: { affectedRows: number } = await api.queryDatabase(
+                "DELETE FROM post WHERE post_id = ?",
+                postId
+            ) as { affectedRows: number };
+
+            // Check if a row was deleted
+            return result.affectedRows > 0;
+        }
+        catch (error: unknown) {
+            if (error instanceof Error) {
+                console.error(error.message);
+            }
+            else {
+                console.error("An unknown error occurred.");
+            }
+            return false;
+        }
+    }
+
     // Getters
     public get postId(): number { return this._postId; }
     public get userId(): number { return this._userId; }

@@ -2,7 +2,7 @@
 .custom-file-upload {
     padding: 5px 15px;
     border: 1px solid var(--light-grey);
-    border-radius: 50px;
+    border-radius: 5px;
     font-size: 16px;
     display: inline-block; /* Zorgt ervoor dat de label naast de knop staat */
     cursor: pointer;
@@ -13,7 +13,7 @@
     padding: 5px 15px;
     color: var(--white);
     font-size: 16px;
-    border-radius: 50px;
+    border-radius: 5px;
 }
 
 .user-photo-actions {
@@ -125,7 +125,7 @@ div#profile-part {
 button.upload {
     padding: 5px 15px;
     border: 1px solid var(--light-grey);
-    border-radius: 50px;
+    border-radius: 5px;
     font-size: 16px;
 }
 

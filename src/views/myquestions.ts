@@ -10,7 +10,6 @@ async function fetchMyQuestions(): Promise<void> {
     const postContainer: HTMLDivElement = document.getElementById("postContainer") as HTMLDivElement;
 
     try {
-        // Retrieve session data from sessionStorage
         const sessionDataString: string | null = sessionStorage.getItem("sessionKey");
 
         if (!sessionDataString) {
@@ -18,7 +17,6 @@ async function fetchMyQuestions(): Promise<void> {
             return;
         }
 
-        // Parse the session data
         interface SessionData {
             userData: {
                 id: number;
@@ -28,7 +26,6 @@ async function fetchMyQuestions(): Promise<void> {
         const sessionData: SessionData = JSON.parse(sessionDataString) as SessionData;
         const currentUserId: number = sessionData.userData.id;
 
-        // Fetch posts created by the current user
         let posts: Post[] = await Post.getPostsByUserId(currentUserId);
 
         if (posts.length === 0) {
@@ -36,10 +33,8 @@ async function fetchMyQuestions(): Promise<void> {
             return;
         }
 
-        // Sort posts by date (newest first)
         posts = posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-        // Render the list of questions
         const questionsHTML: string = await Promise.all(
             posts.map(async post => {
                 const replies: number = await ReplyController.getAmountOfReplies(post.postId);
@@ -48,25 +43,42 @@ async function fetchMyQuestions(): Promise<void> {
                 const repliesText: string = replies === 0 ? "0 replies" : replies === 1 ? "1 reply" : `${replies} replies`;
 
                 return `
-                    <a href="post.html?id=${post.postId}" class="post post-link">
-                        <h3>${post.title}</h3>
-                        <p>${post.description}</p>
-                        <div class="post-details">
-                            <div class="post-author">
-                                <img src="${userPhoto}" class="author-img">
-                                <small class="post-username">${await User.getUsernameById(post.userId)}</small>
-                                <small class="post-date">${formattedDate}</small>
-                            </div>
-                            <div class="post-credentials">
-                                <small class="post-replies">${repliesText}</small>
-                            </div>
-                        </div>          
-                    </a>
+                    <div class="post">
+                        <a href="post.html?id=${post.postId}" class="post-link">
+                            <h3>${post.title}</h3>
+                            <p>${post.description}</p>
+                            <br>
+                            <div class="post-details">
+                                <div class="post-author">
+                                    <img src="${userPhoto}" class="author-img">
+                                    <small class="post-username">${await User.getUsernameById(post.userId)}</small>
+                                    <small class="post-date">${formattedDate}</small>
+                                </div>
+                                <div class="post-credentials">
+                                    <small class="post-replies">${repliesText}</small>
+                                </div>
+                            </div>          
+                        </a>
+                        <div class="delete-button-container">
+                    <img src="assets/img/icons/trash.svg" alt="delete Button">
+                        <button class="delete-button" data-post-id="${post.postId}">Delete</button>
+                    </div>
+                    </div>
                 `;
             })
         ).then(htmlArray => htmlArray.join(""));
 
         postContainer.innerHTML = questionsHTML;
+
+        const deleteButtons: NodeListOf<HTMLButtonElement> = postContainer.querySelectorAll(".delete-button");
+        deleteButtons.forEach(button => {
+            button.addEventListener("click", async (event) => {
+                const postId: string | null = (event.target as HTMLButtonElement).dataset.postId;
+                if (postId) {
+                    await ReplyController.deletePost(Number(postId));
+                }
+            });
+        });
     }
     catch (error) {
         console.error("Error fetching questions:", error);
