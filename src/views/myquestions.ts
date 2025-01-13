@@ -6,6 +6,41 @@ import { ReplyController } from "../controllers/ReplyController";
 
 new Nav("nav");
 
+// Function to show the popup and fill it with data
+function popupReplyForm(post: Post): void {
+    const popup: HTMLElement | null = document.getElementById("popup");
+    if (!popup) return;
+
+    const popupTitle: HTMLInputElement = document.getElementById("popupEditTitle") as HTMLInputElement;
+    const popupDescription: HTMLTextAreaElement = document.getElementById("popupEditDescription") as HTMLTextAreaElement;
+    const popupCode: HTMLTextAreaElement = document.getElementById("popupEditCode") as HTMLTextAreaElement;
+
+    popupTitle.value = post.title || "";
+    popupDescription.value = post.description || "";
+    popupCode.value = post.code || "";
+
+    popup.classList.add("active");
+
+    const saveButton: HTMLButtonElement | null = document.getElementById("saveChangesButton") as HTMLButtonElement;
+    saveButton.addEventListener("click", async () => {
+        const updatedTitle: string = popupTitle.value;
+        const updatedDescription: string = popupDescription.value;
+        const updatedCode: string = popupCode.value.trim(); // Get code, trim spaces
+
+        // Call the update function from Post model
+        const isUpdated: boolean = await Post.updatePost(post.postId, updatedTitle, updatedDescription, updatedCode);
+
+        if (isUpdated) {
+            alert("Post updated successfully!");
+            window.location.reload();
+        }
+        else {
+            console.error("Failed to update the post. Please try again.");
+        }
+    });
+}
+
+// Function to fetch questions
 async function fetchMyQuestions(): Promise<void> {
     const postContainer: HTMLDivElement = document.getElementById("postContainer") as HTMLDivElement;
 
@@ -59,10 +94,10 @@ async function fetchMyQuestions(): Promise<void> {
                                 </div>
                             </div>          
                         </a>
-                        <div class="delete-button-container">
-                    <img src="assets/img/icons/trash.svg" alt="delete Button">
-                        <button class="delete-button" data-post-id="${post.postId}">Delete</button>
-                    </div>
+                        <div class="button-container">
+                            <button class="edit-button" data-post-id="${post.postId}">Edit</button>
+                            <button class="delete-button" data-post-id="${post.postId}">Delete</button>
+                        </div>
                     </div>
                 `;
             })
@@ -70,9 +105,24 @@ async function fetchMyQuestions(): Promise<void> {
 
         postContainer.innerHTML = questionsHTML;
 
+        // Edit button event listener
+        const editButtons: NodeListOf<HTMLButtonElement> = postContainer.querySelectorAll(".edit-button");
+        editButtons.forEach(button => {
+            button.addEventListener("click", async event => {
+                const postId: string | null = (event.target as HTMLButtonElement).dataset.postId;
+                if (postId) {
+                    const post: Post | null = await Post.getPostById(Number(postId));
+                    if (post) {
+                        popupReplyForm(post);
+                    }
+                }
+            });
+        });
+
+        // Delete button event listener
         const deleteButtons: NodeListOf<HTMLButtonElement> = postContainer.querySelectorAll(".delete-button");
         deleteButtons.forEach(button => {
-            button.addEventListener("click", async (event) => {
+            button.addEventListener("click", async event => {
                 const postId: string | null = (event.target as HTMLButtonElement).dataset.postId;
                 if (postId) {
                     await ReplyController.deletePost(Number(postId));
@@ -86,4 +136,14 @@ async function fetchMyQuestions(): Promise<void> {
     }
 }
 
+// Toggle popup visibility
+document.querySelector(".new-question")?.addEventListener("click", () => {
+    document.getElementById("popup")?.classList.toggle("active");
+});
+
+document.getElementById("popup-close")?.addEventListener("click", () => {
+    document.getElementById("popup")?.classList.toggle("active");
+});
+
+// Load user questions
 document.addEventListener("DOMContentLoaded", fetchMyQuestions);

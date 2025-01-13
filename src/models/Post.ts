@@ -127,6 +127,24 @@ export class Post {
         }
     }
 
+    public static async updatePost(postId: number, title: string, description: string, code: string): Promise<boolean> {
+        try {
+            // If the code is empty, omit it from the update query
+            const updateQuery: string = "UPDATE post SET title = ?, description = ? " + (code ? ", code = ?" : "") + " WHERE post_id = ?";
+            const queryParams: (string | number)[] = code ? [title, description, code, postId] : [title, description, postId];
+
+            const result: { affectedRows: number } = await api.queryDatabase(updateQuery, ...queryParams) as { affectedRows: number };
+
+            return result.affectedRows > 0;
+        }
+        catch (error: unknown) {
+            if (error instanceof Error) {
+                console.error(error.message);
+            }
+            return false;
+        }
+    }
+
     // Getters
     public get postId(): number { return this._postId; }
     public get userId(): number { return this._userId; }
