@@ -3,8 +3,9 @@ import { User } from "../models/User";
 import { Nav } from "../models/Nav";
 import { api, url } from "@hboictcloud/api";
 import Compressor from "compressorjs";
+import { parse } from "path";
 
-const sessionData: string | null = sessionStorage.getItem("sessionKey");
+const sessionData: string | null = localStorage.getItem("sessionKey");
 
 interface SessionData {
     userData: {
@@ -184,7 +185,7 @@ export class ProfileController {
                     ? formatDate(birthdateInput.value)
                     : formatDate(new Date(user.birthdate).toISOString().split("T")[0]),
             };
-            await User.updateUser(updatedData, parsedData.userData.id);
+            await User.update(updatedData, parsedData.userData.id);
 
             // Sluit de bewerkingsvelden af en verberg de opslaan knop
             const sections: NodeListOf<HTMLDivElement> = document.querySelectorAll(".section");
@@ -303,8 +304,9 @@ export class ProfileController {
                 buttonElement.addEventListener("click", async () => {
                     buttonElement.innerHTML = "Totziens!";
 
-                    await api.queryDatabase("DELETE FROM user WHERE user_id = ?", parsedData.userData.id);
-                    sessionStorage.clear();
+                    // await api.queryDatabase("DELETE FROM user WHERE user_id = ?", parsedData.userData.id);
+                    await User.delete(parsedData.userData.id);
+                    localStorage.clear();
                     url.redirect("login.html");
                 }, { once: true }); // Zorg dat deze listener slechts één keer wordt uitgevoerd
             }, 2000);

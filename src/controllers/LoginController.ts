@@ -50,7 +50,7 @@ export class LoginController {
                         email: user.email,
                     },
                 };
-                sessionStorage.setItem("sessionKey", JSON.stringify(sessionData));
+                localStorage.setItem("sessionKey", JSON.stringify(sessionData));
                 url.redirect("home.html");
             }
             else {

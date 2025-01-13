@@ -4,6 +4,7 @@ import { Post } from "../models/Post";
 import { Nav } from "../models/Nav";
 import { User } from "../models/User";
 import { ReplyController } from "../controllers/ReplyController";
+import { errorHandler } from "../handler/errorHandler";
 
 const currentPage: number = 1;
 const postsPerPage: number = 5;
@@ -11,7 +12,7 @@ const postsPerPage: number = 5;
 try {
     new Nav("nav");
 
-    const sessionData: string | null = sessionStorage.getItem("sessionKey");
+    const sessionData: string | null = localStorage.getItem("sessionKey");
 
     interface SessionData {
         userData: {
@@ -31,6 +32,22 @@ try {
         const submitQuestion: HTMLButtonElement = document.querySelector(".submitQuestion")!;
 
         submitQuestion.addEventListener("click", async () => {
+            if (titleHolder.value === "" && descriptionHolder.value === "") {
+                errorHandler(document.querySelector(".title-error")!, "* Een titel is verplicht!");
+                errorHandler(document.querySelector(".description-error")!, "* Een beschrijving is verplicht!");
+                return;
+            }
+
+            if (titleHolder.value === "") {
+                errorHandler(document.querySelector(".title-error")!, "* Een titel is verplicht!");
+                return;
+            }
+
+            if (descriptionHolder.value === "") {
+                errorHandler(document.querySelector(".description-error")!, "* Een beschrijving is verplicht!");
+                return;
+            }
+
             const success: boolean = await Post.savePost(titleHolder.value, descriptionHolder.value, codeHolder.value, parsedData.userData.id);
 
             if (success) {
@@ -89,11 +106,10 @@ try {
 
             // Check if there are posts to display
             if (posts.length === 0) {
-                postContainer.innerHTML = "<p>No posts available.</p>";
+                postContainer.innerHTML = "<p>Geen posts beschikbaar.</p>";
                 return;
             }
 
-            // Iterate through the posts and render each one
             posts.forEach(async post => {
                 const replies: number = await ReplyController.getAmountOfReplies(post.post_id);
                 const user: User | undefined = await User.getUserById(post.user_id);
@@ -108,22 +124,20 @@ try {
 
                         <div class="post-details">
                             <div class="post-author">
-                                ${user ? `<img src="${user.photo}" class="author-img">` : ""}
+                                ${user ? `<img src="${user.photo || "assets/img/default-profile.jpg"}" class="author-img">` : ""}
                                 <small class="post-username">${post.username}</small>
                                 <small class="post-date">${new Date(new Date(post.date).getTime() - 60 * 60 * 1000).toLocaleString()}</small>
                             </div>
                             <div class="post-credentials">
-                                <small class="post-replies">  ${replies === 0 ? "0 replies" : replies === 1 ? "1 reply" : `${replies} replies`}</small>
+                                <small class="post-replies">  ${replies === 0 ? "0 reacties" : replies === 1 ? "1 reactie" : `${replies} reacties`}</small>
                             </div>
                         </div>                    
                     </a>
                 `;
 
-                // Append the post element to the container
                 postContainer.appendChild(postElement);
             });
 
-            // Update pagination controls
             updatePagination(page);
         }
         catch (error) {
@@ -133,13 +147,14 @@ try {
     }
 
     function updatePagination(page: number): void {
-        const paginationContainer: HTMLDivElement = document.getElementById("paginationContainer") as HTMLDivElement;
+        const actionContainer: HTMLDivElement = document.getElementById("actionContainer") as HTMLDivElement;
 
         // Create pagination buttons
-        paginationContainer.innerHTML = "";
+        actionContainer.innerHTML = "";
 
         const prevButton: HTMLButtonElement = document.createElement("button");
-        prevButton.textContent = "Previous";
+        prevButton.className = "previous-btn";
+        prevButton.textContent = "Vorige";
         prevButton.disabled = page <= 1;
         prevButton.addEventListener("click", async () => {
             if (page > 1) {
@@ -148,13 +163,14 @@ try {
         });
 
         const nextButton: HTMLButtonElement = document.createElement("button");
-        nextButton.textContent = "Next";
+        nextButton.textContent = "Volgende";
+        nextButton.className = "next-btn";
         nextButton.addEventListener("click", async () => {
             await fetchAndRenderPosts(page + 1);
         });
 
-        paginationContainer.appendChild(prevButton);
-        paginationContainer.appendChild(nextButton);
+        actionContainer.appendChild(prevButton);
+        actionContainer.appendChild(nextButton);
     }
 
     document.addEventListener("DOMContentLoaded", () => fetchAndRenderPosts(currentPage));

@@ -58,7 +58,7 @@
     font-size: 16px;
     border: none;
     cursor: pointer;
-    border-radius: 50px;
+    border-radius: 5px;
     
 }
 
@@ -70,7 +70,7 @@
 }
 
 .nav .button.secundary:hover {
-    background-color: #e1ecf0;
+    background-color: #d2d9db;
 }
 
 .nav .button.primary {
@@ -108,7 +108,7 @@
 }
 
 .nav .userActions .dropdown {
-    width: 100%;
+    width: 170px;
     position: absolute;
     display: none;
     margin-top: 5px;

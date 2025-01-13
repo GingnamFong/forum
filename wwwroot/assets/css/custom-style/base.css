@@ -1,5 +1,5 @@
 :root {
-    --primary: #3c7cb0;
+    --primary: #4b667b;
     --black: #0C0E10;
     --white: #EDEEF1;
     --light-grey: #D7DEE1;
@@ -8,6 +8,12 @@
     --bg-white: #EDEEF1;
     --error: #C55543;
     --off-white: #F7F8F9;
+}
+
+#paginationContainer button.active {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
 }
 
 .container {
@@ -94,14 +100,19 @@
 
 .right .info .actions button {
     height: 45px;
-    border-radius: 50px;
     outline: none;
     border: none;
-    background-color: var(--black);
+    background-color: var(--primary);
+    border-radius: 5px;
     color: var(--white);
     font-size: 17px;
     font-weight: 500;
     cursor: pointer;
+    transition: .25s;
+}
+
+.right .info .actions button:hover {
+    background: #2a5c85;
 }
 
 button {
@@ -113,7 +124,7 @@ button {
 
 button.primary {
     background-color: var(--primary);
-    padding: 5px 15px;
+    padding: 8px 15px;
     color: var(--white);
     font-size: 16px;
     border-radius: 5px;
@@ -156,4 +167,25 @@ pre code {
     margin-top: 15px;
     border-radius: 5px;
     /* max-width: max-content; */
+}
+
+#loader {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    color: #333;
+}
+
+.previous-btn,
+.next-btn {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: var(--lightest-grey);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
 }

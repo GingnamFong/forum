@@ -45,13 +45,15 @@ async function fetchMyQuestions(): Promise<void> {
     const postContainer: HTMLDivElement = document.getElementById("postContainer") as HTMLDivElement;
 
     try {
+        // Retrieve session data from sessionStorage
         const sessionDataString: string | null = sessionStorage.getItem("sessionKey");
 
         if (!sessionDataString) {
-            postContainer.innerHTML = "<p>You must be logged in to view your questions.</p>";
+            postContainer.innerHTML = "<p>U moet ingelogd zijn om uw vragen te bekijken.</p>";
             return;
         }
 
+        // Parse the session data
         interface SessionData {
             userData: {
                 id: number;
@@ -61,13 +63,24 @@ async function fetchMyQuestions(): Promise<void> {
         const sessionData: SessionData = JSON.parse(sessionDataString) as SessionData;
         const currentUserId: number = sessionData.userData.id;
 
-        let posts: Post[] = await Post.getPostsByUserId(currentUserId);
+        // Fetch posts created by the current user
+        const posts: Post[] = await Post.getPostsByUserId(currentUserId);
 
         if (posts.length === 0) {
-            postContainer.innerHTML = "<p>You have not created any questions yet.</p>";
+            postContainer.innerHTML = "<p>U heeft nog geen vragen aangemaakt.</p>";
             return;
         }
 
+        // Render the list of questions
+        const questionsHTML: string = posts
+            .map(post => `
+                <a href="post.html?id=${post.postId}" class="post-link">
+                    <h3>${post.title}</h3>
+                    <p>${post.description}</p>
+                </a>
+          
+            `)
+            .join("");
         posts = posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
         const questionsHTML: string = await Promise.all(
@@ -102,7 +115,6 @@ async function fetchMyQuestions(): Promise<void> {
                 `;
             })
         ).then(htmlArray => htmlArray.join(""));
-
         postContainer.innerHTML = questionsHTML;
 
         // Edit button event listener

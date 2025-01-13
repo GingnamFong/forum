@@ -11,60 +11,6 @@
     <body>
         <div class="nav" id="nav"></div>
 
-        <!-- <header class="header">
-            <nav class="nav container">
-                <a href="#" class="nav__logo">Logo</a>
-    
-                <div class="nav__menu" id="nav-menu">
-                    <ul class="nav__list">
-                       <li><a href="#" class="nav__link">Home</a></li>
-                       <li><a href="#" class="nav__link">Home</a></li>
-                       <li><a href="#" class="nav__link">Home</a></li>
-                    </ul>
-     
-                    <div class="nav__close" id="nav-close">
-                       <img src="assets/img/icons/add.svg" alt="">
-                    </div>
-                 </div>
-    
-                 <div class="nav__actions">
-                    <div class="dropdown" id="dropdown">
-                       <div class="dropdown__profile">
-                          <div class="dropdown__names">
-                             <h3>Ramy Hago</h3>
-                             <span>Developer</span>
-                          </div>
-           
-                          <div class="dropdown__image">
-                             <img src="assets/img/logo.svg" alt="image">
-                          </div>
-                       </div>
-        
-                       <div class="dropdown__list">
-                          <a href="#" class="dropdown__link">
-                             <i class="ri-user-line"></i>
-                             <span>Profile</span>
-                          </a>
-        
-                          <a href="#" class="dropdown__link">
-                             <i class="ri-time-line"></i>
-                             <span>Activity</span>
-                          </a>
-        
-                          <a href="#" class="dropdown__link">
-                             <i class="ri-bookmark-line"></i>
-                             <span>Saved</span>
-                          </a>
-                       </div>
-                    </div>
-     
-                    <div class="nav__toggle" id="nav-toggle">
-                       <img src="assets/img/icons/menu.svg" alt="">
-                    </div>
-                 </div>
-            </nav>
-        </header> -->
-
         <main class="home">
             <div class="container">
                 <h1>Welkom bij Code Exchange!</h1>
@@ -74,46 +20,5 @@
         </main>
 
         <script src="/src/views/index.ts" type="module"></script>
-        <script>
-            /*=============== SHOW MENU ===============*/
-            const navMenu = document.getElementById('nav-menu'),
-                navToggle = document.getElementById('nav-toggle'),
-                navClose = document.getElementById('nav-close')
-
-            /* Menu show */
-            if(navToggle){
-            navToggle.addEventListener('click', () =>{
-                navMenu.classList.add('show-menu')
-            })
-            }
-
-            /* Menu hidden */
-            if(navClose){
-            navClose.addEventListener('click', () =>{
-                navMenu.classList.remove('show-menu')
-            })
-            }
-
-            /*=============== REMOVE MENU MOBILE ===============*/
-            const navLink = document.querySelectorAll('.nav__link')
-
-            const linkAction = () =>{
-            const navMenu = document.getElementById('nav-menu')
-            // When we click on each nav__link, we remove the show-menu class
-            navMenu.classList.remove('show-menu')
-            }
-            navLink.forEach(n => n.addEventListener('click', linkAction))
-
-            /*=============== SHOW DROPDOWN ===============*/
-            const showDropdown = (dropdownId) =>{
-            const dropdown = document.getElementById(dropdownId)
-
-            dropdown.addEventListener('click', ()=>{
-                /* Show dropdown */
-                dropdown.classList.toggle('show-dropdown')
-            })
-            }
-            showDropdown('dropdown')
-        </script>
     </body>
 </html>

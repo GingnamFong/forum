@@ -2,7 +2,7 @@ import { url } from "@hboictcloud/api";
 import { User } from "./User";
 import { navLinks, navDropdownLinks } from "../components/navLinks";
 
-const sessionData: string = sessionStorage.getItem("sessionKey") as string;
+const sessionData: string = localStorage.getItem("sessionKey") as string;
 
 interface SessionData {
     userData: {
@@ -137,7 +137,7 @@ export class Nav {
             const confirmatinMsg: string = "Weet je zeker dat je wilt uitloggen?";
             if (confirm(confirmatinMsg)) {
                 // Verwijdert de sessieKey en leidt de gebruiker door naar de loginpagina
-                sessionStorage.clear();
+                localStorage.clear();
                 url.redirect("login.html");
             }
             else {

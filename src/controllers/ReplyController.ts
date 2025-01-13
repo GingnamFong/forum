@@ -5,6 +5,12 @@ import { Post } from "../models/Post";
 import hljs from "highlight.js";
 import "highlight.js/styles/atom-one-dark.css";
 
+interface SessionData {
+    userData: {
+        id: number;
+    };
+}
+
 /* eslint-disable @typescript-eslint/no-extraneous-class */
 export class ReplyController {
     public constructor() {
@@ -24,59 +30,56 @@ export class ReplyController {
                 return;
             }
 
+            // Structuur voor elke reply in een post
             const repliesHTML: string = await Promise.all(
                 replies.map(async reply => {
-                    const { description, code } = reply;
-                    const userPhoto: string | undefined = await User.getPhotoById(Number(reply.userId));
-                    const username: string | undefined = await User.getUsernameById(Number(reply.userId));
-                    const formattedDate: string = new Date(new Date(reply.date).getTime() - 60 * 60 * 1000).toLocaleString();
+                    const { description, code, date } = reply;
+                    const user: User | undefined = await User.getUserById(reply.userId);
+                    // Zet datum om naar correcte formaat
+                    const formattedDate: string = new Date(new Date(date).getTime() - 60 * 60 * 1000).toLocaleString();
 
                     return `
                     <div class="reply">
+                        <div class="reply-author">
+                            ${user ? `<img src="${user.photo ? user.photo : "assets/img/default-profile.jpg"}" alt="">` : ""}
+                            <div class="author-information">
+                                ${user ? `<h4 class="reply-name">${user.username ? user.username : "Onbekende Gebruiker"} ${user.expertise ? `(${user.expertise}),` : ""} ${formattedDate}</h4>` : ""}
+                            </div>
+                        </div>
                         <p class="response">${description}</p>
                         ${
-                            reply.code
+                            code
                                 ? `<span class="code-block">
                                         <pre><code>${code}</code></pre>
                                 </span>`
                                 : ""
                         }
-                        <div class="reply-author">
-                            <img src="${userPhoto}" alt="">
-                            <div class="author-information">
-                                <h4 class="reply-name">${username ? username : "deleted user"}, ${formattedDate}</h4>
-                            </div>
-                        </div>
+                        
                     </div>`;
                 })
             ).then(reply => reply.join(""));
             replyContainer.innerHTML = repliesHTML;
 
+            // Selecteer elke `pre code` en gebruikt highlight om kleur te geven aan de code snippet
             replyContainer.querySelectorAll("pre code").forEach(block => {
                 hljs.highlightElement(block as HTMLElement);
             });
         }
         catch (error) {
             console.error("Error rendering replies:", error);
-            replyContainer.innerHTML = "<p>Failed to load replies. Please try again later.</p>";
+            replyContainer.innerHTML = "<p>Reacties laden mislukt. Probeer het later opnieuw.</p>";
         }
     }
 
     public static async handleReplySubmission(postId: number, description: string, code: string, containerId: string): Promise<void> {
-        const sessionData: string | null = sessionStorage.getItem("sessionKey");
+        const sessionData: string | null = localStorage.getItem("sessionKey");
         if (!sessionData) {
-            alert("You must be logged in to reply.");
+            alert("Je moet ingelogd zijn om te reageren.");
             url.redirect("login.html");
             return;
         }
 
         try {
-            interface SessionData {
-                userData: {
-                    id: number;
-                };
-            }
-
             const parsedSessionData: SessionData = JSON.parse(sessionData) as SessionData;
             const userId: number = parsedSessionData.userData.id;
 
@@ -85,12 +88,12 @@ export class ReplyController {
                 await ReplyController.renderReplies(postId, containerId);
             }
             else {
-                alert("Failed to submit reply.");
+                alert("Het is niet gelukt om de reactie te plaatsen.");
             }
         }
         catch (error) {
             console.error("Error submitting reply:", error);
-            alert("An error occurred while submitting your reply.");
+            alert("Er is een fout opgetreden bij het indienen van je reactie.");
         }
     }
 
