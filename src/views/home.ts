@@ -4,6 +4,7 @@ import { Post } from "../models/Post";
 import { Nav } from "../models/Nav";
 import { User } from "../models/User";
 import { ReplyController } from "../controllers/ReplyController";
+import { errorHandler } from "../handler/errorHandler";
 
 const currentPage: number = 1;
 const postsPerPage: number = 5;
@@ -31,6 +32,22 @@ try {
         const submitQuestion: HTMLButtonElement = document.querySelector(".submitQuestion")!;
 
         submitQuestion.addEventListener("click", async () => {
+            if (titleHolder.value === "" && descriptionHolder.value === "") {
+                errorHandler(document.querySelector(".title-error")!, "* Een titel is verplicht!");
+                errorHandler(document.querySelector(".description-error")!, "* Een beschrijving is verplicht!");
+                return;
+            }
+
+            if (titleHolder.value === "") {
+                errorHandler(document.querySelector(".title-error")!, "* Een titel is verplicht!");
+                return;
+            }
+
+            if (descriptionHolder.value === "") {
+                errorHandler(document.querySelector(".description-error")!, "* Een beschrijving is verplicht!");
+                return;
+            }
+
             const success: boolean = await Post.savePost(titleHolder.value, descriptionHolder.value, codeHolder.value, parsedData.userData.id);
 
             if (success) {
@@ -89,7 +106,7 @@ try {
 
             // Check if there are posts to display
             if (posts.length === 0) {
-                postContainer.innerHTML = "<p>No posts available.</p>";
+                postContainer.innerHTML = "<p>Geen posts beschikbaar.</p>";
                 return;
             }
 
@@ -133,13 +150,14 @@ try {
     }
 
     function updatePagination(page: number): void {
-        const paginationContainer: HTMLDivElement = document.getElementById("paginationContainer") as HTMLDivElement;
+        const actionContainer: HTMLDivElement = document.getElementById("actionContainer") as HTMLDivElement;
 
         // Create pagination buttons
-        paginationContainer.innerHTML = "";
+        actionContainer.innerHTML = "";
 
         const prevButton: HTMLButtonElement = document.createElement("button");
-        prevButton.textContent = "Previous";
+        prevButton.className = "previous-btn";
+        prevButton.textContent = "Vorige";
         prevButton.disabled = page <= 1;
         prevButton.addEventListener("click", async () => {
             if (page > 1) {
@@ -148,13 +166,14 @@ try {
         });
 
         const nextButton: HTMLButtonElement = document.createElement("button");
-        nextButton.textContent = "Next";
+        nextButton.textContent = "Volgende";
+        nextButton.className = "next-btn";
         nextButton.addEventListener("click", async () => {
             await fetchAndRenderPosts(page + 1);
         });
 
-        paginationContainer.appendChild(prevButton);
-        paginationContainer.appendChild(nextButton);
+        actionContainer.appendChild(prevButton);
+        actionContainer.appendChild(nextButton);
     }
 
     document.addEventListener("DOMContentLoaded", () => fetchAndRenderPosts(currentPage));

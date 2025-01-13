@@ -125,7 +125,7 @@ div#profile-part {
 button.upload {
     padding: 5px 15px;
     border: 1px solid var(--light-grey);
-    border-radius: 50px;
+    border-radius: 5px;
     font-size: 16px;
 }
 
@@ -187,5 +187,34 @@ button#saveInfo {
 @media screen and (max-width: 620px) {
     .profile {
         grid-template-columns: 1fr;
+    }
+}
+
+.section.show .inputField, .sec.show .inputField {
+    padding: 5px;
+    border: 1px solid var(--primary);
+    border-radius: 2px;
+}
+
+.section.show .inputField:focus, .sec.show .inputField:focus {
+    outline: 1px solid #273541;
+    /* border: 1px solid red; */
+}
+
+@media screen and (max-width: 379px) {
+    .box .sections .section.double {
+        flex-direction: column;
+        align-items: start;
+        gap: 10px;
+    }
+    .section.double .sect:nth-child(2n) {
+        align-items: start;
+    }
+    .info {
+        align-items: center;
+    }
+    .box .info h5.description,
+    .box .info h2.info {
+        text-align: center;
     }
 }

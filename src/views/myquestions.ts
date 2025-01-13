@@ -12,11 +12,10 @@ async function fetchMyQuestions(): Promise<void> {
         const sessionDataString: string | null = localStorage.getItem("sessionKey");
 
         if (!sessionDataString) {
-            postContainer.innerHTML = "<p>You must be logged in to view your questions.</p>";
+            postContainer.innerHTML = "<p>U moet ingelogd zijn om uw vragen te bekijken.</p>";
             return;
         }
 
-        // Parse the session data
         interface SessionData {
             userData: {
                 id: number;
@@ -30,7 +29,7 @@ async function fetchMyQuestions(): Promise<void> {
         const posts: Post[] = await Post.getPostsByUserId(currentUserId);
 
         if (posts.length === 0) {
-            postContainer.innerHTML = "<p>You have not created any questions yet.</p>";
+            postContainer.innerHTML = "<p>U heeft nog geen vragen aangemaakt.</p>";
             return;
         }
 
@@ -49,7 +48,7 @@ async function fetchMyQuestions(): Promise<void> {
     }
     catch (error) {
         console.error("Error fetching questions:", error);
-        postContainer.innerHTML = "<p>Failed to load your questions. Please try again later.</p>";
+        postContainer.innerHTML = "<p>Het laden van uw vragen is mislukt. Probeer het later opnieuw.</p>";
     }
 }
 

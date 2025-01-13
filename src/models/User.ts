@@ -1,21 +1,8 @@
 import { api } from "@hboictcloud/api";
 import * as bcrypt from "bcryptjs";
 
-export type UserData = {
-    user_id: number;
-    first_name: string;
-    last_name: string;
-    email: string;
-    password: string;
-    username: string;
-    photo: string;
-    experience: number;
-    expertise: string;
-    birthdate: Date;
-};
-
 export class User {
-    private _id: number;
+    private _user_id: number;
     private _email: string;
     private _password: string;
     private _username: string;
@@ -26,8 +13,8 @@ export class User {
     public expertise: string;
     public birthdate: Date;
 
-    public constructor(id: number, email: string, password: string, username: string, firstName: string, lastName: string, photo: string, expertise: string, experience: number, birthdate: Date) {
-        this._id = id;
+    public constructor(user_id: number, email: string, password: string, username: string, firstName: string, lastName: string, photo: string, expertise: string, experience: number, birthdate: Date) {
+        this._user_id = user_id;
         this._email = email;
         this._password = password;
         this._username = username;
@@ -41,7 +28,7 @@ export class User {
 
     public async doesUserExistForEmail(email: string): Promise<boolean | undefined> {
         try {
-            const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email) as UserData[];
+            const result: User[] = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email) as User[];
             return result.length > 0;
         }
         catch (error: unknown) {
@@ -56,22 +43,22 @@ export class User {
     };
 
     public async doesUserExistForUsername(username: string): Promise<boolean | undefined> {
-        const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE username = ?", username) as UserData[];
+        const result: User[] = await api.queryDatabase("SELECT * FROM user WHERE username = ?", username) as User[];
         return result.length > 0;
     };
 
     public static async getUserById(id: number): Promise<User | undefined> {
-        const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE user_id = ?", id) as UserData[];
+        const result: User[] = await api.queryDatabase("SELECT * FROM user WHERE user_id = ?", id) as User[];
 
         if (result.length > 0) {
-            const { user_id, email, password, username, first_name, last_name, photo, experience, expertise, birthdate } = result[0];
-            return new User(user_id, email, password, username, first_name, last_name, photo, expertise, experience, birthdate);
+            const { id, email, password, username, first_name, last_name, photo, experience, expertise, birthdate } = result[0];
+            return new User(id, email, password, username, first_name, last_name, photo, expertise, experience, birthdate);
         }
         return undefined;
     }
 
     public static async getUsernameById(id: number): Promise<string | undefined> {
-        const result: UserData[] = await api.queryDatabase("SELECT username FROM user WHERE user_id = ?", id) as UserData[];
+        const result: User[] = await api.queryDatabase("SELECT username FROM user WHERE user_id = ?", id) as User[];
 
         if (result.length > 0) {
             return result[0].username;
@@ -90,7 +77,7 @@ export class User {
 
     public static async getUserByEmailAndPassword(email: string, password: string): Promise<User | null> {
         try {
-            const result: UserData[] = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email) as UserData[];
+            const result: User[] = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email) as User[];
 
             if (result.length > 0) {
                 const { user_id, email, password: hashedPassword, username, first_name, last_name, photo, expertise, experience, birthdate } = result[0];
@@ -117,7 +104,7 @@ export class User {
         }
     }
 
-    public static async updateUser(
+    public static async update(
         updatedData: { first_name: string; last_name: string; email: string; username: string; expertise: string; experience: number; birthdate: string },
         id: number
     ): Promise<boolean> {
@@ -142,28 +129,22 @@ export class User {
     }
 
     public async create(): Promise<boolean> {
-        const result: UserData[] = await api.queryDatabase("INSERT INTO user (email, password, username) VALUES(?, ?, ?)", this._email, this._password, this.username) as UserData[];
-        return result.length > 0;
-    }
-
-    // argumenten toevoegen voor wat de user wilt toevoegen
-    public async update(): Promise<boolean> {
-        const result: UserData[] = await api.queryDatabase("UPDATE users SET username = ?, password = ? WHERE id = ?", this._username, this._password, this._id) as UserData[];
+        const result: User[] = await api.queryDatabase("INSERT INTO user (email, password, username) VALUES(?, ?, ?)", this._email, this._password, this.username) as User[];
         return result.length > 0;
     }
 
     public async delete(): Promise<boolean> {
-        const result: UserData[] = await api.queryDatabase("DELETE FROM user WHERE id = ?", this._id) as UserData[];
+        const result: User[] = await api.queryDatabase("DELETE FROM user WHERE id = ?", this._user_id) as User[];
         return result.length > 0;
     }
 
     public get id(): number {
-        return this._id;
-    };
+        return this._user_id;
+    }
 
     public set id(id: number) {
-        this._id = id;
-    };
+        this._user_id = id;
+    }
 
     public get email(): string {
         return this._email;

@@ -1,5 +1,5 @@
 import "../hicConfig";
-import { api } from "@hboictcloud/api";
+import { api, url } from "@hboictcloud/api";
 import { Nav } from "../models/Nav";
 import { User } from "../models/User";
 import { ReplyController } from "../controllers/ReplyController";
@@ -13,8 +13,9 @@ async function fetchPost(): Promise<void> {
     const postContainer: HTMLDivElement = document.getElementById("postContainer") as HTMLDivElement;
 
     // Krijg de post-id uit de URL
-    const urlParams: URLSearchParams = new URLSearchParams(window.location.search);
-    const postId: string | null = urlParams.get("id");
+    // const urlParams: URLSearchParams = new URLSearchParams(window.location.search);
+    // const postId: string | null = urlParams.get("id");
+    const postId: number = Number(url.getFromQueryString("id"));
 
     if (!postId) {
         postContainer.innerHTML = "<p>Post-ID ontbreekt in de URL.</p>";
@@ -65,7 +66,7 @@ async function fetchPost(): Promise<void> {
                             : ""}                        
                         </div>
                     </div>
-                    <button class="new-question primary">Reply</button>
+                    <button class="new-question primary">Reageren</button>
                 </div>
             </div> `;
 
@@ -75,7 +76,7 @@ async function fetchPost(): Promise<void> {
         });
 
         // Toon de antwoorden met de desbetreffende containerId
-        await ReplyController.renderReplies(Number(postId), "replyContainer");
+        await ReplyController.renderReplies(postId, "replyContainer");
 
         // Functionaliteit om een reactie te geven
         const replyForm: HTMLFormElement = document.getElementById("popupReplyForm") as HTMLFormElement;

@@ -39,6 +39,12 @@ export class ReplyController {
 
                     return `
                     <div class="reply">
+                        <div class="reply-author">
+                            ${user ? `<img src="${user.photo ? user.photo : "assets/img/default-profile.jpg"}" alt="">` : ""}
+                            <div class="author-information">
+                                ${user ? `<h4 class="reply-name">${user.username ? user.username : "Onbekende Gebruiker"} ${user.expertise ? `(${user.expertise}),` : ""} ${formattedDate}</h4>` : ""}
+                            </div>
+                        </div>
                         <p class="response">${description}</p>
                         ${
                             code
@@ -47,12 +53,7 @@ export class ReplyController {
                                 </span>`
                                 : ""
                         }
-                        <div class="reply-author">
-                            ${user ? `<img src="${user.photo ? user.photo : "assets/img/default-profile.jpg"}" alt="">` : ""}
-                            <div class="author-information">
-                                ${user ? `<h4 class="reply-name">${user.username ? user.username : "Onbekende Gebruiker"} ${user.expertise ? `(${user.expertise}),` : ""} ${formattedDate}</h4>` : ""}
-                            </div>
-                        </div>
+                        
                     </div>`;
                 })
             ).then(reply => reply.join(""));

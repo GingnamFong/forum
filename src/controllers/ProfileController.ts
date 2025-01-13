@@ -181,7 +181,7 @@ export class ProfileController {
                     ? formatDate(birthdateInput.value)
                     : formatDate(new Date(user.birthdate).toISOString().split("T")[0]),
             };
-            await User.updateUser(updatedData, parsedData.userData.id);
+            await User.update(updatedData, parsedData.userData.id);
 
             // Sluit de bewerkingsvelden af en verberg de opslaan knop
             const sections: NodeListOf<HTMLDivElement> = document.querySelectorAll(".section");

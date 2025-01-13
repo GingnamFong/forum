@@ -25,10 +25,12 @@
                     <div class="input-part">
                         <label for="input ">Titel</label>
                         <input class="input input-text" type="text" id="titleHolder">
+                        <span class="title-error"></span>
                     </div>
                     <div class="input-part">
                         <label for="input input-description">Jouw probleem</label>
                         <textarea class="textarea input-description" id="textHolder" rows="10"></textarea>
+                        <span class="description-error"></span>
                     </div>
                     <div class="input-part">
                         <label for="input input-code">Code (optioneel)</label>
@@ -51,6 +53,7 @@
         
         <div class="postContainer" id="postContainer"></div>
         <div id="paginationContainer"></div>
+        <div id="actionContainer"></div>
     </main>
 
 </body>
