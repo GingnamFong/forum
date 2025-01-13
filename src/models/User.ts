@@ -133,9 +133,18 @@ export class User {
         return result.length > 0;
     }
 
-    public async delete(): Promise<boolean> {
-        const result: User[] = await api.queryDatabase("DELETE FROM user WHERE id = ?", this._user_id) as User[];
-        return result.length > 0;
+    public static async delete(id: number): Promise<boolean> {
+        try {
+            await api.queryDatabase("DELETE FROM reply WHERE user_id = ?", id);
+            await api.queryDatabase("DELETE FROM post WHERE user_id = ?", id);
+
+            const result: User[] = await api.queryDatabase("DELETE FROM user WHERE user_id = ?", id) as User[];
+            return result.length > 0;
+        }
+        catch (error) {
+            console.error("Fout bij het verwijderen van gebruiker en gerelateerde gegevens:", error);
+            return false;
+        }
     }
 
     public get id(): number {

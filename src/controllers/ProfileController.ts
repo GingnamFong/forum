@@ -3,6 +3,7 @@ import { User } from "../models/User";
 import { Nav } from "../models/Nav";
 import { api, url } from "@hboictcloud/api";
 import Compressor from "compressorjs";
+import { parse } from "path";
 
 const sessionData: string | null = localStorage.getItem("sessionKey");
 
@@ -300,7 +301,8 @@ export class ProfileController {
                 buttonElement.addEventListener("click", async () => {
                     buttonElement.innerHTML = "Totziens!";
 
-                    await api.queryDatabase("DELETE FROM user WHERE user_id = ?", parsedData.userData.id);
+                    // await api.queryDatabase("DELETE FROM user WHERE user_id = ?", parsedData.userData.id);
+                    await User.delete(parsedData.userData.id);
                     localStorage.clear();
                     url.redirect("login.html");
                 }, { once: true }); // Zorg dat deze listener slechts één keer wordt uitgevoerd

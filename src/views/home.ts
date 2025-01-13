@@ -110,7 +110,6 @@ try {
                 return;
             }
 
-            // Iterate through the posts and render each one
             posts.forEach(async post => {
                 const replies: number = await ReplyController.getAmountOfReplies(post.post_id);
                 const user: User | undefined = await User.getUserById(post.user_id);
@@ -125,7 +124,7 @@ try {
 
                         <div class="post-details">
                             <div class="post-author">
-                                ${user ? `<img src="${user.photo}" class="author-img">` : ""}
+                                ${user ? `<img src="${user.photo || "assets/img/default-profile.jpg"}" class="author-img">` : ""}
                                 <small class="post-username">${post.username}</small>
                                 <small class="post-date">${new Date(new Date(post.date).getTime() - 60 * 60 * 1000).toLocaleString()}</small>
                             </div>
@@ -136,11 +135,9 @@ try {
                     </a>
                 `;
 
-                // Append the post element to the container
                 postContainer.appendChild(postElement);
             });
 
-            // Update pagination controls
             updatePagination(page);
         }
         catch (error) {
