@@ -121,7 +121,8 @@ button.saveChangesButton {
 }
 
 button.edit-button {
-    background-color: #d6ccc2;
+    background-color: var(--primary);
+    color: var(--white);
     padding: 10px 20px;
     border-radius: 5px;
     cursor: pointer;

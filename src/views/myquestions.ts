@@ -64,23 +64,13 @@ async function fetchMyQuestions(): Promise<void> {
         const currentUserId: number = sessionData.userData.id;
 
         // Fetch posts created by the current user
-        const posts: Post[] = await Post.getPostsByUserId(currentUserId);
+        let posts: Post[] = await Post.getPostsByUserId(currentUserId);
 
         if (posts.length === 0) {
             postContainer.innerHTML = "<p>U heeft nog geen vragen aangemaakt.</p>";
             return;
         }
 
-        // Render the list of questions
-        const questionsHTML: string = posts
-            .map(post => `
-                <a href="post.html?id=${post.postId}" class="post-link">
-                    <h3>${post.title}</h3>
-                    <p>${post.description}</p>
-                </a>
-          
-            `)
-            .join("");
         posts = posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
         const questionsHTML: string = await Promise.all(
