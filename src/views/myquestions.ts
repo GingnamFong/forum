@@ -45,8 +45,8 @@ async function fetchMyQuestions(): Promise<void> {
     const postContainer: HTMLDivElement = document.getElementById("postContainer") as HTMLDivElement;
 
     try {
-        // Retrieve session data from sessionStorage
-        const sessionDataString: string | null = sessionStorage.getItem("sessionKey");
+        // Retrieve session data from localStorage
+        const sessionDataString: string | null = localStorage.getItem("sessionKey");
 
         if (!sessionDataString) {
             postContainer.innerHTML = "<p>U moet ingelogd zijn om uw vragen te bekijken.</p>";
@@ -55,8 +55,13 @@ async function fetchMyQuestions(): Promise<void> {
 
         // Parse the session data
         interface SessionData {
+            sessionKey: string;
             userData: {
                 id: number;
+                username: string;
+                first_name: string;
+                last_name: string;
+                email: string;
             };
         }
 
